@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Каталог порід собак: розмірні групи, вага, тривалість життя та особливості характеру.">
+    <title>Каталог порід собак — Довідник</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+    <!-- ================= ШАПКА ================= -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="#" class="logo">
+                <span class="logo-icon" aria-hidden="true">🐾</span>
+                <span class="logo-text">Породи собак</span>
+            </a>
+
+            <form class="search-form" role="search" action="#" method="get">
+                <label for="search-header" class="visually-hidden">Пошук породи</label>
+                <input
+                    type="search"
+                    id="search-header"
+                    name="search"
+                    placeholder="Пошук породи..."
+                    class="search-input">
+            </form>
+        </div>
+
+        <nav class="main-nav" aria-label="Головна навігація">
+            <ul>
+                <li><a href="#catalog">Каталог</a></li>
+                <li><a href="#filters">Фільтри</a></li>
+                <li><a href="#about">Про довідник</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- ================= ЗАГОЛОВОК + ФІЛЬТРИ ================= -->
+        <section id="filters" class="filters-section" aria-labelledby="filters-title">
+            <div class="page-head">
+                <h1 id="filters-title" class="page-title">Каталог порід</h1>
+
+                <form class="sort-form" action="#" method="get">
+                    <label for="sort">Сортувати:</label>
+                    <select id="sort" name="sort" class="select">
+                        <option value="name">за назвою</option>
+                        <option value="weight">за вагою</option>
+                        <option value="lifespan">за тривалістю життя</option>
+                    </select>
+                </form>
+            </div>
+
+            <fieldset class="filter-tabs">
+                <legend class="visually-hidden">Розмірна група</legend>
+                <label class="tab">
+                    <input type="radio" name="size" value="all" checked>
+                    <span>Усі</span>
+                </label>
+                <label class="tab">
+                    <input type="radio" name="size" value="small">
+                    <span>Малі</span>
+                </label>
+                <label class="tab">
+                    <input type="radio" name="size" value="medium">
+                    <span>Середні</span>
+                </label>
+                <label class="tab">
+                    <input type="radio" name="size" value="large">
+                    <span>Великі</span>
+                </label>
+            </fieldset>
+        </section>
+
+        <!-- ================= КАТАЛОГ КАРТОК ================= -->
+        <section id="catalog" class="catalog" aria-labelledby="catalog-title">
+            <h2 id="catalog-title" class="visually-hidden">Список порід</h2>
+
+            <ul class="card-grid">
+
+                <!-- Картка 1 -->
+                <li>
+                    <article class="card">
+                        <div class="card-media">
+                            <img
+                                src="images/labrador-800.jpg"
+                                srcset="images/labrador-400.jpg 400w,
+                                        images/labrador-800.jpg 800w,
+                                        images/labrador-1200.jpg 1200w"
+                                sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                                alt="Лабрадор-ретривер — пес золотистого забарвлення сидить на траві"
+                                title="Лабрадор-ретривер"
+                                loading="lazy"
+                                width="800" height="600">
+                            <span class="card-icon" aria-hidden="true">🐶</span>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="card-meta">
+                                <span class="badge badge-large">Велика</span>
+                                <span class="status status-yes">
+                                    <span class="dot"></span> гіпоалергенна: ні
+                                </span>
+                            </div>
+
+                            <h3 class="card-title">Лабрадор-ретривер</h3>
+                            <p class="card-desc">
+                                Доброзичливий, розумний і активний компаньйон.
+                                Ідеальний для сімей з дітьми та активного способу життя.
+                            </p>
+
+                            <div class="card-stats">
+                                <span class="stat">
+                                    <data value="30">30 кг</data>
+                                </span>
+                                <span class="stat-muted">
+                                    тривалість: <data value="12">12 р.</data>
+                                </span>
+                            </div>
+
+                            <p class="card-date">
+                                Додано: <time datetime="2024-01-15">15 січня 2024</time>
+                            </p>
+                        </div>
+                    </article>
+                </li>
+
+                <!-- Картка 2 -->
+                <li>
+                    <article class="card">
+                        <div class="card-media">
+                            <img
+                                src="images/vivcharka-800.jpg"
+                                srcset="images/vivcharka-400.jpg 400w,
+                                        images/vivcharka-800.jpg 800w,
+                                        images/vivcharka-1200.jpg 1200w"
+                                sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                                alt="Німецька вівчарка — собака чорно-коричневого забарвлення"
+                                title="Німецька вівчарка"
+                                loading="lazy"
+                                width="800" height="600">
+                            <span class="card-icon" aria-hidden="true">🐕</span>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="card-meta">
+                                <span class="badge badge-large">Велика</span>
+                                <span class="status status-no">
+                                    <span class="dot"></span> гіпоалергенна: ні
+                                </span>
+                            </div>
+
+                            <h3 class="card-title">Німецька вівчарка</h3>
+                            <p class="card-desc">
+                                Вірний, пильний і працьовитий пес. Часто використовується
+                                як службова собака завдяки витривалості та інтелекту.
+                            </p>
+
+                            <div class="card-stats">
+                                <span class="stat"><data value="35">35 кг</data></span>
+                                <span class="stat-muted">
+                                    тривалість: <data value="11">11 р.</data>
+                                </span>
+                            </div>
+
+                            <p class="card-date">
+                                Додано: <time datetime="2024-02-03">3 лютого 2024</time>
+                            </p>
+                        </div>
+                    </article>
+                </li>
+
+                <!-- Картка 3 -->
+                <li>
+                    <article class="card">
+                        <div class="card-media">
+                            <img
+                                src="images/beagle-800.jpg"
+                                srcset="images/beagle-400.jpg 400w,
+                                        images/beagle-800.jpg 800w,
+                                        images/beagle-1200.jpg 1200w"
+                                sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                                alt="Бігль — пес з триколірним забарвленням і довгими вухами"
+                                title="Бігль"
+                                loading="lazy"
+                                width="800" height="600">
+                            <span class="card-icon" aria-hidden="true">🐶</span>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="card-meta">
+                                <span class="badge badge-medium">Середня</span>
+                                <span class="status status-no">
+                                    <span class="dot"></span> гіпоалергенна: ні
+                                </span>
+                            </div>
+
+                            <h3 class="card-title">Бігль</h3>
+                            <p class="card-desc">
+                                Веселий і невтомний мисливець. Має гострий нюх і потребує
+                                регулярних прогулянок та активних ігор.
+                            </p>
+
+                            <div class="card-stats">
+                                <span class="stat"><data value="10">10 кг</data></span>
+                                <span class="stat-muted">
+                                    тривалість: <data value="13">13 р.</data>
+                                </span>
+                            </div>
+
+                            <p class="card-date">
+                                Додано: <time datetime="2024-03-10">10 березня 2024</time>
+                            </p>
+                        </div>
+                    </article>
+                </li>
+
+                <!-- Картка 4 -->
+                <li>
+                    <article class="card">
+                        <div class="card-media">
+                            <img
+                                src="images/poodle-800.jpg"
+                                srcset="images/poodle-400.jpg 400w,
+                                        images/poodle-800.jpg 800w,
+                                        images/poodle-1200.jpg 1200w"
+                                sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                                alt="Пудель — маленький пес з кучерявою шерстю світлого кольору"
+                                title="Пудель"
+                                loading="lazy"
+                                width="800" height="600">
+                            <span class="card-icon" aria-hidden="true">🐩</span>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="card-meta">
+                                <span class="badge badge-small">Мала</span>
+                                <span class="status status-yes">
+                                    <span class="dot"></span> гіпоалергенна: так
+                                </span>
+                            </div>
+
+                            <h3 class="card-title">Пудель</h3>
+                            <p class="card-desc">
+                                Розумний і елегантний компаньйон. Майже не линяє,
+                                тому підходить людям з алергією на шерсть.
+                            </p>
+
+                            <div class="card-stats">
+                                <span class="stat"><data value="7">7 кг</data></span>
+                                <span class="stat-muted">
+                                    тривалість: <data value="14">14 р.</data>
+                                </span>
+                            </div>
+
+                            <p class="card-date">
+                                Додано: <time datetime="2024-04-01">1 квітня 2024</time>
+                            </p>
+                        </div>
+                    </article>
+                </li>
+
+                <!-- Картка 5 -->
+                <li>
+                    <article class="card">
+                        <div class="card-media">
+                            <img
+                                src="images/yorkie-800.jpg"
+                                srcset="images/yorkie-400.jpg 400w,
+                                        images/yorkie-800.jpg 800w,
+                                        images/yorkie-1200.jpg 1200w"
+                                sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                                alt="Йоркширський тер'єр — маленький пес з довгою шовковистою шерстю"
+                                title="Йоркширський тер'єр"
+                                loading="lazy"
+                                width="800" height="600">
+                            <span class="card-icon" aria-hidden="true">🐕‍🦺</span>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="card-meta">
+                                <span class="badge badge-small">Мала</span>
+                                <span class="status status-yes">
+                                    <span class="dot"></span> гіпоалергенна: так
+                                </span>
+                            </div>
+
+                            <h3 class="card-title">Йоркширський тер'єр</h3>
+                            <p class="card-desc">
+                                Маленький, але сміливий пес із характером. Популярний
+                                завдяки компактним розмірам та можливості жити в квартирі.
+                            </p>
+
+                            <div class="card-stats">
+                                <span class="stat"><data value="3">3 кг</data></span>
+                                <span class="stat-muted">
+                                    тривалість: <data value="15">15 р.</data>
+                                </span>
+                            </div>
+
+                            <p class="card-date">
+                                Додано: <time datetime="2024-05-12">12 травня 2024</time>
+                            </p>
+                        </div>
+                    </article>
+                </li>
+
+                <!-- Картка 6 -->
+                <li>
+                    <article class="card">
+                        <div class="card-media">
+                            <img
+                                src="images/bordercollie-800.jpg"
+                                srcset="images/bordercollie-400.jpg 400w,
+                                        images/bordercollie-800.jpg 800w,
+                                        images/bordercollie-1200.jpg 1200w"
+                                sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                                alt="Бордер-коллі — пес з чорно-білим забарвленням на пасовиську"
+                                title="Бордер-коллі"
+                                loading="lazy"
+                                width="800" height="600">
+                            <span class="card-icon" aria-hidden="true">🐕</span>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="card-meta">
+                                <span class="badge badge-medium">Середня</span>
+                                <span class="status status-no">
+                                    <span class="dot"></span> гіпоалергенна: ні
+                                </span>
+                            </div>
+
+                            <h3 class="card-title">Бордер-коллі</h3>
+                            <p class="card-desc">
+                                Надзвичайно розумна та енергійна вівчарська порода.
+                                Потребує серйозних навантажень і розумових задач.
+                            </p>
+
+                            <div class="card-stats">
+                                <span class="stat"><data value="18">18 кг</data></span>
+                                <span class="stat-muted">
+                                    тривалість: <data value="14">14 р.</data>
+                                </span>
+                            </div>
+
+                            <p class="card-date">
+                                Додано: <time datetime="2024-06-20">20 червня 2024</time>
+                            </p>
+                        </div>
+                    </article>
+                </li>
+
+            </ul>
+        </section>
+
+        <!-- ================= ДОДАТКОВА ІНФОРМАЦІЯ ================= -->
+        <aside id="about" class="about" aria-labelledby="about-title">
+            <h2 id="about-title">Про довідник</h2>
+            <p>
+                Цей каталог створено в межах лабораторної роботи з дисципліни
+                «Вебтехнології». У наступних роботах планується додати:
+            </p>
+            <ul>
+                <li>фільтрацію карток без перезавантаження сторінки;</li>
+                <li>сортування за числовими полями;</li>
+                <li>підключення даних через REST API;</li>
+                <li>модальні вікна з детальною інформацією.</li>
+            </ul>
+            <p><small>Дані мають довідковий характер.</small></p>
+        </aside>
+
+    </main>
+
+    <!-- ================= ПІДВАЛ ================= -->
+    <footer class="site-footer">
+        <p>&copy; 2026 Каталог порід собак. Автор: <strong>Химинець Ілля</strong></p>
+        <p>Email: <a href="mailto:ihiminec1@gmail.com">ihiminec1@gmail.com</a></p>
+    </footer>
+
+</body>
+</html>
