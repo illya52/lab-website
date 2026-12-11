@@ -106,6 +106,65 @@
                     </tbody>
                 </table>
             </section>
+            <!-- Форма відгуку (додати в кінець статті) -->
+            <section id="feedback" aria-labelledby="feedback-title">
+                <h2 id="feedback-title">Відгук</h2>
+                <p>Розкажіть про свій досвід із цією породою. Форма надсилається методом GET, тож відповіді видно в адресному рядку.</p>
+
+                <form action="details-labrador.html#feedback" method="get">
+                    
+                    <p>
+                        <label for="user-name">Ім'я</label><br>
+                        <input type="text" id="user-name" name="userName" autocomplete="name" required>
+                    </p>
+
+                    <p>
+                        <label for="user-email">Електронна пошта</label><br>
+                        <input type="email" id="user-email" name="userEmail" autocomplete="email" required>
+                    </p>
+
+                    <p>
+                        <label for="user-phone">Телефон</label><br>
+                        <input type="tel" id="user-phone" name="userPhone" autocomplete="tel" pattern="^\+380\d{9}$" aria-describedby="phone-hint">
+                        <br><small id="phone-hint">Необов'язково. Формат: +380 та 9 цифр, наприклад +380501112233.</small>
+                    </p>
+
+                    <fieldset>
+                        <legend>Оцінка породи</legend>
+                        <label><input type="radio" name="rating" value="1" required> 1</label>
+                        <label><input type="radio" name="rating" value="2"> 2</label>
+                        <label><input type="radio" name="rating" value="3"> 3</label>
+                        <label><input type="radio" name="rating" value="4"> 4</label>
+                        <label><input type="radio" name="rating" value="5"> 5</label>
+                    </fieldset>
+
+                    <p>
+                        <label for="dog-size">Який розмір ви б обрали?</label><br>
+                        <input type="text" id="dog-size" name="preferredSize" list="size-options" placeholder="Почніть вводити...">
+                        <datalist id="size-options">
+                            <option value="Малий">
+                            <option value="Середній">
+                            <option value="Великий">
+                        </datalist>
+                    </p>
+
+                    <p>
+                        <label for="user-comment">Коментар</label><br>
+                        <textarea id="user-comment" name="comment" rows="4" minlength="10" maxlength="500" aria-describedby="comment-hint"></textarea>
+                        <br><small id="comment-hint">Необов'язково. Якщо пишете коментар, залиште від 10 до 500 символів.</small>
+                    </p>
+
+                    <p>
+                        <label>
+                            <input type="checkbox" name="agree" value="yes" required> Погоджуюся з правилами публікації відгуку
+                        </label>
+                    </p>
+
+                    <p>
+                        <button type="submit">Надіслати відгук</button>
+                    </p>
+                </form>
+            </section>            
         </article>
     </main>
 
