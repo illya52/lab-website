@@ -10,11 +10,11 @@
 </head>
 <body>
 
-    <header>
+    <header class="site-header">
         <a href="index.html" class="logo">
             <span aria-hidden="true">🐾</span> Породи собак
         </a>
-        <nav aria-label="Основна навігація">
+        <nav class="site-nav" aria-label="Основна навігація">
             <ul>
                 <li><a href="index.html">Каталог</a></li>
                 <li><a href="about.html">Про проєкт</a></li>
@@ -22,83 +22,36 @@
         </nav>
     </header>
 
-    <main>
-        <nav aria-label="Хлібні крихти">
+    <main class="container">
+        <nav class="breadcrumbs" aria-label="Хлібні крихти">
             <ol>
                 <li><a href="admin.html">Адміністрування</a></li>
                 <li aria-current="page">Редагування: Лабрадор-ретривер</li>
             </ol>
         </nav>
 
-        <h1>Редагування: Лабрадор-ретривер</h1>
-        
-        <form action="admin.html" method="get">
-            <!-- Приховане поле для ID елемента -->
-            <input type="hidden" name="id" value="labrador-01">
+        <div class="details-layout">
+            <h1>Редагування: Лабрадор-ретривер</h1>
+            
+            <form action="admin.html" method="get">
+                <input type="hidden" name="id" value="labrador-01">
 
-            <fieldset>
-                <legend>Основні дані</legend>
+                <fieldset class="form-fieldset">
+                    <legend class="form-legend">Основні дані</legend>
+                    <div class="form-group">
+                        <label class="form-label" for="dog-name">Назва</label>
+                        <input class="form-control" type="text" id="dog-name" name="name" required minlength="3" value="Лабрадор-ретривер">
+                    </div>
+                </fieldset>
 
-                <p>
-                    <label for="dog-name">Назва</label><br>
-                    <input type="text" id="dog-name" name="name" required minlength="3" maxlength="50" value="Лабрадор-ретривер">
-                </p>
-
-                <p>
-                    <label for="dog-code">Код породи</label><br>
-                    <input type="text" id="dog-code" name="code" required pattern="^[A-Z]{2}-\d{3}$" aria-describedby="code-hint" value="LR-001">
-                    <br><small id="code-hint">Формат: дві великі латинські літери, дефіс і три цифри.</small>
-                </p>
-
-                <p>
-                    <label for="dog-category">Розмірна група</label><br>
-                    <select id="dog-category" name="category" required>
-                        <option value="small">Мала</option>
-                        <option value="medium">Середня</option>
-                        <option value="large" selected>Велика</option>
-                    </select>
-                </p>
-
-                <p>
-                    <label for="dog-weight">Середня вага, кг</label><br>
-                    <input type="number" id="dog-weight" name="weight" required min="1" max="100" step="0.1" value="30">
-                </p>
-
-                <p>
-                    <label for="dog-date">Дата додавання</label><br>
-                    <input type="date" id="dog-date" name="addedAt" required min="2024-01-01" max="2027-12-31" value="2024-01-15">
-                </p>
-            </fieldset>
-
-            <fieldset>
-                <legend>Опис і наявність</legend>
-
-                <p>
-                    <label for="dog-image">Зображення (URL)</label><br>
-                    <input type="url" id="dog-image" name="imageUrl" placeholder="https://..." value="images/labrador.jpg">
-                </p>
-
-                <p>
-                    <label for="dog-desc">Опис</label><br>
-                    <textarea id="dog-desc" name="description" rows="4" maxlength="500">Доброзичливий, розумний і активний компаньйон. Ідеальний для сімей з дітьми.</textarea>
-                </p>
-
-                <p>
-                    <label>
-                        <input type="checkbox" name="inStock" value="true" checked> Є в наявності
-                    </label>
-                </p>
-            </fieldset>
-
-            <p>
-                <button type="submit">Зберегти зміни</button>
-                <button type="reset">Скасувати зміни</button>
-                <a href="admin.html">Назад до адміністрування</a>
-            </p>
-        </form>
+                <button type="submit" class="btn btn-primary">Зберегти зміни</button>
+                <button type="reset" class="btn btn-secondary">Скасувати зміни</button>
+                <a href="admin.html" class="btn btn-secondary">Назад</a>
+            </form>
+        </div>
     </main>
 
-    <footer>
+    <footer class="site-footer">
         <p>&copy; 2026 Каталог порід собак. Автор: <strong>Химинець Ілля</strong>.</p>
         <p><a href="admin.html">Адміністрування</a></p>
     </footer>

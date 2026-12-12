@@ -9,20 +9,21 @@
     <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
-    <header>
+
+    <header class="site-header">
         <a href="index.html" class="logo">
             <span aria-hidden="true">🐾</span> Породи собак
         </a>
-        <nav aria-label="Основна навігація">
+        <nav class="site-nav" aria-label="Основна навігація">
             <ul>
-                <li><a href="index.html" aria-current="page">Каталог</a></li>
+                <li><a href="index.html">Каталог</a></li>
                 <li><a href="about.html">Про проєкт</a></li>
             </ul>
         </nav>
     </header>
 
-    <main>
-        <nav aria-label="Хлібні крихти">
+    <main class="container">
+        <nav class="breadcrumbs" aria-label="Хлібні крихти">
             <ol>
                 <li><a href="index.html">Каталог</a></li>
                 <li><a href="index.html#catalog">Малі породи</a></li>
@@ -30,21 +31,21 @@
             </ol>
         </nav>
 
-        <p><a href="index.html">&larr; Назад до каталогу</a></p>
+        <p class="mb-l"><a href="index.html">&larr; Назад до каталогу</a></p>
 
-        <nav aria-label="На цій сторінці">
-            <h2>На цій сторінці</h2>
-            <ul>
+        <nav aria-label="На цій сторінці" class="form-fieldset mb-l">
+            <h2 class="form-legend">На цій сторінці</h2>
+            <ul style="list-style: none; display: flex; gap: 1rem; padding: 0;">
                 <li><a href="#description">Опис</a></li>
                 <li><a href="#characteristics">Характеристики</a></li>
                 <li><a href="#comparison">Порівняння</a></li>
             </ul>
         </nav>
 
-        <article>
-            <h1>Йоркширський тер'єр</h1>
+        <article class="details-layout">
+            <h1 class="details-title">Йоркширський тер'єр</h1>
 
-            <figure>
+            <figure class="details-figure">
                 <picture>
                     <source type="image/webp" srcset="images/yorkie-800.jpg">
                     <img src="images/yorkie.jpg" alt="Йоркширський тер'єр із довгою шерстю" width="800" height="600" fetchpriority="high">
@@ -52,15 +53,15 @@
                 <figcaption>Йоркширський тер'єр — маленький пес із великим серцем.</figcaption>
             </figure>
 
-            <section id="description">
+            <section id="description" class="mb-l">
                 <h2>Опис</h2>
                 <p><strong>Йоркширський тер'єр</strong> — це крихітний, але дуже сміливий та енергійний пес. Незважаючи на свої розміри, вони мають характер справжнього тер'єра і часто не усвідомлюють своєї малої ваги.</p>
                 <p>Вони чудово підходять для квартирного утримання завдяки своєму розміру, але потребують регулярного догляду за довгою шерстю. Також вони мають схильність до <strong>гіпоалергенності</strong>.</p>
             </section>
 
-            <section id="characteristics">
+            <section id="characteristics" class="mb-l">
                 <h2>Характеристики</h2>
-                <dl>
+                <dl class="details-dl">
                     <dt>Категорія (розмірна група)</dt>
                     <dd>Мала</dd>
                     <dt>Середня вага</dt>
@@ -74,41 +75,74 @@
                 </dl>
             </section>
 
-            <section id="comparison">
+            <section id="comparison" class="mb-l">
                 <h2>Порівняння показників за статтю</h2>
-                <table>
+                <table class="data-table">
                     <caption>Середні показники йорків за статтю</caption>
                     <thead>
                         <tr>
                             <th scope="col">Показник</th>
-                            <th scope="col">Самець</th>
-                            <th scope="col">Самиця</th>
+                            <th scope="col" class="num">Самець</th>
+                            <th scope="col" class="num">Самиця</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
                             <th scope="row">Зріст у холці</th>
-                            <td><data value="20">20 см</data></td>
-                            <td><data value="19">19 см</data></td>
+                            <td class="num"><data value="20">20 см</data></td>
+                            <td class="num"><data value="19">19 см</data></td>
                         </tr>
                         <tr>
                             <th scope="row">Вага</th>
-                            <td><data value="3">3.2 кг</data></td>
-                            <td><data value="2.7">2.7 кг</data></td>
+                            <td class="num"><data value="3">3.2 кг</data></td>
+                            <td class="num"><data value="2.7">2.7 кг</data></td>
                         </tr>
                         <tr>
                             <th scope="row">Тривалість життя</th>
-                            <td><data value="15">15 років</data></td>
-                            <td><data value="16">16 років</data></td>
+                            <td class="num"><data value="15">15 років</data></td>
+                            <td class="num"><data value="16">16 років</data></td>
                         </tr>
                     </tbody>
                 </table>
             </section>
+
+            <section id="feedback" aria-labelledby="feedback-title" class="form-fieldset">
+                <h2 id="feedback-title" class="form-legend">Відгук</h2>
+                <p class="form-hint mb-l">Розкажіть про свій досвід із цією породою.</p>
+                <form action="details-yorkie.html#feedback" method="get">
+                    <div class="form-group">
+                        <label class="form-label" for="user-name">Ім'я</label>
+                        <input class="form-control" type="text" id="user-name" name="userName" autocomplete="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="user-email">Електронна пошта</label>
+                        <input class="form-control" type="email" id="user-email" name="userEmail" autocomplete="email" required>
+                    </div>
+                    <fieldset class="form-fieldset">
+                        <legend class="form-legend">Оцінка породи</legend>
+                        <label><input type="radio" name="rating" value="1" required> 1</label>
+                        <label><input type="radio" name="rating" value="2"> 2</label>
+                        <label><input type="radio" name="rating" value="3"> 3</label>
+                        <label><input type="radio" name="rating" value="4"> 4</label>
+                        <label><input type="radio" name="rating" value="5"> 5</label>
+                    </fieldset>
+                    <div class="form-group">
+                        <label class="form-label" for="user-comment">Коментар</label>
+                        <textarea class="form-control" id="user-comment" name="comment" rows="4" minlength="10" maxlength="500"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label><input type="checkbox" name="agree" value="yes" required> Погоджуюся з правилами</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Надіслати відгук</button>
+                </form>
+            </section>
         </article>
     </main>
 
-    <footer>
+    <footer class="site-footer">
         <p>&copy; 2026 Каталог порід собак. Автор: <strong>Химинець Ілля</strong>.</p>
+        <p><a href="admin.html">Адміністрування</a></p>
     </footer>
+
 </body>
 </html>

@@ -3,94 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Інформація про проєкт 'Каталог порід собак', інструкція з використання та відповіді на часті запитання.">
+    <meta name="description" content="Інформація про проєкт 'Каталог порід собак'.">
     <title>Про проєкт — Довідник</title>
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
 
-    <header>
+    <header class="site-header">
         <a href="index.html" class="logo">
             <span aria-hidden="true">🐾</span> Породи собак
         </a>
-        <nav aria-label="Основна навігація">
+        <nav class="site-nav" aria-label="Основна навігація">
             <ul>
                 <li><a href="index.html">Каталог</a></li>
-                <!-- aria-current="page" виділяє цю сторінку в меню -->
                 <li><a href="about.html" aria-current="page">Про проєкт</a></li>
             </ul>
         </nav>
     </header>
 
-    <main>
-        <h1>Про проєкт</h1>
-        <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 32px;">Цей довідник створений для того, щоб допомогти майбутнім власникам обрати ідеальну породу собаки, враховуючи їхній спосіб життя та досвід.</p>
+    <main class="container">
+        <div class="details-layout">
+            <h1>Про проєкт</h1>
+            <p class="mb-l">Цей довідник створений для того, щоб допомогти майбутнім власникам обрати ідеальну породу собаки.</p>
 
-        <!-- Клас about-section робить ці блоки білими картками -->
-        <section class="about-section">
-            <h2>Як користуватися каталогом</h2>
-            <ol>
-                <li>Скористайтеся пошуком або фільтрами на головній сторінці, щоб звузити коло пошуку.</li>
-                <li>Натисніть на назву породи, щоб переглянути детальну інформацію.</li>
-                <li>Ознайомтеся з характеристиками, вагою та тривалістю життя.</li>
-                <li>Порівняйте показники для різних статей у таблиці на сторінці деталей.</li>
-            </ol>
-        </section>
+            <section class="mb-l">
+                <h2>Як користуватися каталогом</h2>
+                <ol>
+                    <li>Скористайтеся пошуком або фільтрами на головній сторінці.</li>
+                    <li>Натисніть на назву породи, щоб переглянути деталі.</li>
+                    <li>Ознайомтеся з характеристиками та таблицею.</li>
+                    <li>Порівняйте показники для різних статей.</li>
+                </ol>
+            </section>
 
-        <section class="about-section">
-            <h2>Скоро в застосунку</h2>
-            <ul>
-                <li>Персональні рекомендації на основі вашого способу життя.</li>
-                <li>Можливість зберігати улюблені породи.</li>
-                <li>Посилання на перевірені розплідники та притулки.</li>
-            </ul>
-        </section>
+            <section class="mb-l">
+                <h2>Відео про породи</h2>
+                <figure class="details-figure">
+                    <video controls width="800" height="450" preload="metadata" poster="images/labrador.jpg" style="border-radius: var(--radius-m);">
+                        <source src="media/dog-video.webm" type="video/webm">
+                        <source src="media/dog-video.mp4" type="video/mp4">
+                        <p>Ваш браузер не підтримує відео. <a href="media/dog-video.mp4">Завантажте відеофайл</a>.</p>
+                    </video>
+                </figure>
+            </section>
 
-        <section class="about-section">
-            <h2>Відео про породи</h2>
-            <figure>
-                <!-- Якщо у вас ще немає відеофайлів у папці media, відео покаже постер (картинку) і кнопку Play -->
-                <video controls width="800" height="450" preload="metadata" poster="images/labrador.jpg">
-                    <source src="media/dog-video.webm" type="video/webm">
-                    <source src="media/dog-video.mp4" type="video/mp4">
-                    <track kind="captions" src="media/dog-video.uk.vtt" srclang="uk" label="Українська" default>
-                    <p>Ваш браузер не підтримує відео. <a href="media/dog-video.mp4">Завантажте відеофайл</a>.</p>
-                </video>
-                <figcaption>Короткий огляд різних порід собак.</figcaption>
-            </figure>
-        </section>
-
-        <section class="about-section">
-            <h2>Часті запитання</h2>
-            <details name="faq">
-                <summary>Чи підходять великі собаки для квартири?</summary>
-                <p>Це залежить від конкретної породи та її енергійності. Деякі великі собаки (наприклад, мастифи) досить спокійні, але потребують регулярних прогулянок.</p>
-            </details>
-
-            <details name="faq">
-                <summary>Як часто потрібно вигулювати лабрадора?</summary>
-                <p>Мінімум 2 рази на день по 1 годині з активними фізичними навантаженнями.</p>
-            </details>
-
-            <details name="faq">
-                <summary>Чи правда, що пуделі не викликають алергії?</summary>
-                <p>Пуделі вважаються гіпоалергенними, оскільки майже не линяють, але алергія виникає на білок у слині та шкірному салі тварини, тому 100% гарантії немає.</p>
-            </details>
-        </section>
-
-        <section class="about-section">
-            <h2>Контакти</h2>
-            <address>
-                <p>Автор проєкту: <strong>Химинець Ілля</strong></p>
-                <p>Email: <a href="mailto:ihiminec1@gmail.com">ihiminec1@gmail.com</a></p>
-                <p>Навчальний заклад: СумДУ</p>
-            </address>
-        </section>
+            <section class="mb-l">
+                <h2>Часті запитання</h2>
+                <details class="faq-item">
+                    <summary>Чи підходять великі собаки для квартири?</summary>
+                    <p>Це залежить від конкретної породи та її енергійності.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Як часто потрібно вигулювати лабрадора?</summary>
+                    <p>Мінімум 2 рази на день по 1 годині з активними фізичними навантаженнями.</p>
+                </details>
+            </section>
+        </div>
     </main>
 
-    <footer>
+    <footer class="site-footer">
         <p>&copy; 2026 Каталог порід собак. Автор: <strong>Химинець Ілля</strong>.</p>
+        <p><a href="admin.html">Адміністрування</a></p>
     </footer>
 
 </body>
