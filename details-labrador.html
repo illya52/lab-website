@@ -20,6 +20,10 @@
                 <li><a href="about.html">Про проєкт</a></li>
             </ul>
         </nav>
+        <form class="header-search" role="search">
+            <input type="search" placeholder="Пошук породи..." aria-label="Пошук породи">
+            <button type="submit" class="btn btn-primary">Знайти</button>
+        </form>
     </header>
 
     <main class="container">
@@ -45,22 +49,16 @@
         <article class="details-layout">
             <h1 class="details-title">Лабрадор-ретривер</h1>
 
-            <figure class="details-figure">
-                <picture>
-                    <source type="image/webp" srcset="images/labrador-800.jpg">
-                    <img src="images/labrador.jpg" alt="Пес породи лабрадор сидить на зеленій траві" width="800" height="600" fetchpriority="high">
-                </picture>
-                <figcaption>Лабрадор-ретривер — одна з найпопулярніших порід у світі.</figcaption>
-            </figure>
+            <!-- Блок, де фото та характеристики стоять поруч -->
+            <div class="details-top">
+                <figure class="details-figure">
+                    <picture>
+                        <source type="image/webp" srcset="images/labrador-800.jpg">
+                        <img src="images/labrador.jpg" alt="Пес породи лабрадор сидить на зеленій траві" width="800" height="600" fetchpriority="high">
+                    </picture>
+                    <figcaption>Лабрадор-ретривер — одна з найпопулярніших порід у світі.</figcaption>
+                </figure>
 
-            <section id="description" class="mb-l">
-                <h2>Опис</h2>
-                <p><strong>Лабрадор-ретривер</strong> — це одна з найпопулярніших порід у світі. Собаки цієї породи відомі своїм <em>м’яким характером</em>, високим інтелектом та відданістю.</p>
-                <p>Вони чудово підходять як для сімей з дітьми, так і для людей, які ведуть активний спосіб життя.</p>
-            </section>
-
-            <section id="characteristics" class="mb-l">
-                <h2>Характеристики</h2>
                 <dl class="details-dl">
                     <dt>Категорія (розмірна група)</dt>
                     <dd>Велика</dd>
@@ -73,6 +71,12 @@
                     <dt>Дата додавання</dt>
                     <dd><time datetime="2024-01-15">15 січня 2024 року</time></dd>
                 </dl>
+            </div>
+
+            <section id="description" class="mb-l">
+                <h2>Опис</h2>
+                <p><strong>Лабрадор-ретривер</strong> — це одна з найпопулярніших порід у світі. Собаки цієї породи відомі своїм <em>м’яким характером</em>, високим інтелектом та відданістю.</p>
+                <p>Вони чудово підходять як для сімей з дітьми, так і для людей, які ведуть активний спосіб життя.</p>
             </section>
 
             <section id="comparison" class="mb-l">
@@ -97,16 +101,10 @@
                             <td class="num"><data value="32">32 кг</data></td>
                             <td class="num"><data value="28">28 кг</data></td>
                         </tr>
-                        <tr>
-                            <th scope="row">Тривалість життя</th>
-                            <td class="num"><data value="12">12 років</data></td>
-                            <td class="num"><data value="13">13 років</data></td>
-                        </tr>
                     </tbody>
                 </table>
             </section>
 
-            <!-- Форма відгуку -->
             <section id="feedback" aria-labelledby="feedback-title" class="form-fieldset">
                 <h2 id="feedback-title" class="form-legend">Відгук</h2>
                 <p class="form-hint mb-l">Розкажіть про свій досвід із цією породою.</p>
@@ -114,35 +112,37 @@
                 <form action="details-labrador.html#feedback" method="get">
                     <div class="form-group">
                         <label class="form-label" for="user-name">Ім'я</label>
-                        <input class="form-control" type="text" id="user-name" name="userName" autocomplete="name" required>
+                        <input class="form-control" type="text" id="user-name" name="userName" required>
                     </div>
-
                     <div class="form-group">
                         <label class="form-label" for="user-email">Електронна пошта</label>
-                        <input class="form-control" type="email" id="user-email" name="userEmail" autocomplete="email" required>
+                        <input class="form-control" type="email" id="user-email" name="userEmail" required>
                     </div>
 
                     <fieldset class="form-fieldset">
                         <legend class="form-legend">Оцінка породи</legend>
-                        <label><input type="radio" name="rating" value="1" required> 1</label>
-                        <label><input type="radio" name="rating" value="2"> 2</label>
-                        <label><input type="radio" name="rating" value="3"> 3</label>
-                        <label><input type="radio" name="rating" value="4"> 4</label>
-                        <label><input type="radio" name="rating" value="5"> 5</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="rating" value="1" required> 1</label>
+                            <label><input type="radio" name="rating" value="2"> 2</label>
+                            <label><input type="radio" name="rating" value="3"> 3</label>
+                            <label><input type="radio" name="rating" value="4"> 4</label>
+                            <label><input type="radio" name="rating" value="5"> 5</label>
+                        </div>
                     </fieldset>
 
                     <div class="form-group">
                         <label class="form-label" for="user-comment">Коментар</label>
-                        <textarea class="form-control" id="user-comment" name="comment" rows="4" minlength="10" maxlength="500"></textarea>
+                        <textarea class="form-control" id="user-comment" name="comment" rows="4"></textarea>
                     </div>
 
-                    <div class="form-group">
-                        <label>
-                            <input type="checkbox" name="agree" value="yes" required> Погоджуюся з правилами
-                        </label>
+                    <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox" name="agree" value="yes" required id="agree">
+                        <label for="agree">Погоджуюся з правилами</label>
                     </div>
 
-                    <button type="submit" class="btn btn-primary">Надіслати відгук</button>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Надіслати відгук</button>
+                    </div>
                 </form>
             </section>
         </article>

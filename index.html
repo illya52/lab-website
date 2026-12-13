@@ -20,43 +20,49 @@
                 <li><a href="about.html">Про проєкт</a></li>
             </ul>
         </nav>
+        <!-- Новий пошук у шапці -->
+        <form class="header-search" role="search">
+            <input type="search" placeholder="Пошук породи..." aria-label="Пошук породи">
+            <button type="submit" class="btn btn-primary">Знайти</button>
+        </form>
     </header>
 
     <main class="container">
-        <section id="filters" class="mb-l">
-            <h1>Каталог порід</h1>
+        <section id="filters" class="filters-panel">
+            <h1 class="visually-hidden">Каталог порід</h1>
             
-            <form action="#" method="get" class="form-group">
-                <div class="form-group">
-                    <label class="form-label" for="search">Пошук породи:</label>
-                    <input class="form-control" type="search" id="search" name="search" placeholder="Наприклад, лабрадор">
+            <div class="filter-group">
+                <label class="form-label" for="search">Пошук у каталозі</label>
+                <input class="form-control" type="search" id="search" name="search" placeholder="Назва породи...">
+            </div>
+            
+            <fieldset class="filter-group" style="border: none;">
+                <legend class="form-label">Розмірна група</legend>
+                <div class="chips">
+                    <label class="chip"><input type="radio" name="size" value="all" checked> Усі</label>
+                    <label class="chip"><input type="radio" name="size" value="small"> Малі</label>
+                    <label class="chip"><input type="radio" name="size" value="medium"> Середні</label>
+                    <label class="chip"><input type="radio" name="size" value="large"> Великі</label>
                 </div>
-                
-                <fieldset class="form-fieldset">
-                    <legend class="form-legend">Розмірна група</legend>
-                    <label><input type="radio" name="size" value="all" checked> Усі</label>
-                    <label><input type="radio" name="size" value="small"> Малі</label>
-                    <label><input type="radio" name="size" value="medium"> Середні</label>
-                    <label><input type="radio" name="size" value="large"> Великі</label>
-                </fieldset>
+            </fieldset>
 
-                <div class="form-group">
-                    <label class="form-label" for="sort">Сортувати за:</label>
-                    <select class="form-control" id="sort" name="sort">
-                        <option value="name">назвою</option>
-                        <option value="weight">вагою</option>
-                        <option value="lifespan">тривалістю життя</option>
-                    </select>
-                </div>
+            <div class="filter-group">
+                <label class="form-label" for="sort">Сортувати за:</label>
+                <select class="form-control" id="sort" name="sort">
+                    <option value="name">назвою</option>
+                    <option value="weight">вагою</option>
+                    <option value="lifespan">тривалістю життя</option>
+                </select>
+            </div>
 
-                <button type="submit" class="btn btn-primary">Застосувати</button>
-            </form>
+            <button type="submit" class="btn btn-primary">Застосувати</button>
         </section>
 
         <section id="catalog">
             <h2 class="visually-hidden">Список порід</h2>
             
             <ul class="card-grid">
+                <!-- Картка 1 -->
                 <li>
                     <article class="card">
                         <img class="card__image" src="images/labrador-800.jpg" alt="Лабрадор-ретривер" width="400" height="300" loading="lazy">
@@ -67,11 +73,17 @@
                             </div>
                             <h3 class="card__title"><a href="details-labrador.html">Лабрадор-ретривер</a></h3>
                             <p class="card__desc">Доброзичливий, розумний і активний компаньйон. Ідеальний для сімей з дітьми.</p>
-                            <p class="card__price">Вага: <data value="30">30 кг</data></p>
+                            
+                            <!-- Нижня частина картки -->
+                            <div class="card__footer">
+                                <span class="card__price">Вага: <data value="30">30 кг</data></span>
+                                <a href="details-labrador.html" class="btn btn-secondary">Детальніше</a>
+                            </div>
                         </div>
                     </article>
                 </li>
 
+                <!-- Картка 2 -->
                 <li>
                     <article class="card">
                         <img class="card__image" src="images/vivcharka-800.jpg" alt="Німецька вівчарка" width="400" height="300" loading="lazy">
@@ -82,11 +94,15 @@
                             </div>
                             <h3 class="card__title"><a href="details-vivcharka.html">Німецька вівчарка</a></h3>
                             <p class="card__desc">Вірний, пильний і працьовитий пес. Часто використовується як службова собака.</p>
-                            <p class="card__price">Вага: <data value="35">35 кг</data></p>
+                            <div class="card__footer">
+                                <span class="card__price">Вага: <data value="35">35 кг</data></span>
+                                <a href="details-vivcharka.html" class="btn btn-secondary">Детальніше</a>
+                            </div>
                         </div>
                     </article>
                 </li>
 
+                <!-- Картка 3 -->
                 <li>
                     <article class="card">
                         <img class="card__image" src="images/beagle-800.jpg" alt="Бігль" width="400" height="300" loading="lazy">
@@ -97,11 +113,15 @@
                             </div>
                             <h3 class="card__title"><a href="details-beagle.html">Бігль</a></h3>
                             <p class="card__desc">Веселий і невтомний мисливець. Має гострий нюх і потребує регулярних прогулянок.</p>
-                            <p class="card__price">Вага: <data value="10">10 кг</data></p>
+                            <div class="card__footer">
+                                <span class="card__price">Вага: <data value="10">10 кг</data></span>
+                                <a href="details-beagle.html" class="btn btn-secondary">Детальніше</a>
+                            </div>
                         </div>
                     </article>
                 </li>
 
+                <!-- Картка 4 -->
                 <li>
                     <article class="card">
                         <img class="card__image" src="images/poodle-800.jpg" alt="Пудель" width="400" height="300" loading="lazy">
@@ -112,11 +132,15 @@
                             </div>
                             <h3 class="card__title"><a href="details-poodle.html">Пудель</a></h3>
                             <p class="card__desc">Розумний і елегантний компаньйон. Майже не линяє, тому підходить людям з алергією.</p>
-                            <p class="card__price">Вага: <data value="7">7 кг</data></p>
+                            <div class="card__footer">
+                                <span class="card__price">Вага: <data value="7">7 кг</data></span>
+                                <a href="details-poodle.html" class="btn btn-secondary">Детальніше</a>
+                            </div>
                         </div>
                     </article>
                 </li>
 
+                <!-- Картка 5 -->
                 <li>
                     <article class="card">
                         <img class="card__image" src="images/yorkie-800.jpg" alt="Йоркширський тер'єр" width="400" height="300" loading="lazy">
@@ -127,11 +151,15 @@
                             </div>
                             <h3 class="card__title"><a href="details-yorkie.html">Йоркширський тер'єр</a></h3>
                             <p class="card__desc">Маленький, але сміливий пес із характером. Популярний завдяки компактним розмірам.</p>
-                            <p class="card__price">Вага: <data value="3">3 кг</data></p>
+                            <div class="card__footer">
+                                <span class="card__price">Вага: <data value="3">3 кг</data></span>
+                                <a href="details-yorkie.html" class="btn btn-secondary">Детальніше</a>
+                            </div>
                         </div>
                     </article>
                 </li>
 
+                <!-- Картка 6 -->
                 <li>
                     <article class="card">
                         <img class="card__image" src="images/bordercollie-800.jpg" alt="Бордер-коллі" width="400" height="300" loading="lazy">
@@ -142,7 +170,10 @@
                             </div>
                             <h3 class="card__title"><a href="details-bordercollie.html">Бордер-коллі</a></h3>
                             <p class="card__desc">Надзвичайно розумна та енергійна вівчарська порода. Потребує серйозних навантажень.</p>
-                            <p class="card__price">Вага: <data value="18">18 кг</data></p>
+                            <div class="card__footer">
+                                <span class="card__price">Вага: <data value="18">18 кг</data></span>
+                                <a href="details-bordercollie.html" class="btn btn-secondary">Детальніше</a>
+                            </div>
                         </div>
                     </article>
                 </li>
