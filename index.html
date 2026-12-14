@@ -20,7 +20,6 @@
                 <li><a href="about.html">Про проєкт</a></li>
             </ul>
         </nav>
-        <!-- Новий пошук у шапці -->
         <form class="header-search" role="search">
             <input type="search" placeholder="Пошук породи..." aria-label="Пошук породи">
             <button type="submit" class="btn btn-primary">Знайти</button>
@@ -62,23 +61,23 @@
             <h2 class="visually-hidden">Список порід</h2>
             
             <ul class="card-grid">
+                <!-- Порожній стан (закоментований, для перевірки):
+                <li class="card-grid__empty">Нічого не знайдено</li>
+                -->
+
                 <!-- Картка 1 -->
                 <li>
                     <article class="card">
                         <img class="card__image" src="images/labrador-800.jpg" alt="Лабрадор-ретривер" width="400" height="300" loading="lazy">
-                        <div class="card__content">
-                            <div class="card__meta">
-                                <span class="badge">Велика</span>
-                                <span data-in-stock="true">В наявності</span>
-                            </div>
-                            <h3 class="card__title"><a href="details-labrador.html">Лабрадор-ретривер</a></h3>
-                            <p class="card__desc">Доброзичливий, розумний і активний компаньйон. Ідеальний для сімей з дітьми.</p>
-                            
-                            <!-- Нижня частина картки -->
-                            <div class="card__footer">
-                                <span class="card__price">Вага: <data value="30">30 кг</data></span>
-                                <a href="details-labrador.html" class="btn btn-secondary">Детальніше</a>
-                            </div>
+                        <div class="card__meta">
+                            <span class="badge">Велика</span>
+                            <span data-in-stock="true">В наявності</span>
+                        </div>
+                        <h3 class="card__title"><a href="details-labrador.html">Лабрадор-ретривер</a></h3>
+                        <p class="card__desc">Доброзичливий, розумний і активний компаньйон. Ідеальний для сімей з дітьми.</p>
+                        <div class="card__footer">
+                            <span class="card__price">Вага: <data value="30">30 кг</data></span>
+                            <a href="details-labrador.html" class="btn btn-secondary">Детальніше</a>
                         </div>
                     </article>
                 </li>
@@ -87,17 +86,15 @@
                 <li>
                     <article class="card">
                         <img class="card__image" src="images/vivcharka-800.jpg" alt="Німецька вівчарка" width="400" height="300" loading="lazy">
-                        <div class="card__content">
-                            <div class="card__meta">
-                                <span class="badge">Велика</span>
-                                <span data-in-stock="true">В наявності</span>
-                            </div>
-                            <h3 class="card__title"><a href="details-vivcharka.html">Німецька вівчарка</a></h3>
-                            <p class="card__desc">Вірний, пильний і працьовитий пес. Часто використовується як службова собака.</p>
-                            <div class="card__footer">
-                                <span class="card__price">Вага: <data value="35">35 кг</data></span>
-                                <a href="details-vivcharka.html" class="btn btn-secondary">Детальніше</a>
-                            </div>
+                        <div class="card__meta">
+                            <span class="badge">Велика</span>
+                            <span data-in-stock="true">В наявності</span>
+                        </div>
+                        <h3 class="card__title"><a href="details-vivcharka.html">Німецька вівчарка</a></h3>
+                        <p class="card__desc">Вірний, пильний і працьовитий пес. Часто використовується як службова собака.</p>
+                        <div class="card__footer">
+                            <span class="card__price">Вага: <data value="35">35 кг</data></span>
+                            <a href="details-vivcharka.html" class="btn btn-secondary">Детальніше</a>
                         </div>
                     </article>
                 </li>
@@ -106,17 +103,15 @@
                 <li>
                     <article class="card">
                         <img class="card__image" src="images/beagle-800.jpg" alt="Бігль" width="400" height="300" loading="lazy">
-                        <div class="card__content">
-                            <div class="card__meta">
-                                <span class="badge">Середня</span>
-                                <span data-in-stock="true">В наявності</span>
-                            </div>
-                            <h3 class="card__title"><a href="details-beagle.html">Бігль</a></h3>
-                            <p class="card__desc">Веселий і невтомний мисливець. Має гострий нюх і потребує регулярних прогулянок.</p>
-                            <div class="card__footer">
-                                <span class="card__price">Вага: <data value="10">10 кг</data></span>
-                                <a href="details-beagle.html" class="btn btn-secondary">Детальніше</a>
-                            </div>
+                        <div class="card__meta">
+                            <span class="badge">Середня</span>
+                            <span data-in-stock="true">В наявності</span>
+                        </div>
+                        <h3 class="card__title"><a href="details-beagle.html">Бігль</a></h3>
+                        <p class="card__desc">Веселий і невтомний мисливець. Має гострий нюх і потребує регулярних прогулянок.</p>
+                        <div class="card__footer">
+                            <span class="card__price">Вага: <data value="10">10 кг</data></span>
+                            <a href="details-beagle.html" class="btn btn-secondary">Детальніше</a>
                         </div>
                     </article>
                 </li>
@@ -125,17 +120,15 @@
                 <li>
                     <article class="card">
                         <img class="card__image" src="images/poodle-800.jpg" alt="Пудель" width="400" height="300" loading="lazy">
-                        <div class="card__content">
-                            <div class="card__meta">
-                                <span class="badge">Мала</span>
-                                <span data-in-stock="true">В наявності</span>
-                            </div>
-                            <h3 class="card__title"><a href="details-poodle.html">Пудель</a></h3>
-                            <p class="card__desc">Розумний і елегантний компаньйон. Майже не линяє, тому підходить людям з алергією.</p>
-                            <div class="card__footer">
-                                <span class="card__price">Вага: <data value="7">7 кг</data></span>
-                                <a href="details-poodle.html" class="btn btn-secondary">Детальніше</a>
-                            </div>
+                        <div class="card__meta">
+                            <span class="badge">Мала</span>
+                            <span data-in-stock="true">В наявності</span>
+                        </div>
+                        <h3 class="card__title"><a href="details-poodle.html">Пудель</a></h3>
+                        <p class="card__desc">Розумний і елегантний компаньйон. Майже не линяє, тому підходить людям з алергією.</p>
+                        <div class="card__footer">
+                            <span class="card__price">Вага: <data value="7">7 кг</data></span>
+                            <a href="details-poodle.html" class="btn btn-secondary">Детальніше</a>
                         </div>
                     </article>
                 </li>
@@ -144,17 +137,15 @@
                 <li>
                     <article class="card">
                         <img class="card__image" src="images/yorkie-800.jpg" alt="Йоркширський тер'єр" width="400" height="300" loading="lazy">
-                        <div class="card__content">
-                            <div class="card__meta">
-                                <span class="badge">Мала</span>
-                                <span data-in-stock="true">В наявності</span>
-                            </div>
-                            <h3 class="card__title"><a href="details-yorkie.html">Йоркширський тер'єр</a></h3>
-                            <p class="card__desc">Маленький, але сміливий пес із характером. Популярний завдяки компактним розмірам.</p>
-                            <div class="card__footer">
-                                <span class="card__price">Вага: <data value="3">3 кг</data></span>
-                                <a href="details-yorkie.html" class="btn btn-secondary">Детальніше</a>
-                            </div>
+                        <div class="card__meta">
+                            <span class="badge">Мала</span>
+                            <span data-in-stock="true">В наявності</span>
+                        </div>
+                        <h3 class="card__title"><a href="details-yorkie.html">Йоркширський тер'єр</a></h3>
+                        <p class="card__desc">Маленький, але сміливий пес із характером. Популярний завдяки компактним розмірам.</p>
+                        <div class="card__footer">
+                            <span class="card__price">Вага: <data value="3">3 кг</data></span>
+                            <a href="details-yorkie.html" class="btn btn-secondary">Детальніше</a>
                         </div>
                     </article>
                 </li>
@@ -163,17 +154,15 @@
                 <li>
                     <article class="card">
                         <img class="card__image" src="images/bordercollie-800.jpg" alt="Бордер-коллі" width="400" height="300" loading="lazy">
-                        <div class="card__content">
-                            <div class="card__meta">
-                                <span class="badge">Середня</span>
-                                <span data-in-stock="false">Немає в наявності</span>
-                            </div>
-                            <h3 class="card__title"><a href="details-bordercollie.html">Бордер-коллі</a></h3>
-                            <p class="card__desc">Надзвичайно розумна та енергійна вівчарська порода. Потребує серйозних навантажень.</p>
-                            <div class="card__footer">
-                                <span class="card__price">Вага: <data value="18">18 кг</data></span>
-                                <a href="details-bordercollie.html" class="btn btn-secondary">Детальніше</a>
-                            </div>
+                        <div class="card__meta">
+                            <span class="badge">Середня</span>
+                            <span data-in-stock="false">Немає в наявності</span>
+                        </div>
+                        <h3 class="card__title"><a href="details-bordercollie.html">Бордер-коллі</a></h3>
+                        <p class="card__desc">Надзвичайно розумна та енергійна вівчарська порода. Потребує серйозних навантажень.</p>
+                        <div class="card__footer">
+                            <span class="card__price">Вага: <data value="18">18 кг</data></span>
+                            <a href="details-bordercollie.html" class="btn btn-secondary">Детальніше</a>
                         </div>
                     </article>
                 </li>

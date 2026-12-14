@@ -7,10 +7,8 @@
         padding: 0;
     }
 
-    body {
-        min-block-size: 100vh;
-        line-height: 1.5;
-        -webkit-font-smoothing: antialiased;
+    html, body {
+        min-block-size: 100%;
     }
 
     img, picture, video, canvas, svg {
@@ -37,7 +35,6 @@
         --color-border: #e8e2da;
         --color-focus: #4a90e2;
         --color-error: #d32f2f;
-        --color-success: #2e9e5b;
 
         --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
         --font-heading: Georgia, serif;
@@ -96,17 +93,30 @@
 }
 
 @layer components {
-    /* --- Шапка (Flexbox) --- */
+    body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas:
+            "header"
+            "main"
+            "footer";
+        min-block-size: 100dvh;
+    }
+
+    body > header { grid-area: header; }
+    body > main   { grid-area: main; }
+    body > footer { grid-area: footer; }
+
     .site-header {
         background-color: var(--color-surface);
         border-block-end: 1px solid var(--color-border);
         padding-block: var(--space-m);
         padding-inline: var(--space-l);
         display: flex;
-        flex-wrap: wrap; 
+        flex-wrap: wrap;
         align-items: center;
         gap: var(--space-l);
-        margin-block-end: var(--space-xl);
     }
 
     .site-header .logo {
@@ -160,6 +170,7 @@
 
     .container {
         max-inline-size: 1200px;
+        inline-size: 100%;
         margin-inline: auto;
         padding-inline: var(--space-m);
         padding-block-end: var(--space-xl);
@@ -250,43 +261,62 @@
 
     .card-grid {
         list-style: none;
-        display: flex;
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
         gap: var(--space-l);
     }
 
+    .card-grid__empty {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: var(--space-xl);
+        color: var(--color-text-muted);
+        background: var(--color-surface);
+        border: 1px dashed var(--color-border);
+        border-radius: var(--radius-m);
+    }
+
     .card-grid > li {
-        flex: 1 1 18rem;
-        display: flex;
+        display: grid;
+        grid-row: span 5;
+        grid-template-rows: subgrid;
     }
 
     .card {
+        display: grid;
+        grid-row: span 5;
+        grid-template-rows: subgrid;
+        row-gap: var(--space-s);
         background-color: var(--color-surface);
         border: 1px solid var(--color-border);
         border-radius: var(--radius-m);
         overflow: hidden;
         box-shadow: var(--shadow-card);
-        display: flex;
-        flex-direction: column;
         inline-size: 100%;
     }
 
     .card__image {
         inline-size: 100%;
-        aspect-ratio: 4/3;
+        aspect-ratio: 4 / 3;
         object-fit: cover;
         border-block-end: 1px solid var(--color-border);
     }
 
     .card__content {
-        padding: var(--space-m);
+        display: contents; 
+    }
+
+    .card__meta {
         display: flex;
-        flex-direction: column;
-        gap: var(--space-s);
-        flex-grow: 1;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 var(--space-m);
+        font-size: 0.85rem;
+        color: var(--color-text-muted);
     }
 
     .card__title {
+        padding: 0 var(--space-m);
         font-size: 1.25rem;
         margin: 0;
     }
@@ -300,21 +330,19 @@
         color: var(--color-accent);
     }
 
-    .card__footer {
-        margin-block-start: auto; 
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding-block-start: var(--space-m);
-        border-block-start: 1px dashed var(--color-border);
+    .card__desc {
+        padding: 0 var(--space-m);
+        color: var(--color-text-muted);
+        font-size: 0.9rem;
     }
 
-    .card__meta {
+    .card__footer {
         display: flex;
-        justify-content: space-between;
         align-items: center;
-        font-size: 0.85rem;
-        color: var(--color-text-muted);
+        justify-content: space-between;
+        padding: var(--space-m);
+        border-block-start: 1px dashed var(--color-border);
+        margin-block-start: auto;
     }
 
     .badge {
@@ -349,15 +377,14 @@
     }
 
     .details-top {
-        display: flex;
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
         gap: var(--space-l);
         margin-block-end: var(--space-xl);
-        align-items: flex-start;
+        align-items: start;
     }
 
     .details-figure {
-        flex: 1 1 300px;
         margin: 0;
     }
 
@@ -374,9 +401,9 @@
     }
 
     .details-dl {
-        flex: 1 1 300px;
-        display: flex;
-        flex-direction: column;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        gap: var(--space-s) var(--space-m);
         background: var(--color-surface);
         padding: var(--space-l);
         border-radius: var(--radius-m);
@@ -386,10 +413,7 @@
     .details-dl dt {
         color: var(--color-text-muted);
         font-weight: 600;
-        margin-block-start: var(--space-s);
     }
-    
-    .details-dl dt:first-child { margin-block-start: 0; }
 
     .details-dl dd {
         margin: 0;
@@ -470,11 +494,26 @@
         margin-block-start: var(--space-xs);
     }
 
+    /* GRID для форми */
     .form-fieldset {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+        gap: var(--space-m);
         border: 1px solid var(--color-border);
         border-radius: var(--radius-m);
         padding: var(--space-m);
         margin-block-end: var(--space-l);
+    }
+
+    .form-fieldset .form-group,
+    .form-fieldset .form-actions {
+        margin-block-end: 0;
+    }
+
+    .form-fieldset .form-group--full,
+    .form-fieldset fieldset,
+    .form-fieldset .form-actions {
+        grid-column: 1 / -1;
     }
 
     .form-legend {
@@ -534,6 +573,7 @@
         block-size: 1.2rem;
     }
 
+    /* --- FAQ --- */
     .faq-item {
         background: var(--color-surface);
         border: 1px solid var(--color-border);
@@ -577,6 +617,7 @@
         color: var(--color-text-muted);
     }
 
+    /* --- Підвал --- */
     .site-footer {
         background-color: var(--color-surface);
         border-block-start: 1px solid var(--color-border);
@@ -588,7 +629,6 @@
         align-items: center;
         color: var(--color-text-muted);
         font-size: 0.9rem;
-        margin-block-start: var(--space-xl);
     }
 }
 
