@@ -278,13 +278,13 @@
 
     .card-grid > li {
         display: grid;
-        grid-row: span 5;
+        grid-row: span 7;
         grid-template-rows: subgrid;
     }
 
     .card {
         display: grid;
-        grid-row: span 5;
+        grid-row: span 7;
         grid-template-rows: subgrid;
         row-gap: var(--space-s);
         background-color: var(--color-surface);

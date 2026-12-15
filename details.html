@@ -3,125 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Детальна інформація про породу Лабрадор-ретривер: характеристики, вага, тривалість життя та порівняння за статтю.">
-    <title>Лабрадор-ретривер — Довідник</title>
+    <meta name="description" content="Детальна інформація про породу собаки.">
+    <title>Деталі породи — Довідник</title>
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
 
-    <header>
+    <header class="site-header">
         <a href="index.html" class="logo">
             <span aria-hidden="true">🐾</span> Породи собак
         </a>
-        <nav aria-label="Основна навігація">
+        <nav class="site-nav" aria-label="Основна навігація">
             <ul>
                 <li><a href="index.html">Каталог</a></li>
                 <li><a href="about.html">Про проєкт</a></li>
             </ul>
         </nav>
+        <form class="header-search" role="search">
+            <input type="search" placeholder="Пошук породи..." aria-label="Пошук породи">
+            <button type="submit" class="btn btn-primary">Знайти</button>
+        </form>
     </header>
 
-    <main>
-        <!-- Хлібні крихти -->
-        <nav aria-label="Хлібні крихти">
+    <main class="container">
+        <nav class="breadcrumbs" aria-label="Хлібні крихти">
             <ol>
                 <li><a href="index.html">Каталог</a></li>
-                <li><a href="index.html#catalog">Великі породи</a></li>
-                <li aria-current="page">Лабрадор-ретривер</li>
+                <li aria-current="page" id="breadcrumb-current">Завантаження…</li>
             </ol>
         </nav>
 
-        <p><a href="index.html">&larr; Назад до каталогу</a></p>
+        <div id="details-container" class="details-layout"></div>
 
-        <!-- Внутрішня навігація -->
-        <nav aria-label="На цій сторінці">
-            <h2>На цій сторінці</h2>
-            <ul>
-                <li><a href="#description">Опис</a></li>
-                <li><a href="#characteristics">Характеристики</a></li>
-                <li><a href="#comparison">Порівняння</a></li>
-            </ul>
-        </nav>
-
-        <article>
-            <h1>Лабрадор-ретривер</h1>
-
-            <!-- Зображення з picture -->
-            <figure>
-                <picture>
-                    <source type="image/webp" srcset="images/labrador-illustration.webp">
-                    <source type="image/jpeg" srcset="images/labrador-illustration.jpg">
-                    <img src="images/labrador.jpg" alt="Пес породи лабрадор сидить на зеленій траві" width="800" height="600" fetchpriority="high">
-                </picture>
-                <figcaption>Лабрадор-ретривер — одна з найпопулярніших порід у світі.</figcaption>
-            </figure>
-
-            <!-- Опис з текстом -->
-            <section id="description">
-                <h2>Опис</h2>
-                <p><strong>Лабрадор-ретривер</strong> — це одна з найпопулярніших порід у світі. Собаки цієї породи відомі своїм <em>м’яким характером</em>, високим інтелектом та відданістю.</p>
-                <p>Вони чудово підходять як для сімей з дітьми, так і для людей, які ведуть активний спосіб життя. Завдяки своїй витривалості, лабрадори часто використовуються як <abbr title="Собака-помічник">собаки-помічники</abbr> для людей з обмеженими можливостями.</p>
-            </section>
-
-            <!-- Список визначень -->
-            <section id="characteristics">
-                <h2>Характеристики</h2>
-                <dl>
-                    <dt>Категорія (розмірна група)</dt>
-                    <dd>Велика</dd>
-                    
-                    <dt>Середня вага</dt>
-                    <dd><data value="30">30 кг</data></dd>
-                    
-                    <dt>Тривалість життя</dt>
-                    <dd><data value="12">12 років</data></dd>
-                    
-                    <dt>Гіпоалергенність</dt>
-                    <dd>Ні</dd>
-                    
-                    <dt>Дата додавання</dt>
-                    <dd><time datetime="2024-01-15">15 січня 2024 року</time></dd>
-                </dl>
-            </section>
-
-            <!-- Таблиця даних -->
-            <section id="comparison">
-                <h2>Порівняння показників за статтю</h2>
-                <table>
-                    <caption>Середні показники лабрадорів за статтю</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col">Показник</th>
-                            <th scope="col">Самець</th>
-                            <th scope="col">Самиця</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row">Зріст у холці</th>
-                            <td><data value="57">57 см</data></td>
-                            <td><data value="55">55 см</data></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Вага</th>
-                            <td><data value="32">32 кг</data></td>
-                            <td><data value="28">28 кг</data></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Тривалість життя</th>
-                            <td><data value="12">12 років</data></td>
-                            <td><data value="13">13 років</data></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </section>
-        </article>
+        <p class="mb-l"><a href="index.html">&larr; Назад до каталогу</a></p>
     </main>
 
-    <footer>
-        <p>&copy; 2026 Каталог порід собак. Автор: Химинець Ілля.</p>
+    <footer class="site-footer">
+        <p>&copy; 2026 Каталог порід собак. Автор: <strong>Химинець Ілля</strong>.</p>
+        <p><a href="admin.html">Адміністрування</a></p>
     </footer>
 
+    <script type="module" src="js/details-page.js"></script>
 </body>
 </html>
