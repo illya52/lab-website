@@ -28,36 +28,48 @@
     </header>
 
     <main class="container">
-        <section id="filters" class="filters-panel">
-            <h1 class="visually-hidden">Каталог порід</h1>
-            <div class="filter-group">
-                <label class="form-label" for="search">Пошук у каталозі</label>
-                <input class="form-control" type="search" id="search" name="search" placeholder="Назва породи...">
+<section id="filters" class="filters-panel">
+    <h1 class="visually-hidden">Каталог порід</h1>
+    <form id="filters-form" action="#" method="get">
+        <div class="filter-group">
+            <label class="form-label" for="search">Пошук у каталозі</label>
+            <input class="form-control" type="search" id="search" name="query" placeholder="Назва породи...">
+        </div>
+        <fieldset class="filter-group" style="border: none;">
+            <legend class="form-label">Розмірна група</legend>
+            <div class="chips">
+                <label class="chip"><input type="radio" name="category" value="all" checked> Усі</label>
+                <label class="chip"><input type="radio" name="category" value="Мала"> Малі</label>
+                <label class="chip"><input type="radio" name="category" value="Середня"> Середні</label>
+                <label class="chip"><input type="radio" name="category" value="Велика"> Великі</label>
+                <label class="chip"><input type="radio" name="category" value="Екзотична"> Екзотична</label>
             </div>
-            <fieldset class="filter-group" style="border: none;">
-                <legend class="form-label">Розмірна група</legend>
-                <div class="chips">
-                    <label class="chip"><input type="radio" name="size" value="all" checked> Усі</label>
-                    <label class="chip"><input type="radio" name="size" value="small"> Малі</label>
-                    <label class="chip"><input type="radio" name="size" value="medium"> Середні</label>
-                    <label class="chip"><input type="radio" name="size" value="large"> Великі</label>
-                </div>
-            </fieldset>
-            <div class="filter-group">
-                <label class="form-label" for="sort">Сортувати за:</label>
-                <select class="form-control" id="sort" name="sort">
-                    <option value="name">назвою</option>
-                    <option value="weight">вагою</option>
-                    <option value="lifespan">тривалістю життя</option>
-                </select>
-            </div>
-            <button type="submit" class="btn btn-primary">Застосувати</button>
-        </section>
+        </fieldset>
+        <div class="filter-group">
+            <label class="form-label" for="sort">Сортувати за:</label>
+            <select class="form-control" id="sort" name="sort">
+                <option value="title-asc">назвою (А–Я)</option>
+                <option value="weight-asc">вагою (зростання)</option>
+                <option value="weight-desc">вагою (спадання)</option>
+                <option value="lifespan-desc">тривалістю життя</option>
+                <option value="date-desc">датою (новіші)</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Застосувати</button>
+        <button type="reset" class="btn btn-secondary">Скинути</button>
+    </form>
+</section>
+
 
         <section id="catalog">
             <h2 class="visually-hidden">Список порід</h2>
             <ul class="card-grid" id="catalog-list"></ul>
         </section>
+<section id="stats" class="filters-panel">
+    <h2>Статистика відібраних</h2>
+    <p id="found-count" aria-live="polite">Знайдено: 0</p>
+    <dl id="stats-list" class="details-dl"></dl>
+</section>
     </main>
 
     <template id="card-template">
@@ -89,18 +101,34 @@
         <p><a href="admin.html">Адміністрування</a></p>
     </footer>
 <script type="module">
-    import { pluralize, formatDate, formatPrice } from './js/format.js';
+import { dogs } from './js/data.js';
+import { filterByQuery, applyFilters, calculateStats, countByCategory } from './js/collection.js';
 
-    const forms = { one: 'порода', few: 'породи', many: 'порід', other: 'породи' };
+console.assert(filterByQuery(dogs, 'ЛАБРАДОР').length === 1, 'Пошук нечутливий до регістру');
+console.assert(filterByQuery(dogs, '  лабрадор  ').length === 1, 'Пошук ігнорує пробіли');
+console.assert(filterByQuery(dogs, '').length === dogs.length, 'Порожній запит повертає всі');
+console.assert(filterByQuery(dogs, 'невідомо').length === 0, 'Невідомий запит — 0');
 
-    console.assert(pluralize(1, forms) === 'порода', 'pluralize(1) має бути «порода»');
-    console.assert(pluralize(2, forms) === 'породи', 'pluralize(2) має бути «породи»');
-    console.assert(pluralize(5, forms) === 'порід', 'pluralize(5) має бути «порід»');
-    console.assert(pluralize(11, forms) === 'порід', 'pluralize(11) має бути «порід»');
-    console.assert(pluralize(21, forms) === 'порода', 'pluralize(21) має бути «порода»');
-    console.assert(pluralize(22, forms) === 'породи', 'pluralize(22) має бути «породи»');
-    console.assert(pluralize(111, forms) === 'порід', 'pluralize(111) має бути «порід»');
-    console.assert(formatDate('2026-02-14') === '14 лютого 2026 р.', 'formatDate(2026-02-14) має бути «14 лютого 2026 р.»');
+const sorted = applyFilters(dogs, { query: '', category: 'all', sort: 'title-asc' });
+const titles = sorted.map((d) => d.title);
+const collator = new Intl.Collator('uk-UA');
+const sortedTitles = applyFilters(dogs, { query: '', category: 'all', sort: 'title-asc' })
+    .map((d) => d.title);
+const isSorted = sortedTitles.every((t, i, arr) => i === 0 || collator.compare(arr[i - 1], t) <= 0);
+console.assert(isSorted, 'Назви відсортовані за українською абеткою');
+console.assert(titles.indexOf('Євразієць') > titles.indexOf('Далматин'), 'Є після Д');
+console.assert(titles.indexOf('Ірландський сетер') > titles.indexOf('Євразієць'), 'І після Є');
+
+const beforeIds = dogs.map((d) => d.id).join(',');
+applyFilters(dogs, { query: 'лабрадор', category: 'all', sort: 'weight-desc' });
+const afterIds = dogs.map((d) => d.id).join(',');
+console.assert(beforeIds === afterIds, 'Вихідний масив не змінюється');
+
+const statsEmpty = calculateStats([]);
+console.assert(statsEmpty.average === null && statsEmpty.min === null, 'Порожня статистика — null');
+
+const byCat = countByCategory(dogs);
+console.assert((byCat['Екзотична'] || 0) === 0, 'Категорія без позицій — 0');
 </script>
     <script type="module" src="js/main.js"></script>
 </body>
