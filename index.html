@@ -102,33 +102,35 @@
     </footer>
 <script type="module">
 import { dogs } from './js/data.js';
-import { filterByQuery, applyFilters, calculateStats, countByCategory } from './js/collection.js';
+import { validateTitleUnique, validateNotInFuture, validateTrimmedMin, validateLifespanRange, validateConsultDate } from './js/validators.js';
+import { formDataToItem } from './js/form-data.js';
 
-console.assert(filterByQuery(dogs, 'ЛАБРАДОР').length === 1, 'Пошук нечутливий до регістру');
-console.assert(filterByQuery(dogs, '  лабрадор  ').length === 1, 'Пошук ігнорує пробіли');
-console.assert(filterByQuery(dogs, '').length === dogs.length, 'Порожній запит повертає всі');
-console.assert(filterByQuery(dogs, 'невідомо').length === 0, 'Невідомий запит — 0');
+const ctx = { items: dogs, today: '2026-12-17', tomorrow: '2026-12-18', currentId: null };
 
-const sorted = applyFilters(dogs, { query: '', category: 'all', sort: 'title-asc' });
-const titles = sorted.map((d) => d.title);
-const collator = new Intl.Collator('uk-UA');
-const sortedTitles = applyFilters(dogs, { query: '', category: 'all', sort: 'title-asc' })
-    .map((d) => d.title);
-const isSorted = sortedTitles.every((t, i, arr) => i === 0 || collator.compare(arr[i - 1], t) <= 0);
-console.assert(isSorted, 'Назви відсортовані за українською абеткою');
-console.assert(titles.indexOf('Євразієць') > titles.indexOf('Далматин'), 'Є після Д');
-console.assert(titles.indexOf('Ірландський сетер') > titles.indexOf('Євразієць'), 'І після Є');
+console.assert(validateTitleUnique('Лабрадор-ретривер', ctx) !== '', 'Дублікат назви — помилка');
+console.assert(validateTitleUnique('  лабрадор-ретривер  ', ctx) !== '', 'Дублікат з регістром/пробілами');
+console.assert(validateTitleUnique('Унікальна порода', ctx) === '', 'Унікальна назва — ок');
+console.assert(validateTitleUnique('Лабрадор-ретривер', { ...ctx, currentId: 'labrador' }) === '', 'Редагування себе — ок');
+console.assert(validateNotInFuture('2026-12-17', ctx) === '', 'Сьогодні — ок');
+console.assert(validateNotInFuture('2026-12-18', ctx) !== '', 'Завтра — помилка');
+console.assert(validateTrimmedMin('   ', ctx, 2) !== '', 'Пробіли — помилка');
+console.assert(validateTrimmedMin(' ab ', ctx, 2) === '', '2 символи після trim — ок');
+console.assert(validateLifespanRange('20', { lifespanMin: '20', lifespanMax: '10' }) !== '', 'min > max — помилка');
+console.assert(validateLifespanRange('10', { lifespanMin: '10', lifespanMax: '20' }) === '', 'min ≤ max — ок');
+console.assert(validateConsultDate('2026-12-18', ctx) === '', 'Завтра — ок');
+console.assert(validateConsultDate('2026-12-17', ctx) !== '', 'Сьогодні — помилка');
 
-const beforeIds = dogs.map((d) => d.id).join(',');
-applyFilters(dogs, { query: 'лабрадор', category: 'all', sort: 'weight-desc' });
-const afterIds = dogs.map((d) => d.id).join(',');
-console.assert(beforeIds === afterIds, 'Вихідний масив не змінюється');
-
-const statsEmpty = calculateStats([]);
-console.assert(statsEmpty.average === null && statsEmpty.min === null, 'Порожня статистика — null');
-
-const byCat = countByCategory(dogs);
-console.assert((byCat['Екзотична'] || 0) === 0, 'Категорія без позицій — 0');
+const fd = new FormData();
+fd.set('title', '  Нова   порода  ');
+fd.set('category', 'Мала');
+fd.set('weight', '7.5');
+fd.set('lifespan', '');
+const item = formDataToItem(fd, 'test-id');
+console.assert(item.title === 'Нова порода', 'Нормалізація пробілів');
+console.assert(item.weight === 7.5, 'Число з рядка');
+console.assert(item.lifespan === null, 'Порожнє число → null');
+console.assert(item.inStock === false, 'Невідмічений прапорець → false');
+console.assert(item.id === 'test-id', 'id передано');
 </script>
     <script type="module" src="js/main.js"></script>
 </body>

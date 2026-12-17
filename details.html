@@ -9,7 +9,6 @@
     <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
-
     <header class="site-header">
         <a href="index.html" class="logo">
             <span aria-hidden="true">🐾</span> Породи собак
@@ -20,10 +19,6 @@
                 <li><a href="about.html">Про проєкт</a></li>
             </ul>
         </nav>
-        <form class="header-search" role="search">
-            <input type="search" placeholder="Пошук породи..." aria-label="Пошук породи">
-            <button type="submit" class="btn btn-primary">Знайти</button>
-        </form>
     </header>
 
     <main class="container">
@@ -36,6 +31,42 @@
 
         <div id="details-container" class="details-layout"></div>
 
+        <section id="feedback" aria-labelledby="feedback-title" class="form-fieldset">
+            <h2 id="feedback-title" class="form-legend">Відгук</h2>
+            <div id="form-errors" aria-live="polite" class="form-errors"></div>
+            <form id="feedback-form" action="details.html" method="get">
+                <div class="form-group">
+                    <label class="form-label" for="user-email">Електронна пошта</label>
+                    <input class="form-control" type="email" id="user-email" name="userEmail" required
+                           aria-describedby="user-email-error">
+                    <p class="form-error" id="user-email-error"></p>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="user-phone">Телефон</label>
+                    <input class="form-control" type="tel" id="user-phone" name="userPhone"
+                           pattern="\+380\d{9}" aria-describedby="user-phone-hint user-phone-error">
+                    <small class="form-hint" id="user-phone-hint">Формат: +380XXXXXXXXX</small>
+                    <p class="form-error" id="user-phone-error"></p>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="user-comment">Коментар</label>
+                    <textarea class="form-control" id="user-comment" name="comment" rows="4"
+                              minlength="10" maxlength="500" aria-describedby="user-comment-error"></textarea>
+                    <p class="form-error" id="user-comment-error"></p>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="consultDate">Дата консультації</label>
+                    <input class="form-control" type="date" id="consultDate" name="consultDate"
+                           aria-describedby="consultDate-error">
+                    <p class="form-error" id="consultDate-error"></p>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Надіслати відгук</button>
+                </div>
+            </form>
+            <p id="feedback-success" aria-live="polite" hidden></p>
+        </section>
+
         <p class="mb-l"><a href="index.html">&larr; Назад до каталогу</a></p>
     </main>
 
@@ -45,5 +76,6 @@
     </footer>
 
     <script type="module" src="js/details-page.js"></script>
+    <script type="module" src="js/feedback.js"></script>
 </body>
 </html>

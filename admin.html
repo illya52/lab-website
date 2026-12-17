@@ -3,13 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Адміністративна панель.">
+    <meta name="description" content="Адміністративна панель для керування каталогом порід собак.">
     <title>Адміністрування — Довідник</title>
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
-
     <header class="site-header">
         <a href="index.html" class="logo">
             <span aria-hidden="true">🐾</span> Породи собак
@@ -26,58 +25,102 @@
         <h1>Адміністрування</h1>
         <p class="mb-l">Ця сторінка — навчальна імітація адміністративного інтерфейсу.</p>
 
-        <section class="mb-l">
-            <h2>Позиції каталогу</h2>
-            <table class="data-table">
-                <caption>Список порід у каталозі</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">Назва</th>
-                        <th scope="col">Категорія</th>
-                        <th scope="col" class="num">Вага, кг</th>
-                        <th scope="col">Дії</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Лабрадор-ретривер</td>
-                        <td>Велика</td>
-                        <td class="num">30</td>
-                        <td><a href="admin-edit.html">Редагувати</a></td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-
-        <section class="details-layout">
-            <h2>Додати породу</h2>
-            <form action="admin.html" method="get">
+        <section id="form-wrap">
+            <div id="form-errors" aria-live="polite" class="form-errors"></div>
+            <form id="dog-form" action="admin.html" method="get">
                 <fieldset class="form-fieldset">
                     <legend class="form-legend">Основні дані</legend>
+
                     <div class="form-group">
-                        <label class="form-label" for="dog-name">Назва</label>
-                        <input class="form-control" type="text" id="dog-name" name="name" required minlength="3">
+                        <label class="form-label" for="dog-title">Назва</label>
+                        <input class="form-control" type="text" id="dog-title" name="title"
+                               required minlength="2" maxlength="60"
+                               aria-describedby="dog-title-hint dog-title-error">
+                        <small class="form-hint" id="dog-title-hint">Від 2 до 60 символів.</small>
+                        <p class="form-error" id="dog-title-error"></p>
                     </div>
+
                     <div class="form-group">
                         <label class="form-label" for="dog-category">Розмірна група</label>
-                        <select class="form-control" id="dog-category" name="category" required>
+                        <select class="form-control" id="dog-category" name="category" required
+                                aria-describedby="dog-category-error">
                             <option value="">Оберіть категорію</option>
-                            <option value="small">Мала</option>
-                            <option value="medium">Середня</option>
-                            <option value="large">Велика</option>
+                            <option value="Мала">Мала</option>
+                            <option value="Середня">Середня</option>
+                            <option value="Велика">Велика</option>
+                            <option value="Гігантська">Гігантська</option>
                         </select>
+                        <p class="form-error" id="dog-category-error"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="dog-weight">Вага, кг</label>
+                        <input class="form-control" type="number" id="dog-weight" name="weight"
+                               required min="1" max="100" step="0.1"
+                               aria-describedby="dog-weight-error">
+                        <p class="form-error" id="dog-weight-error"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="dog-addedAt">Дата додавання</label>
+                        <input class="form-control" type="date" id="dog-addedAt" name="addedAt"
+                               required min="2024-01-01" max="2030-12-31"
+                               aria-describedby="dog-addedAt-error">
+                        <p class="form-error" id="dog-addedAt-error"></p>
                     </div>
                 </fieldset>
-                <button type="submit" class="btn btn-primary">Додати</button>
-                <button type="reset" class="btn btn-secondary">Очистити</button>
+
+                <fieldset class="form-fieldset">
+                    <legend class="form-legend">Опис і наявність</legend>
+
+                    <div class="form-group">
+                        <label class="form-label" for="dog-desc">Опис</label>
+                        <textarea class="form-control" id="dog-desc" name="description"
+                                  rows="4" maxlength="500"
+                                  aria-describedby="dog-desc-error"></textarea>
+                        <p class="form-error" id="dog-desc-error"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label><input type="checkbox" name="inStock" value="true"> Є в наявності</label>
+                    </div>
+                </fieldset>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Додати</button>
+                    <button type="reset" class="btn btn-secondary">Очистити</button>
+                </div>
             </form>
         </section>
+
+        <section id="preview"></section>
+
+        <template id="card-template">
+            <li>
+                <article class="card">
+                    <img class="card__image" src="" alt="" width="400" height="300" loading="lazy">
+                    <div class="card__meta">
+                        <span class="badge"></span>
+                        <span data-stock="true"></span>
+                    </div>
+                    <h3 class="card__title"><a href="#"></a></h3>
+                    <p class="card__desc"></p>
+                    <p class="card__price"></p>
+                    <p class="card__date"></p>
+                    <div class="card__footer">
+                        <button type="button" class="btn btn-secondary" data-action="favorite" aria-pressed="false">☆ У вибране</button>
+                        <a href="#" class="card__details-link btn btn-secondary">Детальніше</a>
+                    </div>
+                </article>
+            </li>
+        </template>
+
+        <script type="module" src="js/admin-page.js"></script>
     </main>
 
     <footer class="site-footer">
         <p>&copy; 2026 Каталог порід собак. Автор: <strong>Химинець Ілля</strong>.</p>
         <p><a href="admin.html">Адміністрування</a></p>
     </footer>
-
 </body>
 </html>

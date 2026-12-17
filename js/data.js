@@ -243,7 +243,7 @@ export const dogs = [
         description: 'Найвища порода у світі. Спокійний і доброзичливий гігант.',
         inStock: true,
         hypoallergenic: false,
-        image: 'images/vivcharka-800.jpg',
+        image: 'images/dog-800.jpg',
         imageAlt: 'Німецький дог — великий пес',
         stats: [
             { label: 'Зріст у холці', male: '80 см', female: '75 см' },
