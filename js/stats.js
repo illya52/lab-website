@@ -1,8 +1,4 @@
-import { formatPrice } from './format.js';
-import { pluralize } from './format.js';
 export function renderStats(container, stats) {
-    if (!container)
-        return;
     container.replaceChildren();
     const addPair = (label, value) => {
         const dt = document.createElement('dt');

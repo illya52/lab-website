@@ -1,7 +1,9 @@
+import type { Breed } from './types/breed.js';
+import type { FilterState } from './types/filter-state.js';
 import { createCard } from './card.js';
 import { createHighlightedText } from './highlight.js';
 
-export function createEmptyState(state, totalItems) {
+export function createEmptyState(state: FilterState, totalItems: number): HTMLLIElement {
     const li = document.createElement('li');
     li.className = 'card-grid__empty';
 
@@ -12,7 +14,7 @@ export function createEmptyState(state, totalItems) {
 
     const p = document.createElement('p');
     const query = state.query.trim();
-    const parts = [];
+    const parts: string[] = [];
     if (query) parts.push(`за запитом «${query}»`);
     if (state.category !== 'all') parts.push(`у категорії «${state.category}»`);
     p.textContent = `За ${parts.join(' ')} нічого не знайдено.`;
@@ -28,19 +30,25 @@ export function createEmptyState(state, totalItems) {
     return li;
 }
 
-export function renderCatalog(listEl, items, template, state, totalItems) {
-    if (!items.length) {
+export function renderCatalog(
+    listEl: HTMLUListElement,
+    items: readonly Breed[],
+    template: HTMLTemplateElement,
+    state: FilterState,
+    totalItems: number,
+): number {
+    if (items.length === 0) {
         listEl.replaceChildren(createEmptyState(state, totalItems));
         return 0;
     }
 
     const nodes = items.map((item) => {
-        const card = createCard(item, template);
-        const titleLink = card.querySelector('.card__title a');
+        const li = createCard(item, template);
+        const titleLink = li.querySelector('.card__title a');
         if (titleLink) {
             titleLink.replaceChildren(...createHighlightedText(item.title, state.query));
         }
-        return card;
+        return li;
     });
     listEl.replaceChildren(...nodes);
     return nodes.length;

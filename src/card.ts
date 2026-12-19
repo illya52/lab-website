@@ -1,0 +1,45 @@
+import type { Breed } from './types/breed.js';
+import { requireElement } from './dom.js';
+import { formatDate, formatPrice, buildDetailsUrl } from './format.js';
+
+export function createCard(item: Breed, template: HTMLTemplateElement): HTMLLIElement {
+    const fragment = document.importNode(template.content, true);
+    const card = requireElement<HTMLLIElement>('li', HTMLLIElement, fragment);
+
+    card.dataset.id = item.id;
+    card.dataset.inStock = String(item.inStock);
+
+    const img = requireElement<HTMLImageElement>('.card__image', HTMLImageElement, card);
+    img.src = item.image;
+    img.alt = item.imageAlt;
+
+    requireElement<HTMLElement>('.badge', HTMLElement, card).textContent = item.category;
+
+    const stockEl = requireElement<HTMLElement>('[data-stock]', HTMLElement, card);
+    stockEl.textContent = item.inStock ? 'В наявності' : 'Немає в наявності';
+    stockEl.dataset.inStock = String(item.inStock);
+
+    const titleLink = requireElement<HTMLAnchorElement>('.card__title a', HTMLAnchorElement, card);
+    titleLink.textContent = item.title;
+    titleLink.href = buildDetailsUrl(item.id);
+
+    requireElement<HTMLElement>('.card__desc', HTMLElement, card).textContent = item.description;
+
+    const priceEl = requireElement<HTMLElement>('.card__price', HTMLElement, card);
+    priceEl.textContent = '';
+    const dataEl = document.createElement('data');
+    dataEl.value = String(item.weight);
+    dataEl.textContent = `${item.weight} кг`;
+    priceEl.append('Вага: ', dataEl);
+
+    const dateEl = requireElement<HTMLElement>('.card__date', HTMLElement, card);
+    const timeEl = document.createElement('time');
+    timeEl.dateTime = item.addedAt;
+    timeEl.textContent = formatDate(item.addedAt);
+    dateEl.append('Додано: ', timeEl);
+
+    const detailsLink = requireElement<HTMLAnchorElement>('.card__details-link', HTMLAnchorElement, card);
+    detailsLink.href = buildDetailsUrl(item.id);
+
+    return card;
+}

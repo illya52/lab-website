@@ -1,44 +1,44 @@
 import { dogs } from './data.js';
 import { requireElement } from './dom.js';
 import { applyFilters, calculateStats } from './collection.js';
-import { DEFAULT_STATE, readFilterState } from './filters.js';
+import { readFilterState } from './filters.js';
+import { DEFAULT_STATE } from './types/filter-state.js';
 import { debounce } from './debounce.js';
 import { renderCatalog } from './catalog.js';
 import { renderStats } from './stats.js';
 import { initActions } from './actions.js';
-const listEl = requireElement('#catalog-list');
-const templateEl = requireElement('#card-template');
-const counterEl = requireElement('#favorites-counter');
-const formEl = requireElement('#filters-form');
-const statsEl = requireElement('#stats-list');
-const foundEl = requireElement('#found-count');
+const listEl = requireElement('#catalog-list', HTMLUListElement);
+const templateEl = requireElement('#card-template', HTMLTemplateElement);
+const counterEl = requireElement('#favorites-counter', HTMLElement);
+const formEl = requireElement('#filters-form', HTMLFormElement);
+const statsEl = requireElement('#stats-list', HTMLDListElement);
+const foundEl = requireElement('#found-count', HTMLElement);
 let state = { ...DEFAULT_STATE };
 function update() {
-    console.count('render'); //!!!!
     const filtered = applyFilters(dogs, state);
     const rendered = renderCatalog(listEl, filtered, templateEl, state, dogs.length);
     renderStats(statsEl, calculateStats(filtered));
-    if (foundEl) {
-        foundEl.textContent = `Знайдено: ${rendered}`;
-    }
+    foundEl.textContent = `Знайдено: ${rendered}`;
 }
 formEl.addEventListener('submit', (e) => {
     e.preventDefault();
-    state = readFilterState(formEl);
+    state = readFilterState(new FormData(formEl));
     update();
 });
 formEl.addEventListener('change', (e) => {
+    if (!(e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement))
+        return;
     if (e.target.name === 'sort' || e.target.name === 'category') {
-        state = readFilterState(formEl);
+        state = readFilterState(new FormData(formEl));
         update();
     }
 });
 const debouncedInput = debounce(() => {
-    state = readFilterState(formEl);
+    state = readFilterState(new FormData(formEl));
     update();
 }, 250);
 formEl.addEventListener('input', (e) => {
-    if (e.target.name === 'query') {
+    if (e.target instanceof HTMLInputElement && e.target.name === 'query') {
         debouncedInput();
     }
 });
@@ -47,6 +47,8 @@ formEl.addEventListener('reset', () => {
     setTimeout(update, 0);
 });
 listEl.addEventListener('click', (e) => {
+    if (!(e.target instanceof Element))
+        return;
     const btn = e.target.closest('[data-action="reset-filters"]');
     if (btn) {
         formEl.reset();

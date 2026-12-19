@@ -1,11 +1,13 @@
-import { formatPrice } from './format.js';
-import { pluralize } from './format.js';
-
-export function renderStats(container, stats) {
-    if (!container) return;
+export function renderStats(container: HTMLDListElement, stats: {
+    count: number;
+    average: number | null;
+    min: number | null;
+    max: number | null;
+    hypo: number;
+}): void {
     container.replaceChildren();
 
-    const addPair = (label, value) => {
+    const addPair = (label: string, value: string): void => {
         const dt = document.createElement('dt');
         dt.textContent = label;
         const dd = document.createElement('dd');

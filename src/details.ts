@@ -1,10 +1,15 @@
+import type { Breed } from './types/breed.js';
+import type { LookupResult } from './collection.js';
 import { formatDate } from './format.js';
-import { requireElement } from './dom.js';
 
-export function renderDetails(item, container, breadcrumbLast) {
+export function renderDetails(
+    result: LookupResult,
+    container: HTMLElement,
+    breadcrumbLast: HTMLElement | null,
+): void {
     container.replaceChildren();
 
-    if (!item) {
+    if (result.status === 'not-found') {
         const h1 = document.createElement('h1');
         h1.textContent = 'Позицію не знайдено';
         const p = document.createElement('p');
@@ -18,6 +23,7 @@ export function renderDetails(item, container, breadcrumbLast) {
         return;
     }
 
+    const item = result.item;
     const h1 = document.createElement('h1');
     h1.className = 'details-title';
     h1.textContent = item.title;
@@ -39,7 +45,7 @@ export function renderDetails(item, container, breadcrumbLast) {
 
     const dl = document.createElement('dl');
     dl.className = 'details-dl';
-    const addPair = (dtText, ddNode) => {
+    const addPair = (dtText: string, ddNode: Node): void => {
         const dt = document.createElement('dt');
         dt.textContent = dtText;
         const dd = document.createElement('dd');
@@ -48,14 +54,14 @@ export function renderDetails(item, container, breadcrumbLast) {
     };
     addPair('Категорія', document.createTextNode(item.category));
     const weightData = document.createElement('data');
-    weightData.value = item.weight;
+    weightData.value = String(item.weight);
     weightData.textContent = `${item.weight} кг`;
     addPair('Середня вага', weightData);
     const lifeData = document.createElement('data');
-    lifeData.value = item.lifespan;
+    lifeData.value = String(item.lifespan);
     lifeData.textContent = `${item.lifespan} років`;
     addPair('Тривалість життя', lifeData);
-    addPair('Гіпоалергенність', document.createTextNode(item.inStock ? 'Так' : 'Ні'));
+    addPair('Гіпоалергенність', document.createTextNode(item.hypoallergenic ? 'Так' : 'Ні'));
     const timeEl = document.createElement('time');
     timeEl.dateTime = item.addedAt;
     timeEl.textContent = formatDate(item.addedAt);
@@ -73,7 +79,7 @@ export function renderDetails(item, container, breadcrumbLast) {
     descSection.append(descTitle, descText);
     container.append(descSection);
 
-    if (Array.isArray(item.stats) && item.stats.length) {
+    if (item.stats.length > 0) {
         const tableSection = document.createElement('section');
         tableSection.className = 'mb-l';
         const tableTitle = document.createElement('h2');
@@ -86,17 +92,17 @@ export function renderDetails(item, container, breadcrumbLast) {
 
         const thead = document.createElement('thead');
         const headRow = document.createElement('tr');
-        ['Показник', 'Самець', 'Самиця'].forEach((text) => {
+        for (const text of ['Показник', 'Самець', 'Самиця']) {
             const th = document.createElement('th');
             th.scope = 'col';
             th.textContent = text;
             headRow.append(th);
-        });
+        }
         thead.append(headRow);
         table.append(thead);
 
         const tbody = document.createElement('tbody');
-        item.stats.forEach((row) => {
+        for (const row of item.stats) {
             const tr = document.createElement('tr');
             const th = document.createElement('th');
             th.scope = 'row';
@@ -109,7 +115,7 @@ export function renderDetails(item, container, breadcrumbLast) {
             tdFemale.textContent = row.female;
             tr.append(th, tdMale, tdFemale);
             tbody.append(tr);
-        });
+        }
         table.append(tbody);
         tableSection.append(tableTitle, table);
         container.append(tableSection);

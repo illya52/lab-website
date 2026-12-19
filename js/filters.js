@@ -1,14 +1,13 @@
-export const DEFAULT_STATE = {
-    query: '',
-    category: 'all',
-    sort: 'title-asc',
-};
-export function readFilterState(form) {
-    const data = new FormData(form);
+import { DEFAULT_STATE } from './types/filter-state.js';
+import { isCategoryFilter, isSortKey } from './guards.js';
+import { readText } from './form-values.js';
+export function readFilterState(data) {
+    const category = readText(data, 'category');
+    const sort = readText(data, 'sort');
     return {
-        query: String(data.get('query') ?? DEFAULT_STATE.query),
-        category: String(data.get('category') ?? DEFAULT_STATE.category),
-        sort: String(data.get('sort') ?? DEFAULT_STATE.sort),
+        query: readText(data, 'query'),
+        category: isCategoryFilter(category) ? category : DEFAULT_STATE.category,
+        sort: isSortKey(sort) ? sort : DEFAULT_STATE.sort,
     };
 }
 //# sourceMappingURL=filters.js.map

@@ -1,8 +1,8 @@
-export function requireElement(selector, root = document) {
-    const el = root.querySelector(selector);
-    if (!el) {
-        throw new Error(`Елемент не знайдено: ${selector}`);
+export function requireElement(selector, type, root = document) {
+    const element = root.querySelector(selector);
+    if (!(element instanceof type)) {
+        throw new Error(`Не знайдено елемент ${selector} потрібного типу`);
     }
-    return el;
+    return element;
 }
 //# sourceMappingURL=dom.js.map

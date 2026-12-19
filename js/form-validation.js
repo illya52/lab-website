@@ -1,12 +1,16 @@
-import { getNativeMessage } from './messages.js';
 import { RULES } from './validators.js';
-export function validateField(field, rules = RULES, context = {}) {
+import { getNativeMessage } from './messages.js';
+import { getFields } from './form-fields.js';
+const RULE_MAP = new Map(Object.entries(RULES));
+export function getRules(name) {
+    return RULE_MAP.get(name) ?? [];
+}
+export function validateField(field, context) {
     field.setCustomValidity('');
-    const nativeMessage = getNativeMessage(field);
-    if (nativeMessage !== '')
-        return nativeMessage;
-    const fieldRules = rules[field.name] ?? [];
-    for (const rule of fieldRules) {
+    const native = getNativeMessage(field);
+    if (native !== '')
+        return native;
+    for (const rule of getRules(field.name)) {
         const message = rule(field.value, context);
         if (message !== '') {
             field.setCustomValidity(message);
@@ -27,13 +31,16 @@ export function clearFieldError(field) {
         errorEl.textContent = '';
     field.removeAttribute('aria-invalid');
 }
-export function validateForm(form, rules = RULES, context = {}) {
+export function validateForm(form, context) {
     const errors = [];
-    const fields = form.querySelectorAll('input, select, textarea');
-    fields.forEach((field) => {
+    for (const field of getFields(form)) {
         if (field.type === 'hidden' || field.disabled)
-            return;
-        const message = validateField(field, rules, context);
+            continue;
+        if (field instanceof HTMLInputElement && field.type === 'radio' && field.name === 'rating')
+            continue;
+        if (field instanceof HTMLInputElement && field.type === 'checkbox' && field.name === 'agree')
+            continue;
+        const message = validateField(field, context);
         if (message) {
             showFieldError(field, message);
             errors.push({ field, message });
@@ -41,27 +48,25 @@ export function validateForm(form, rules = RULES, context = {}) {
         else {
             clearFieldError(field);
         }
-    });
+    }
     return errors;
 }
 export function renderErrorSummary(container, errors) {
-    if (!container)
-        return;
     container.replaceChildren();
-    if (!errors.length)
+    if (errors.length === 0)
         return;
     const title = document.createElement('p');
     title.textContent = `У формі є помилки: ${errors.length}`;
     container.append(title);
     const list = document.createElement('ul');
-    errors.forEach(({ field, message }) => {
+    for (const { field, message } of errors) {
         const li = document.createElement('li');
         const a = document.createElement('a');
         a.href = `#${field.id}`;
         a.textContent = message;
         li.append(a);
         list.append(li);
-    });
+    }
     container.append(list);
 }
 //# sourceMappingURL=form-validation.js.map

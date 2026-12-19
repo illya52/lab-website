@@ -25,17 +25,17 @@ export function createEmptyState(state, totalItems) {
     return li;
 }
 export function renderCatalog(listEl, items, template, state, totalItems) {
-    if (!items.length) {
+    if (items.length === 0) {
         listEl.replaceChildren(createEmptyState(state, totalItems));
         return 0;
     }
     const nodes = items.map((item) => {
-        const card = createCard(item, template);
-        const titleLink = card.querySelector('.card__title a');
+        const li = createCard(item, template);
+        const titleLink = li.querySelector('.card__title a');
         if (titleLink) {
             titleLink.replaceChildren(...createHighlightedText(item.title, state.query));
         }
-        return card;
+        return li;
     });
     listEl.replaceChildren(...nodes);
     return nodes.length;

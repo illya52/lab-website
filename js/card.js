@@ -1,34 +1,34 @@
-import { formatDate, buildDetailsUrl } from './format.js';
+import { requireElement } from './dom.js';
+import { formatDate, formatPrice, buildDetailsUrl } from './format.js';
 export function createCard(item, template) {
-    const fragment = template.content.cloneNode(true);
-    const card = fragment.querySelector('.card');
+    const fragment = document.importNode(template.content, true);
+    const card = requireElement('li', HTMLLIElement, fragment);
     card.dataset.id = item.id;
     card.dataset.inStock = String(item.inStock);
-    const img = card.querySelector('.card__image');
+    const img = requireElement('.card__image', HTMLImageElement, card);
     img.src = item.image;
     img.alt = item.imageAlt;
-    card.querySelector('.badge').textContent = item.category;
-    const stockEl = card.querySelector('[data-stock]');
+    requireElement('.badge', HTMLElement, card).textContent = item.category;
+    const stockEl = requireElement('[data-stock]', HTMLElement, card);
     stockEl.textContent = item.inStock ? 'В наявності' : 'Немає в наявності';
     stockEl.dataset.inStock = String(item.inStock);
-    card.querySelector('.card__title a').textContent = item.title;
-    card.querySelector('.card__title a').href = buildDetailsUrl(item.id);
-    card.querySelector('.card__desc').textContent = item.description;
-    const priceEl = card.querySelector('.card__price');
-    priceEl.innerHTML = '';
+    const titleLink = requireElement('.card__title a', HTMLAnchorElement, card);
+    titleLink.textContent = item.title;
+    titleLink.href = buildDetailsUrl(item.id);
+    requireElement('.card__desc', HTMLElement, card).textContent = item.description;
+    const priceEl = requireElement('.card__price', HTMLElement, card);
+    priceEl.textContent = '';
     const dataEl = document.createElement('data');
-    dataEl.value = item.weight;
+    dataEl.value = String(item.weight);
     dataEl.textContent = `${item.weight} кг`;
     priceEl.append('Вага: ', dataEl);
-    const dateEl = card.querySelector('.card__date');
+    const dateEl = requireElement('.card__date', HTMLElement, card);
     const timeEl = document.createElement('time');
     timeEl.dateTime = item.addedAt;
     timeEl.textContent = formatDate(item.addedAt);
     dateEl.append('Додано: ', timeEl);
-    const detailsLink = card.querySelector('.card__details-link');
-    if (detailsLink) {
-        detailsLink.href = buildDetailsUrl(item.id);
-    }
-    return fragment.firstElementChild;
+    const detailsLink = requireElement('.card__details-link', HTMLAnchorElement, card);
+    detailsLink.href = buildDetailsUrl(item.id);
+    return card;
 }
 //# sourceMappingURL=card.js.map

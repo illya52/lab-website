@@ -1,6 +1,6 @@
 import { normalize } from './collection.js';
 
-export function createHighlightedText(text, query) {
+export function createHighlightedText(text: string, query: string): (string | HTMLElement)[] {
     const needle = normalize(query);
     if (needle === '') return [text];
     const lower = text.toLocaleLowerCase('uk-UA');
