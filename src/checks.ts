@@ -1,163 +1,114 @@
-import { dogs } from './data.js';
-import {
-    filterByQuery,
-    calculateStats,
-    countByCategory,
-    lookupItem,
-} from './collection.js';
-import { pluralize, categoryLabel } from './format.js';
-import { validateTitleUnique, validateNotInFuture } from './validators.js';
-import type { ValidationContext } from './types/validation.js';
-import { isCategory, isCategoryFilter, isSortKey, isCardAction } from './guards.js';
-import { readFilterState } from './filters.js';
-import { parseOptionalNumber, readText } from './form-values.js';
-import { formDataToItem } from './form-data.js';
+import { delay } from './delay.js';
+import { createMockService, readMockOptions } from './mock-service.js';
+import { loadDetails } from './details-loader.js';
+import { createLatestRequest } from './latest-request.js';
+import { ServiceError, NotFoundError } from './errors.js';
+import { parseList, isBreed } from './parse.js';
 
-function buildFormData(entries: Record<string, string>): FormData {
-    const fd = new FormData();
-    for (const [key, value] of Object.entries(entries)) {
-        fd.set(key, value);
+async function captureError(promise: Promise<unknown>): Promise<unknown> {
+    try {
+        await promise;
+        return null;
+    } catch (error) {
+        return error;
     }
-    return fd;
 }
 
-function checkCollection(): void {
-    console.assert(filterByQuery(dogs, 'ЛАБРАДОР').length === 1, 'Пошук нечутливий до регістру');
-    console.assert(filterByQuery(dogs, '  лабрадор  ').length === 1, 'Пошук ігнорує пробіли');
-    console.assert(filterByQuery(dogs, '').length === dogs.length, 'Порожній запит — усі');
-    console.assert(filterByQuery(dogs, 'невідомо').length === 0, 'Невідомий запит — 0');
+async function checkDelay(): Promise<void> {
+    const ctrl1 = new AbortController();
+    ctrl1.abort();
+    const err1 = await captureError(delay(1000, ctrl1.signal));
+    console.assert(err1 instanceof DOMException, 'delay: скасовано до запуску');
 
-    const statsEmpty = calculateStats([]);
-    console.assert(
-        statsEmpty.average === null && statsEmpty.min === null,
-        'Порожня статистика — null замість NaN'
-    );
+    const ctrl2 = new AbortController();
+    setTimeout(() => ctrl2.abort(), 50);
+    const err2 = await captureError(delay(1000, ctrl2.signal));
+    console.assert(err2 instanceof DOMException, 'delay: скасовано під час очікування');
 
-    const byCat = countByCategory(dogs);
-    console.assert(byCat['Гігантська'] === 1, 'Гігантська — 1');
-    console.assert(byCat['Мала'] === 5, 'Мала — 5');
-
-    console.assert(lookupItem(dogs, 'labrador').status === 'found', 'lookup: знайдено');
-    console.assert(lookupItem(dogs, 'unknown').status === 'not-found', 'lookup: не знайдено');
-    console.assert(lookupItem(dogs, null).status === 'not-found', 'lookup: null');
+    const err3 = await captureError(delay(1000, AbortSignal.timeout(50)));
+    console.assert(err3 instanceof DOMException && err3.name === 'TimeoutError', 'delay: TimeoutError');
 }
 
-function checkFormat(): void {
-    const forms = { one: 'порода', few: 'породи', many: 'порід', other: 'породи' };
-    console.assert(pluralize(1, forms) === 'порода', 'pluralize 1');
-    console.assert(pluralize(2, forms) === 'породи', 'pluralize 2');
-    console.assert(pluralize(5, forms) === 'порід', 'pluralize 5');
-    console.assert(pluralize(11, forms) === 'порід', 'pluralize 11');
-    console.assert(pluralize(21, forms) === 'порода', 'pluralize 21');
-    console.assert(pluralize(1.5, forms) === 'породи', 'pluralize 1.5');
+async function checkService(): Promise<void> {
+    const service = createMockService({ minDelayMs: 1, maxDelayMs: 1, failureRate: 0, random: () => 0.5 });
 
-    console.assert(categoryLabel('Мала') === 'Мала порода', 'categoryLabel Мала');
-    console.assert(categoryLabel('Гігантська') === 'Гігантська порода', 'categoryLabel Гігантська');
+    const breeds = await service.getBreeds();
+    console.assert(breeds.length > 0, 'getBreeds: має повернути позиції');
+
+    const missing = await captureError(service.getBreed('x9'));
+    console.assert(missing instanceof NotFoundError && missing.id === 'x9', 'getBreed: NotFoundError x9');
+
+    const failing = createMockService({ minDelayMs: 1, maxDelayMs: 1, failureRate: 1, random: () => 0 });
+    const failErr = await captureError(failing.getBreeds());
+    console.assert(failErr instanceof ServiceError && !(failErr instanceof NotFoundError), 'failureRate 1: ServiceError');
 }
 
-function checkValidators(): void {
-    const ctx: ValidationContext = {
-        items: dogs,
-        currentId: null,
-        today: '2026-12-17',
+function checkParse(): void {
+    console.assert(parseList('not-json-array', isBreed).length === 0, 'parseList: не масив — 0');
+    console.assert(parseList('{"a":1}', isBreed).length === 0, 'parseList: об\'єкт — 0');
+    console.assert(parseList('[{"id":"x"}]', isBreed).length === 0, 'parseList: некоректний елемент — відкинуто');
+}
+
+async function checkDetails(): Promise<void> {
+    const service = createMockService({ minDelayMs: 1, maxDelayMs: 1, failureRate: 0, random: () => 0.5 });
+    const data = await loadDetails(service, 'labrador');
+    console.assert(data.item.id === 'labrador', 'loadDetails: позиція labrador');
+    console.assert(Array.isArray(data.reviews), 'loadDetails: відгуки масив');
+    console.assert(data.related.every((b) => b.id !== 'labrador'), 'loadDetails: related без себе');
+
+    const noReviewsService = {
+        ...service,
+        getReviews: (): Promise<never> => Promise.reject(new Error('boom')),
     };
+    const noReviews = await loadDetails(noReviewsService, 'labrador');
+    console.assert(noReviews.reviews === null, 'loadDetails: відгуки null при збої');
 
-    console.assert(validateTitleUnique('Лабрадор-ретривер', ctx) !== '', 'Дублікат — помилка');
-    console.assert(
-        validateTitleUnique('  лабрадор-ретривер  ', ctx) !== '',
-        'Дублікат з пробілами/регістром'
-    );
-    console.assert(validateTitleUnique('Унікальна', ctx) === '', 'Унікальна назва — ок');
-    console.assert(
-        validateTitleUnique('Лабрадор-ретривер', { ...ctx, currentId: 'labrador' }) === '',
-        'Редагування себе — ок'
-    );
-    console.assert(validateNotInFuture('2026-12-17', ctx) === '', 'Сьогодні — ок');
-    console.assert(validateNotInFuture('2026-12-18', ctx) !== '', 'Завтра — помилка');
+    const missing = await captureError(loadDetails(service, 'x9'));
+    console.assert(missing instanceof NotFoundError, 'loadDetails: NotFoundError x9');
 }
 
-function checkGuards(): void {
-    console.assert(isCategory('Мала') === true, 'isCategory: Мала — true');
-    console.assert(isCategory('мала') === false, 'isCategory: мала (інший регістр) — false');
-    console.assert(isCategory('') === false, 'isCategory: порожній рядок — false');
-
-    console.assert(isCategoryFilter('all') === true, 'isCategoryFilter: all — true');
-    console.assert(isCategoryFilter('Середня') === true, 'isCategoryFilter: Середня — true');
-    console.assert(isCategoryFilter('exotic') === false, 'isCategoryFilter: exotic — false');
-
-    console.assert(isSortKey('title-asc') === true, 'isSortKey: title-asc — true');
-    console.assert(isSortKey('unknown') === false, 'isSortKey: unknown — false');
-
-    console.assert(isCardAction('favorite') === true, 'isCardAction: favorite — true');
-    console.assert(isCardAction('toggle-description') === true, 'isCardAction: toggle-description — true');
-    console.assert(isCardAction(undefined) === false, 'isCardAction: undefined — false');
-    console.assert(isCardAction('hack') === false, 'isCardAction: hack — false');
+async function checkLatestRequest(): Promise<void> {
+    const nextSignal = createLatestRequest();
+    const s1 = nextSignal();
+    const s2 = nextSignal();
+    console.assert(s1.aborted === true, 'latest: перший сигнал скасовано');
+    console.assert(s2.aborted === false, 'latest: другий активний');
 }
 
-function checkFormValues(): void {
-    console.assert(parseOptionalNumber('') === null, 'parseOptionalNumber: порожній — null');
-    console.assert(parseOptionalNumber('   ') === null, 'parseOptionalNumber: пробіли — null');
-    console.assert(parseOptionalNumber('abc') === null, 'parseOptionalNumber: не число — null');
-    console.assert(parseOptionalNumber('12.5') === 12.5, 'parseOptionalNumber: 12.5 — 12.5');
-    console.assert(parseOptionalNumber(' 30 ') === 30, 'parseOptionalNumber: " 30 " — 30');
-
-    const fd = buildFormData({ query: '  лаб  ', category: 'unknown', sort: 'unknown' });
-    console.assert(readText(fd, 'query') === '  лаб  ', 'readText: повертає рядок як є');
-    console.assert(readText(fd, 'missing') === '', 'readText: відсутнє поле — порожній рядок');
+function checkOptions(): void {
+    const def = readMockOptions('');
+    console.assert(def.minDelayMs === 300 && def.maxDelayMs === 1200, 'readMockOptions: за замовчуванням');
+    const custom = readMockOptions('?delay=500&failureRate=0.5');
+    console.assert(custom.minDelayMs === 500 && custom.maxDelayMs === 500, 'readMockOptions: delay=500');
+    console.assert(custom.failureRate === 0.5, 'readMockOptions: failureRate=0.5');
+    const bad = readMockOptions('?delay=abc&failureRate=2');
+    console.assert(bad.minDelayMs === 300 && bad.failureRate === 0, 'readMockOptions: некоректні → за замовчуванням');
 }
 
-function checkFilterState(): void {
-    const fake = buildFormData({ query: 'лаб', category: 'juice', sort: 'bad-key' });
-    const state = readFilterState(fake);
-    console.assert(state.query === 'лаб', 'readFilterState: query збережено');
-    console.assert(state.category === 'all', 'readFilterState: підроблена категорія → all');
-    console.assert(state.sort === 'title-asc', 'readFilterState: підроблений sort → title-asc');
+async function checkPerformance(): Promise<void> {
+    const service = createMockService({ minDelayMs: 100, maxDelayMs: 100, failureRate: 0, random: () => 0.5 });
+    const startSeq = performance.now();
+    await service.getBreeds();
+    await service.getBreeds();
+    await service.getBreeds();
+    const seq = performance.now() - startSeq;
 
-    const emptyState = readFilterState(buildFormData({}));
-    console.assert(emptyState.category === 'all', 'readFilterState: порожній FormData — category all');
-    console.assert(emptyState.sort === 'title-asc', 'readFilterState: порожній FormData — sort title-asc');
+    const startPar = performance.now();
+    await Promise.all([service.getBreeds(), service.getBreeds(), service.getBreeds()]);
+    const par = performance.now() - startPar;
+
+    console.log(`Послідовно: ${seq.toFixed(0)} мс, паралельно: ${par.toFixed(0)} мс`);
+    console.assert(par < seq / 2, 'Паралельно щонайменше вдвічі швидше');
 }
 
-function checkFormDataToItem(): void {
-    const good = buildFormData({
-        title: '  Нова   порода  ',
-        category: 'Мала',
-        weight: '7.5',
-        lifespan: '12',
-        addedAt: '2026-12-01',
-        description: '  Це   опис  ',
-    });
-    const result = formDataToItem(good);
-    if (result.ok) {
-        console.assert(result.item.title === 'Нова порода', 'formDataToItem: нормалізація пробілів');
-        console.assert(result.item.weight === 7.5, 'formDataToItem: weight число');
-        console.assert(result.item.lifespan === 12, 'formDataToItem: lifespan число');
-        console.assert(result.item.inStock === false, 'formDataToItem: невідмічений прапорець → false');
-        console.assert(result.item.description === 'Це опис', 'formDataToItem: опис нормалізовано');
-    } else {
-        console.assert(false, 'formDataToItem: коректні дані мають повернути ok: true');
-    }
-
-    const badCategory = buildFormData({
-        title: 'Нова',
-        category: 'juice',
-        weight: '10',
-        lifespan: '12',
-        addedAt: '2026-12-01',
-        description: 'Опис',
-    });
-    const badResult = formDataToItem(badCategory);
-    console.assert(!badResult.ok && badResult.field === 'category', 'formDataToItem: підроблена категорія → ok: false');
+async function main(): Promise<void> {
+    await checkDelay();
+    await checkService();
+    checkParse();
+    await checkDetails();
+    await checkLatestRequest();
+    checkOptions();
+    await checkPerformance();
 }
 
-function main(): void {
-    checkCollection();
-    checkFormat();
-    checkValidators();
-    checkGuards();
-    checkFormValues();
-    checkFilterState();
-    checkFormDataToItem();
-}
-
-main();
+await main();

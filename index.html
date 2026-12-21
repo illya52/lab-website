@@ -28,48 +28,49 @@
     </header>
 
     <main class="container">
-<section id="filters" class="filters-panel">
-    <h1 class="visually-hidden">Каталог порід</h1>
-    <form id="filters-form" action="#" method="get">
-        <div class="filter-group">
-            <label class="form-label" for="search">Пошук у каталозі</label>
-            <input class="form-control" type="search" id="search" name="query" placeholder="Назва породи...">
-        </div>
-        <fieldset class="filter-group" style="border: none;">
-            <legend class="form-label">Розмірна група</legend>
-            <div class="chips">
-                <label class="chip"><input type="radio" name="category" value="all" checked> Усі</label>
-                <label class="chip"><input type="radio" name="category" value="Мала"> Малі</label>
-                <label class="chip"><input type="radio" name="category" value="Середня"> Середні</label>
-                <label class="chip"><input type="radio" name="category" value="Велика"> Великі</label>
-                <label class="chip"><input type="radio" name="category" value="Екзотична"> Екзотична</label>
-            </div>
-        </fieldset>
-        <div class="filter-group">
-            <label class="form-label" for="sort">Сортувати за:</label>
-            <select class="form-control" id="sort" name="sort">
-                <option value="title-asc">назвою (А–Я)</option>
-                <option value="weight-asc">вагою (зростання)</option>
-                <option value="weight-desc">вагою (спадання)</option>
-                <option value="lifespan-desc">тривалістю життя</option>
-                <option value="date-desc">датою (новіші)</option>
-            </select>
-        </div>
-        <button type="submit" class="btn btn-primary">Застосувати</button>
-        <button type="reset" class="btn btn-secondary">Скинути</button>
-    </form>
-</section>
-
+        <section id="filters" class="filters-panel">
+            <h1 class="visually-hidden">Каталог порід</h1>
+            <form id="filters-form" action="#" method="get">
+                <div class="filter-group">
+                    <label class="form-label" for="search">Пошук у каталозі</label>
+                    <input class="form-control" type="search" id="search" name="query" placeholder="Назва породи...">
+                </div>
+                <fieldset class="filter-group" style="border: none;">
+                    <legend class="form-label">Розмірна група</legend>
+                    <div class="chips">
+                        <label class="chip"><input type="radio" name="category" value="all" checked> Усі</label>
+                        <label class="chip"><input type="radio" name="category" value="Мала"> Малі</label>
+                        <label class="chip"><input type="radio" name="category" value="Середня"> Середні</label>
+                        <label class="chip"><input type="radio" name="category" value="Велика"> Великі</label>
+                        <label class="chip"><input type="radio" name="category" value="Екзотична"> Екзотична</label>
+                    </div>
+                </fieldset>
+                <div class="filter-group">
+                    <label class="form-label" for="sort">Сортувати за:</label>
+                    <select class="form-control" id="sort" name="sort">
+                        <option value="title-asc">назвою (А–Я)</option>
+                        <option value="weight-asc">вагою (зростання)</option>
+                        <option value="weight-desc">вагою (спадання)</option>
+                        <option value="lifespan-desc">тривалістю життя</option>
+                        <option value="date-desc">датою (новіші)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Застосувати</button>
+                <button type="reset" class="btn btn-secondary">Скинути</button>
+            </form>
+        </section>
 
         <section id="catalog">
             <h2 class="visually-hidden">Список порід</h2>
-            <ul class="card-grid" id="catalog-list"></ul>
+            <p id="catalog-status" role="status" aria-live="polite">Завантаження…</p>
+            <ul class="card-grid" id="catalog-list" aria-busy="true"></ul>
         </section>
-<section id="stats" class="filters-panel">
-    <h2>Статистика відібраних</h2>
-    <p id="found-count" aria-live="polite">Знайдено: 0</p>
-    <dl id="stats-list" class="details-dl"></dl>
-</section>
+
+        <section id="stats" class="filters-panel">
+            <h2>Статистика відібраних</h2>
+            <p id="found-count" aria-live="polite">Знайдено: 0</p>
+            <dl id="stats-list" class="details-dl"></dl>
+        </section>
     </main>
 
     <template id="card-template">
@@ -100,8 +101,7 @@
         <p>&copy; 2026 Каталог порід собак. Автор: <strong>Химинець Ілля</strong>.</p>
         <p><a href="admin.html">Адміністрування</a></p>
     </footer>
-<script type="module">
-</script>
+
     <script type="module" src="js/main.js"></script>
 </body>
 </html>
