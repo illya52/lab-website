@@ -1,8 +1,12 @@
 import { requireElement } from './dom.js';
 import { loadDetails } from './details-loader.js';
 import { renderDetails } from './details.js';
-import { createMockService, readMockOptions } from './mock-service.js';
 import { NotFoundError, isAbortError } from './errors.js';
+import { createService } from './create-service.js';
+import { readDataSource, REQUEST_TIMEOUT_MS } from './config.js';
+import { withTimeout } from './latest-request.js';
+import { retry } from './retry.js';
+import { describeError } from './load-state.js';
 
 const params = new URLSearchParams(window.location.search);
 const id = params.get('id');
@@ -10,7 +14,8 @@ const id = params.get('id');
 const container = requireElement<HTMLElement>('#details-container', HTMLElement);
 const breadcrumbLast = requireElement<HTMLElement>('#breadcrumb-current', HTMLElement);
 
-const service = createMockService(readMockOptions(window.location.search));
+const dataSource = readDataSource(new URL(window.location.href));
+const service = createService(dataSource);
 
 async function openDetails(): Promise<void> {
     const start = performance.now();
@@ -21,8 +26,13 @@ async function openDetails(): Promise<void> {
         return;
     }
 
+    const signal = withTimeout(new AbortController().signal, REQUEST_TIMEOUT_MS);
+
     try {
-        const data = await loadDetails(service, id);
+        const data = await retry(
+            () => loadDetails(service, id, signal),
+            { attempts: 3, baseDelayMs: 500, signal },
+        );
         renderDetails({ status: 'found', item: data.item }, container, breadcrumbLast);
         console.log(`Завантаження сторінки деталей: ${(performance.now() - start).toFixed(0)} мс`);
     } catch (error) {
@@ -31,7 +41,8 @@ async function openDetails(): Promise<void> {
         } else if (isAbortError(error)) {
             return;
         } else {
-            container.textContent = 'Не вдалося завантажити сторінку';
+            const info = describeError(error);
+            container.textContent = info.message;
             console.error(error);
         }
     }
