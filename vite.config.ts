@@ -26,6 +26,8 @@ export default defineConfig({
     },
     test: {
         environment: 'jsdom',
+        // одне середовище jsdom на потік: швидше й без підказки про продуктивність у виводі
+        pool: 'vmThreads',
         setupFiles: ['tests/setup.ts'],
         coverage: {
             include: ['src/**/*.ts'],
