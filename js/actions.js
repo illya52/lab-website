@@ -34,9 +34,8 @@ function runAction(action, button, card, counterEl) {
 function toggleFavorite(button, counterEl) {
     const pressed = button.getAttribute('aria-pressed') === 'true';
     button.setAttribute('aria-pressed', String(!pressed));
-    button.textContent = !pressed ? '★ У вибраному' : '☆ У вибране';
     const title = button.closest('.card')?.querySelector('.card__title')?.textContent ?? '';
-    button.setAttribute('aria-label', `${!pressed ? 'У вибраному' : 'У вибране'}: ${title}`);
+    button.setAttribute('aria-label', `У вибране: ${title}`);
     favoriteCount += !pressed ? 1 : -1;
     if (counterEl)
         updateCounter(counterEl);

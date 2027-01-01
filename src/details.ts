@@ -1,3 +1,4 @@
+import { setTransitionName } from './motion.js';
 import { buildImagePath, buildSrcset, hasImageSet } from './images.js';
 import type { Breed } from './types/breed.js';
 import type { LookupResult } from './collection.js';
@@ -60,6 +61,7 @@ export function renderDetails(
         img.height = 600;
         img.src = item.image;
     }
+    setTransitionName(img, item.id);
     picture.append(img);
     const figcaption = document.createElement('figcaption');
     figcaption.textContent = `${item.title} — представник породи.`;
@@ -141,7 +143,21 @@ export function renderDetails(
             tbody.append(tr);
         }
         table.append(tbody);
-        tableSection.append(tableTitle, table);
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'btn btn-secondary stats-toggle';
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-controls', 'stats-table');
+        toggle.textContent = 'Таблиця показників';
+        table.id = 'stats-table';
+        table.hidden = true;
+        [...tbody.rows].forEach((row, index) => row.style.setProperty('--index', String(index)));
+        toggle.addEventListener('click', () => {
+            const expanded = toggle.getAttribute('aria-expanded') === 'true';
+            toggle.setAttribute('aria-expanded', String(!expanded));
+            table.hidden = expanded;
+        });
+        tableSection.append(tableTitle, toggle, table);
         container.append(tableSection);
     }
 

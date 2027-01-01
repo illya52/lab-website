@@ -1,10 +1,12 @@
 import { buildImagePath, buildSrcset, hasImageSet, CARD_SIZES, IMAGE_WIDTHS } from './images.js';
+import { setTransitionName, staggerIndex } from './motion.js';
 import { requireElement } from './dom.js';
 import { formatDate, formatPrice, buildDetailsUrl } from './format.js';
 export function createCard(item, template, index = Number.POSITIVE_INFINITY) {
     const fragment = document.importNode(template.content, true);
     const card = requireElement('li', HTMLLIElement, fragment);
     card.dataset.id = item.id;
+    card.style.setProperty('--index', String(staggerIndex(index)));
     card.dataset.inStock = String(item.inStock);
     const img = requireElement('.card__image', HTMLImageElement, card);
     if (hasImageSet(item.id)) {
@@ -21,6 +23,7 @@ export function createCard(item, template, index = Number.POSITIVE_INFINITY) {
     if (index === 0)
         img.setAttribute('fetchpriority', 'high');
     img.alt = item.imageAlt;
+    setTransitionName(img, item.id);
     requireElement('.badge', HTMLElement, card).textContent = item.category;
     const stockEl = requireElement('[data-stock]', HTMLElement, card);
     stockEl.textContent = item.inStock ? 'В наявності' : 'Немає в наявності';

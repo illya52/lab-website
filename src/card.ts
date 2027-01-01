@@ -1,5 +1,6 @@
 import type { Breed } from './types/breed.js';
 import { buildImagePath, buildSrcset, hasImageSet, CARD_SIZES, IMAGE_WIDTHS } from './images.js';
+import { setTransitionName, staggerIndex } from './motion.js';
 import { requireElement } from './dom.js';
 import { formatDate, formatPrice, buildDetailsUrl } from './format.js';
 
@@ -8,6 +9,7 @@ export function createCard(item: Breed, template: HTMLTemplateElement, index = N
     const card = requireElement<HTMLLIElement>('li', HTMLLIElement, fragment);
 
     card.dataset.id = item.id;
+    card.style.setProperty('--index', String(staggerIndex(index)));
     card.dataset.inStock = String(item.inStock);
 
     const img = requireElement<HTMLImageElement>('.card__image', HTMLImageElement, card);
@@ -23,6 +25,7 @@ export function createCard(item: Breed, template: HTMLTemplateElement, index = N
     img.loading = index < 2 ? 'eager' : 'lazy';
     if (index === 0) img.setAttribute('fetchpriority', 'high');
     img.alt = item.imageAlt;
+    setTransitionName(img, item.id);
 
     requireElement<HTMLElement>('.badge', HTMLElement, card).textContent = item.category;
 

@@ -1,4 +1,5 @@
 import { buildImagePath, buildSrcset, CARD_SIZES } from './images.js';
+import { staggerIndex, MAX_STAGGER } from './motion.js';
 import { delay } from './delay.js';
 import { createMockService } from './mock-service.js';
 import { loadDetails } from './details-loader.js';
@@ -90,6 +91,8 @@ function checkImages() {
 }
 async function main() {
     checkImages();
+    console.assert(staggerIndex(0) === 0 && staggerIndex(2) === 2, 'staggerIndex: малі індекси');
+    console.assert(staggerIndex(20) === MAX_STAGGER && staggerIndex(Infinity) === MAX_STAGGER, 'staggerIndex: обмеження');
     await checkDelay();
     await checkService();
     checkParse();

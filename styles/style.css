@@ -36,7 +36,16 @@
         --color-accent: light-dark(#a84c0b, #ff8f4d);
         --color-accent-hover: light-dark(#8a3d08, #ffab7a);
         --color-border: light-dark(#e8e2da, #333333);
-        --color-focus: #4a90e2;
+        --color-focus: light-dark(#1357a6, #7ab4f5);
+        --color-skeleton: light-dark(#e8e2da, #2a2a2a);
+        --color-shine: light-dark(#ffffff, #3d3d3d);
+
+        --duration-fast: 150ms;
+        --duration-normal: 250ms;
+        --duration-slow: 400ms;
+        --ease-out: cubic-bezier(0.2, 0, 0, 1);
+        --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+        --stagger-step: 40ms;
         --color-error: light-dark(#b71c1c, #ff8a80);
         --color-on-accent: light-dark(#ffffff, #1f1b16);
 
@@ -55,6 +64,15 @@
         --shadow-card: 0 1px 3px rgba(0,0,0,.05), 0 4px 12px rgba(0,0,0,.03);
     }
 
+    @media (prefers-reduced-motion: reduce) {
+        :root {
+            --duration-fast: 0ms;
+            --duration-normal: 0ms;
+            --duration-slow: 0ms;
+            --stagger-step: 0ms;
+        }
+    }
+
     body {
         background-color: var(--color-bg);
         color: var(--color-text);
@@ -70,7 +88,6 @@
     a {
         color: var(--color-accent);
         text-decoration: none;
-        transition: color 0.2s;
     }
 
     @media (hover: hover) {
@@ -135,7 +152,6 @@
         color: var(--color-text);
         padding: var(--space-s) var(--space-m);
         border-radius: var(--radius-pill);
-        transition: background 0.2s;
     }
 
     @media (hover: hover) {
@@ -239,7 +255,6 @@
         border-radius: var(--radius-pill);
         cursor: pointer;
         font-size: 0.9rem;
-        transition: all 0.2s;
     }
 
     .chip input {
@@ -570,7 +585,6 @@
         border-radius: var(--radius-pill);
         font-weight: 600;
         cursor: pointer;
-        transition: background 0.2s, transform 0.1s;
     }
 
     .btn-primary {
@@ -628,7 +642,6 @@
         content: "▼";
         font-size: 0.8rem;
         color: var(--color-accent);
-        transition: transform 0.2s;
     }
 
     .faq-item[open] summary {
@@ -824,6 +837,145 @@
     #catalog-list[aria-busy="true"], #details-container:not(:has(figure)) { min-block-size: 100vh; }
     .chip:has(input:checked), [aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
     main p a { text-decoration: underline; }
+}
+
+@layer components {
+    /* переходи між станами: лише кольори, тіні, transform і opacity */
+    a, .btn, .chip, .form-control, .card, .faq-item summary::after, .site-nav a {
+        transition:
+            color var(--duration-fast) var(--ease-out),
+            background-color var(--duration-fast) var(--ease-out),
+            border-color var(--duration-fast) var(--ease-out),
+            box-shadow var(--duration-fast) var(--ease-out),
+            rotate var(--duration-fast) var(--ease-out),
+            scale var(--duration-fast) var(--ease-out);
+    }
+    .btn:active, .chip:active, .site-nav a:active, #pagination a:active { scale: 0.96; }
+    .btn:disabled, [aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; }
+    .form-control:user-invalid, [aria-invalid="true"] { border: 2px solid var(--color-error); }
+    .card:has(:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+    @media (hover: hover) {
+        .card:hover { box-shadow: 0 8px 24px rgb(0 0 0 / 0.14); }
+        #pagination a:hover { background: var(--color-surface); }
+    }
+    [aria-current="page"] { font-weight: 700; text-decoration: underline; }
+    [aria-busy="true"] { cursor: progress; }
+    .stats-toggle[aria-expanded="true"] { background: var(--color-accent); color: var(--color-on-accent); }
+    .stats-toggle[aria-expanded="true"]::after { content: " ▲" / ""; }
+    .stats-toggle[aria-expanded="false"]::after { content: " ▼" / ""; }
+
+    .card__footer .btn { inline-size: 2.75rem; block-size: 2.75rem; padding: 0; border-radius: var(--radius-s); }
+    .card__footer { justify-content: flex-end; }
+    .icon { inline-size: 1.25rem; block-size: 1.25rem; background: currentColor; mask: var(--icon) center / contain no-repeat; }
+    .icon--bookmark { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M6 3h12v18l-6-4-6 4z'/%3E%3C/svg%3E"); }
+    [aria-pressed="true"] .icon--bookmark { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 2h14v21l-7-5-7 5z'/%3E%3C/svg%3E"); }
+    .card__footer .btn[aria-pressed="true"] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); }
+    .icon--eye { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E"); }
+
+    /* поява карток і рядків таблиці */
+    .card-grid > li[data-id] {
+        animation: card-in var(--duration-normal) var(--ease-out) both;
+        animation-delay: calc(var(--index, 0) * var(--stagger-step));
+        view-transition-name: match-element;
+    }
+    .card-grid > li.is-reused { animation: none; }
+    #stats-table tbody tr {
+        animation: card-in var(--duration-normal) var(--ease-out) both;
+        animation-delay: calc(var(--index, 0) * var(--stagger-step));
+    }
+    @keyframes card-in {
+        from { opacity: 0; translate: 0 0.5rem; }
+    }
+
+    /* скелетні картки */
+    .card-grid > li.card-skeleton {
+        display: block;
+        grid-row: auto;
+        position: relative;
+        overflow: hidden;
+        block-size: 28rem;
+        border-radius: var(--radius-m);
+        background: var(--color-skeleton);
+    }
+    .card-skeleton::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, transparent, var(--color-shine), transparent);
+        translate: -100% 0;
+        animation: shimmer 1.2s linear infinite;
+    }
+    @keyframes shimmer {
+        to { translate: 100% 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .card-skeleton::after { animation: none; }
+    }
+
+    /* поява й зникнення */
+    dialog {
+        margin: auto;
+        max-inline-size: min(24rem, 100% - 2rem);
+        padding: var(--space-l);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-m);
+        background: var(--color-surface);
+        color: var(--color-text);
+        transition:
+            opacity var(--duration-normal) var(--ease-out),
+            translate var(--duration-normal) var(--ease-out),
+            display var(--duration-normal) allow-discrete,
+            overlay var(--duration-normal) allow-discrete;
+        @starting-style { opacity: 0; translate: 0 1rem; }
+    }
+    dialog:not([open]) { opacity: 0; translate: 0 1rem; }
+    dialog::backdrop {
+        background: rgb(0 0 0 / 0.4);
+        transition:
+            opacity var(--duration-normal) var(--ease-out),
+            display var(--duration-normal) allow-discrete,
+            overlay var(--duration-normal) allow-discrete;
+        @starting-style { opacity: 0; }
+    }
+    dialog:not([open])::backdrop { opacity: 0; }
+
+    .site-nav[popover] {
+        transition:
+            opacity var(--duration-normal) var(--ease-out),
+            translate var(--duration-normal) var(--ease-out),
+            display var(--duration-normal) allow-discrete,
+            overlay var(--duration-normal) allow-discrete;
+        @starting-style { opacity: 0; translate: 0 -0.5rem; }
+    }
+    .site-nav[popover]:not(:popover-open) { opacity: 0; translate: 0 -0.5rem; }
+    @media (width >= 40rem) {
+        .site-nav[popover]:not(:popover-open) { opacity: 1; translate: none; }
+        .site-nav[popover] { transition: none; @starting-style { opacity: 1; translate: none; } }
+    }
+
+    #catalog-error, .card-grid__empty, .form-errors, #catalog-status, .fade-block, #stats-table {
+        transition:
+            opacity var(--duration-normal) var(--ease-out),
+            display var(--duration-normal) allow-discrete;
+        @starting-style { opacity: 0; }
+    }
+    #catalog-error[hidden], #stats-table[hidden] { display: none; opacity: 0; }
+    .form-errors:empty, #catalog-status:empty, .fade-block:empty { opacity: 0; }
+    #catalog-status:empty, .fade-block:empty { display: none; }
+
+    .details-preview { border-radius: var(--radius-m); aspect-ratio: 4 / 3; object-fit: cover; inline-size: min(100%, 30rem); }
+
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+        animation-duration: var(--duration-normal);
+        animation-timing-function: var(--ease-in-out);
+    }
+    @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
 }
 
 @layer utilities {

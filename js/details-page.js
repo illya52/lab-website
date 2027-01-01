@@ -19,13 +19,42 @@ const service = createService(dataSource);
 function renderRelated(items) {
     const list = requireElement('#related-list', HTMLUListElement);
     const template = requireElement('#card-template', HTMLTemplateElement);
-    list.replaceChildren(...items.map((item) => createCard(item, template)));
+    list.replaceChildren(...items.map((item, index) => createCard(item, template, index)));
     requireElement('#related', HTMLElement).hidden = items.length === 0;
     initActions(list, null);
 }
+function initDelete(itemId) {
+    const button = requireElement('#delete-button', HTMLButtonElement);
+    const dialog = requireElement('#delete-dialog', HTMLDialogElement);
+    const status = requireElement('#delete-status', HTMLElement);
+    button.hidden = false;
+    button.addEventListener('click', () => {
+        dialog.returnValue = '';
+        dialog.showModal();
+    });
+    dialog.addEventListener('close', () => {
+        if (dialog.returnValue !== 'confirm')
+            return;
+        button.disabled = true;
+        status.textContent = 'Видалення…';
+        void service
+            .deleteItem(itemId, withTimeout(new AbortController().signal, REQUEST_TIMEOUT_MS))
+            .then(() => {
+            const url = new URL('index.html', window.location.href);
+            url.searchParams.set('notice', 'deleted');
+            if (dataSource === 'mock')
+                url.searchParams.set('source', 'mock');
+            window.location.href = url.toString();
+        })
+            .catch((error) => {
+            status.textContent = describeError(error).message;
+            button.disabled = false;
+        });
+    });
+}
 async function openDetails() {
     const start = performance.now();
-    container.textContent = 'Завантаження…';
+    container.setAttribute('aria-busy', 'true');
     if (id === null) {
         renderDetails({ status: 'not-found', id: null }, container, breadcrumbLast);
         return;
@@ -36,6 +65,7 @@ async function openDetails() {
         renderDetails({ status: 'found', item: data.item }, container, breadcrumbLast);
         updatePageMeta(data.item);
         createBreedJsonLd(data.item);
+        initDelete(data.item.id);
         renderRelated(data.related.slice(0, 4));
         console.log(`Завантаження сторінки деталей: ${(performance.now() - start).toFixed(0)} мс`);
     }
@@ -53,5 +83,5 @@ async function openDetails() {
         }
     }
 }
-void openDetails();
+void openDetails().finally(() => container.removeAttribute('aria-busy'));
 //# sourceMappingURL=details-page.js.map

@@ -38,7 +38,20 @@
             </ol>
         </nav>
 
-        <div id="details-container" class="details-layout"><h1 class="details-title">Порода собак</h1></div>
+        <div id="details-container" class="details-layout"><h1 class="details-title">Порода собак</h1><img class="details-preview" id="details-preview" alt="" width="640" height="480" hidden></div>
+        <script>
+            // зображення є вже в першому кадрі, тому перехід із каталогу має куди «перелетіти»
+            (() => {
+                const id = new URLSearchParams(location.search).get('id');
+                const image = document.getElementById('details-preview');
+                if (!id || !image) return;
+                image.onload = () => { image.hidden = false; };
+                image.style.viewTransitionName = `item-${CSS.escape(id)}`;
+                image.src = `images/${encodeURIComponent(id)}-640.webp`;
+                image.hidden = false;
+                image.onerror = () => { image.hidden = true; };
+            })();
+        </script>
 
         <section id="feedback" aria-labelledby="feedback-title" class="form-fieldset">
             <h2 id="feedback-title" class="form-legend">Відгук</h2>
@@ -77,6 +90,16 @@
         </section>
 
         <p class="mb-l"><a href="index.html">&larr; Назад до каталогу</a></p>
+        <button type="button" id="delete-button" class="btn btn-secondary" hidden>Видалити породу</button>
+        <p id="delete-status" class="fade-block" role="status"></p>
+        <dialog id="delete-dialog" aria-labelledby="delete-title">
+            <h2 id="delete-title">Видалити породу?</h2>
+            <p>Цю дію не можна скасувати.</p>
+            <form method="dialog" class="form-actions">
+                <button class="btn btn-secondary" value="cancel" autofocus>Скасувати</button>
+                <button class="btn btn-primary" value="confirm">Видалити</button>
+            </form>
+        </dialog>
         </div>
         <aside id="related" class="page-details__related" aria-labelledby="related-title" hidden>
             <h2 id="related-title">Схожі позиції</h2>
@@ -97,8 +120,8 @@
                 <p class="card__price"></p>
                 <p class="card__date"></p>
                 <div class="card__footer">
-                    <button type="button" class="btn btn-secondary" data-action="favorite" aria-pressed="false">☆ У вибране</button>
-                    <a href="#" class="card__details-link btn btn-secondary">Детальніше</a>
+                    <button type="button" class="btn btn-secondary" data-action="favorite" aria-pressed="false"><span class="icon icon--bookmark" aria-hidden="true"></span></button>
+                    <a href="#" class="card__details-link btn btn-secondary"><span class="icon icon--eye" aria-hidden="true"></span><span class="visually-hidden">Детальніше</span></a>
                 </div>
             </article>
         </li>

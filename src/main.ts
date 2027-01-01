@@ -1,3 +1,4 @@
+import { updateWithTransition } from './motion.js';
 import { requireElement } from './dom.js';
 import { debounce } from './debounce.js';
 import { renderCatalog } from './catalog.js';
@@ -77,11 +78,21 @@ function renderPagination(page: { page: number; pages: number }): void {
     paginationEl.append(nav);
 }
 
+function createSkeletons(count: number): HTMLLIElement[] {
+    return Array.from({ length: count }, () => {
+        const li = document.createElement('li');
+        li.className = 'card-skeleton';
+        li.setAttribute('aria-hidden', 'true');
+        return li;
+    });
+}
+
 async function loadPage(): Promise<void> {
     const signal = withTimeout(nextSignal(), REQUEST_TIMEOUT_MS);
     statusEl.textContent = 'Завантаження…';
     listEl.setAttribute('aria-busy', 'true');
     errorEl.hidden = true;
+    if (listEl.querySelector('li[data-id]') === null) listEl.replaceChildren(...createSkeletons(6));
 
     try {
         const page = await retry(
@@ -92,19 +103,24 @@ async function loadPage(): Promise<void> {
             state = { ...state, page: page.page };
             updateUrl(state, 'replace');
         }
-        statusEl.textContent = page.data.length === 0 ? 'Нічого не знайдено' : '';
-        renderCatalog(listEl, page.data, templateEl, {
-            query: state.query,
-            category: state.category,
-            sort: state.sort,
-        }, page.total);
-        foundEl.textContent = `Знайдено: ${page.total} (сторінка ${page.page} з ${page.pages})`;
-        renderPagination(page);
+        const firstRender = listEl.querySelector('.card-skeleton') !== null;
+        const apply = firstRender ? async (update: () => void): Promise<void> => update() : updateWithTransition;
+        await apply(() => {
+            statusEl.textContent = page.data.length === 0 ? 'Нічого не знайдено' : '';
+            renderCatalog(listEl, page.data, templateEl, {
+                query: state.query,
+                category: state.category,
+                sort: state.sort,
+            }, page.total);
+            foundEl.textContent = `Знайдено: ${page.total} (сторінка ${page.page} з ${page.pages})`;
+            renderPagination(page);
+        });
         listEl.setAttribute('aria-busy', 'false');
     } catch (error) {
         if (isAbortError(error) && signal.aborted) return;
         const info = describeError(error);
         errorEl.hidden = false;
+        for (const skeleton of listEl.querySelectorAll('.card-skeleton')) skeleton.remove();
         const msg = errorEl.querySelector('.catalog-error__message');
         if (msg) msg.textContent = info.message;
         retryBtn.hidden = !info.canRetry;

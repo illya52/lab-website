@@ -29,8 +29,15 @@ export function renderCatalog(listEl, items, template, state, totalItems) {
         listEl.replaceChildren(createEmptyState(state, totalItems));
         return 0;
     }
+    // наявні картки переносимо, а не створюємо заново: тоді View Transition бачить той самий елемент
+    const existing = new Map();
+    for (const li of listEl.querySelectorAll(':scope > li[data-id]')) {
+        existing.set(li.dataset.id ?? '', li);
+    }
     const nodes = items.map((item, index) => {
-        const li = createCard(item, template, index);
+        const old = existing.get(item.id);
+        old?.classList.add('is-reused');
+        const li = old ?? createCard(item, template, index);
         const titleLink = li.querySelector('.card__title a');
         if (titleLink) {
             titleLink.replaceChildren(...createHighlightedText(item.title, state.query));

@@ -28,6 +28,9 @@ export function pluralize(count, forms) {
 export function buildDetailsUrl(id) {
     const url = new URL('details.html', window.location.href);
     url.searchParams.set('id', id);
+    const source = new URL(window.location.href).searchParams.get('source');
+    if (source === 'mock' || source === 'api')
+        url.searchParams.set('source', source);
     return url.pathname + url.search;
 }
 export function categoryLabel(category) {
