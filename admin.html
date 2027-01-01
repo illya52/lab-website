@@ -3,12 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Адміністративна панель для керування каталогом порід собак.">
-    <title>Адміністрування — Довідник</title>
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <meta name="description" content="Форма додавання нової породи собак до довідника.">
+    <title>Додати породу — адміністрування довідника</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://illya52.github.io/lab-website/admin.html">
     <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
+    <a class="skip-link" href="#main">Перейти до змісту</a>
     <header class="site-header">
         <a href="index.html" class="logo">
             <span aria-hidden="true">🐾</span> Породи собак
@@ -22,7 +24,7 @@
         </nav>
     </header>
 
-    <main class="container">
+    <main id="main" tabindex="-1" class="container">
         <h1>Адміністрування</h1>
         <p class="mb-l">Ця сторінка — навчальна імітація адміністративного інтерфейсу.</p>
 
@@ -94,7 +96,10 @@
             </form>
         </section>
 
-        <section id="preview"></section>
+        <section aria-labelledby="preview-title">
+            <h2 id="preview-title">Попередній перегляд</h2>
+            <div id="preview"></div>
+        </section>
 
         <template id="card-template">
             <li>

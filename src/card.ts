@@ -3,7 +3,7 @@ import { buildImagePath, buildSrcset, hasImageSet, CARD_SIZES, IMAGE_WIDTHS } fr
 import { requireElement } from './dom.js';
 import { formatDate, formatPrice, buildDetailsUrl } from './format.js';
 
-export function createCard(item: Breed, template: HTMLTemplateElement): HTMLLIElement {
+export function createCard(item: Breed, template: HTMLTemplateElement, index = Number.POSITIVE_INFINITY): HTMLLIElement {
     const fragment = document.importNode(template.content, true);
     const card = requireElement<HTMLLIElement>('li', HTMLLIElement, fragment);
 
@@ -20,7 +20,8 @@ export function createCard(item: Breed, template: HTMLTemplateElement): HTMLLIEl
     }
     img.width = 640;
     img.height = 480;
-    img.loading = 'lazy';
+    img.loading = index < 2 ? 'eager' : 'lazy';
+    if (index === 0) img.setAttribute('fetchpriority', 'high');
     img.alt = item.imageAlt;
 
     requireElement<HTMLElement>('.badge', HTMLElement, card).textContent = item.category;
@@ -50,6 +51,13 @@ export function createCard(item: Breed, template: HTMLTemplateElement): HTMLLIEl
 
     const detailsLink = requireElement<HTMLAnchorElement>('.card__details-link', HTMLAnchorElement, card);
     detailsLink.href = buildDetailsUrl(item.id);
+
+    const hidden = document.createElement('span');
+    hidden.className = 'visually-hidden';
+    hidden.textContent = `: ${item.title}`;
+    detailsLink.append(hidden);
+    requireElement<HTMLButtonElement>('[data-action="favorite"]', HTMLButtonElement, card)
+        .setAttribute('aria-label', `У вибране: ${item.title}`);
 
     return card;
 }

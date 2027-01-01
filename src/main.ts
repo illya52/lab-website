@@ -160,7 +160,9 @@ paginationEl.addEventListener('click', (e) => {
     const pageNum = Number(a.dataset.page);
     state = { ...state, page: pageNum };
     updateUrl(state, 'push');
-    void loadPage();
+    void loadPage().then(() => {
+        requireElement<HTMLElement>('#catalog-title', HTMLElement).focus();
+    });
 });
 
 window.addEventListener('popstate', () => {

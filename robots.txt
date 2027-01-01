@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://illya52.github.io/lab-website/sitemap.xml

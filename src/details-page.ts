@@ -1,3 +1,4 @@
+import { updatePageMeta, createBreedJsonLd } from './seo.js';
 import { createCard } from './card.js';
 import { initActions } from './actions.js';
 import type { Breed } from './types/breed.js';
@@ -45,6 +46,8 @@ async function openDetails(): Promise<void> {
             { attempts: 3, baseDelayMs: 500, signal },
         );
         renderDetails({ status: 'found', item: data.item }, container, breadcrumbLast);
+        updatePageMeta(data.item);
+        createBreedJsonLd(data.item);
         renderRelated(data.related.slice(0, 4));
         console.log(`Завантаження сторінки деталей: ${(performance.now() - start).toFixed(0)} мс`);
     } catch (error) {

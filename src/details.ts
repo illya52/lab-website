@@ -50,7 +50,7 @@ export function renderDetails(
             source.height = height;
             picture.append(source);
         };
-        addSource('wide', [800, 1200], 450, '(width >= 64rem) 30rem, 100vw', '(width >= 40rem)');
+        addSource('wide', [800, 1200], 450, '(width >= 64rem) 20rem, 100vw', '(width >= 40rem)');
         addSource('square', [480, 720], 480, '100vw');
         img.width = 480;
         img.height = 480;

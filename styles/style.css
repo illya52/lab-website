@@ -32,12 +32,13 @@
         --color-bg: light-dark(#faf8f5, #121212);
         --color-surface: light-dark(#ffffff, #1e1e1e);
         --color-text: light-dark(#1f1b16, #f0f0f0);
-        --color-text-muted: light-dark(#8a8178, #a0a0a0);
-        --color-accent: light-dark(#e8772e, #ff8f4d);
-        --color-accent-hover: light-dark(#d66a26, #ffab7a);
+        --color-text-muted: light-dark(#6b635a, #a0a0a0);
+        --color-accent: light-dark(#a84c0b, #ff8f4d);
+        --color-accent-hover: light-dark(#8a3d08, #ffab7a);
         --color-border: light-dark(#e8e2da, #333333);
         --color-focus: #4a90e2;
-        --color-error: #d32f2f;
+        --color-error: light-dark(#b71c1c, #ff8a80);
+        --color-on-accent: light-dark(#ffffff, #1f1b16);
 
         --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
         --font-heading: Georgia, serif;
@@ -146,7 +147,7 @@
 
     .site-nav a[aria-current="page"] {
         background-color: var(--color-accent);
-        color: #fff;
+        color: var(--color-on-accent);
     }
 
     .header-search {
@@ -251,7 +252,7 @@
 
     .chip:has(input:checked) {
         background-color: var(--color-accent);
-        color: #fff;
+        color: var(--color-on-accent);
         border-color: var(--color-accent);
     }
 
@@ -364,7 +365,6 @@
     }
 
     .card:has([data-in-stock="false"]) {
-        opacity: 0.6;
         filter: grayscale(1);
     }
 
@@ -575,7 +575,7 @@
 
     .btn-primary {
         background-color: var(--color-accent);
-        color: #fff;
+        color: var(--color-on-accent);
     }
 
     @media (hover: hover) {
@@ -701,6 +701,11 @@
         .chips { flex-wrap: wrap; }
     }
 
+    @media (width >= 40rem) {
+        #filters-form { flex-wrap: wrap; }
+        #filters-form fieldset { flex: 1 1 100%; }
+    }
+
     .page-catalog {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
@@ -763,8 +768,19 @@
         .card > .card__footer { grid-column: 1 / -1; }
     }
 
+    /* WCAG 2.5.8: цілі натискання щонайменше 24x24 */
+    .card__title a, .breadcrumbs a, .site-footer a, main p > a, .site-header .logo, #pagination a, #pagination span {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 1.5rem;
+    }
+    input[type="checkbox"], input[type="radio"] { min-inline-size: 1.5rem; min-block-size: 1.5rem; }
+    @media (pointer: coarse) {
+        .site-header .logo, .card__title a, #search, .header-search input, #pagination a, #pagination span { min-block-size: 2.75rem; }
+    }
+
     .table-scroll { overflow-x: auto; }
-    .details-dl dt { overflow-wrap: anywhere; }
+    .details-dl { grid-template-columns: auto minmax(0, 1fr); }
     .data-table th, .data-table td { overflow-wrap: anywhere; }
 
     /* вузький екран: пари «показник – значення» */
@@ -793,7 +809,21 @@
         #pagination a, #pagination span { display: inline-flex; align-items: center; }
     }
     #pagination ul { display: flex; flex-wrap: wrap; gap: var(--space-s); list-style: none; }
-    #pagination a, #pagination span { min-inline-size: 2rem; min-block-size: 1.5rem; text-align: center; }
+    #pagination a, #pagination span { justify-content: center; min-inline-size: 2rem; text-align: center; }
+}
+
+@layer components {
+    .skip-link { position: absolute; inset-inline-start: var(--space-s); inset-block-start: -10rem; z-index: 10; padding: var(--space-s) var(--space-m); background: var(--color-surface); }
+    .skip-link:focus { inset-block-start: var(--space-s); }
+    #intro { grid-area: intro; margin-block-end: var(--space-m); }
+    .intro__image { inline-size: min(100%, 30rem); block-size: auto; aspect-ratio: 8 / 3; object-fit: cover; border-radius: var(--radius-m); }
+    .page-catalog { grid-template-areas: "intro" "filters" "catalog" "stats"; }
+    @media (width >= 64rem) {
+        .page-catalog { grid-template-areas: "intro intro" "filters catalog" "stats catalog"; grid-template-rows: auto auto 1fr; }
+    }
+    #catalog-list[aria-busy="true"], #details-container:not(:has(figure)) { min-block-size: 100vh; }
+    .chip:has(input:checked), [aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
+    main p a { text-decoration: underline; }
 }
 
 @layer utilities {

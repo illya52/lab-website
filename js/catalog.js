@@ -29,8 +29,8 @@ export function renderCatalog(listEl, items, template, state, totalItems) {
         listEl.replaceChildren(createEmptyState(state, totalItems));
         return 0;
     }
-    const nodes = items.map((item) => {
-        const li = createCard(item, template);
+    const nodes = items.map((item, index) => {
+        const li = createCard(item, template, index);
         const titleLink = li.querySelector('.card__title a');
         if (titleLink) {
             titleLink.replaceChildren(...createHighlightedText(item.title, state.query));
