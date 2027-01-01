@@ -1,0 +1,26 @@
+<header class="site-header">
+        <a href="index.html" class="logo">
+            <span aria-hidden="true">🐾</span> Породи собак
+        </a>
+        <button class="menu-button btn btn-secondary" type="button" popovertarget="site-nav">Меню</button>
+        <nav id="site-nav" popover class="site-nav" aria-label="Основна навігація">
+            <ul>
+                <li><a href="index.html">Каталог</a></li>
+                <li><a href="about.html">Про проєкт</a></li>
+            </ul>
+        </nav>
+        <span id="favorites-counter" aria-live="polite" class="favorites-counter">У вибраному: 0 порід</span>
+        <span id="compare-counter" aria-live="polite" class="favorites-counter">У порівнянні: 0 з 3</span>
+        <form class="header-search" role="search" action="index.html" method="get">
+            <label for="header-query">Пошук породи</label>
+            <input type="search" id="header-query" name="q" placeholder="Наприклад, бігль">
+            <button type="submit" class="btn btn-primary">Знайти</button>
+        </form>
+        <fieldset class="theme-switch">
+            <legend>Тема</legend>
+            <label><input type="radio" name="theme" value="system" checked> Як у системі</label>
+            <label><input type="radio" name="theme" value="light"> Світла</label>
+            <label><input type="radio" name="theme" value="dark"> Темна</label>
+        </fieldset>
+        <p id="storage-status" class="storage-status" role="status"></p>
+    </header>

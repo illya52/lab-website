@@ -2,27 +2,18 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
+    <!-- include: theme-script.html -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Форма додавання нової породи собак до довідника.">
     <title>Додати породу — адміністрування довідника</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="canonical" href="https://illya52.github.io/lab-website/admin.html">
-    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="/src/styles/style.css">
+    <script type="module" src="/src/admin-page.ts"></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Перейти до змісту</a>
-    <header class="site-header">
-        <a href="index.html" class="logo">
-            <span aria-hidden="true">🐾</span> Породи собак
-        </a>
-        <button class="menu-button btn btn-secondary" type="button" popovertarget="site-nav">Меню</button>
-        <nav id="site-nav" popover class="site-nav" aria-label="Основна навігація">
-            <ul>
-                <li><a href="index.html">Каталог</a></li>
-                <li><a href="about.html">Про проєкт</a></li>
-            </ul>
-        </nav>
-    </header>
+    <!-- include: site-header.html -->
 
     <main id="main" tabindex="-1" class="container">
         <h1>Адміністрування</h1>
@@ -101,32 +92,9 @@
             <div id="preview"></div>
         </section>
 
-        <template id="card-template">
-            <li>
-                <article class="card">
-                    <img class="card__image" src="" alt="" width="400" height="300" loading="lazy">
-                    <div class="card__meta">
-                        <span class="badge"></span>
-                        <span data-stock="true"></span>
-                    </div>
-                    <h3 class="card__title"><a href="#"></a></h3>
-                    <p class="card__desc"></p>
-                    <p class="card__price"></p>
-                    <p class="card__date"></p>
-                    <div class="card__footer">
-                        <button type="button" class="btn btn-secondary" data-action="favorite" aria-pressed="false"><span class="icon icon--bookmark" aria-hidden="true"></span></button>
-                        <a href="#" class="card__details-link btn btn-secondary"><span class="icon icon--eye" aria-hidden="true"></span><span class="visually-hidden">Детальніше</span></a>
-                    </div>
-                </article>
-            </li>
-        </template>
-
-        <script type="module" src="js/admin-page.js"></script>
+        <!-- include: card-template.html -->
     </main>
 
-    <footer class="site-footer">
-        <p>&copy; 2026 Каталог порід собак. Автор: <strong>Химинець Ілля</strong>.</p>
-        <p><a href="admin.html">Адміністрування</a></p>
-    </footer>
+    <!-- include: site-footer.html -->
 </body>
 </html>

@@ -1,3 +1,4 @@
+import { initPage } from './page.js';
 import { dogs } from './data.js';
 import { requireElement } from './dom.js';
 import {
@@ -10,6 +11,8 @@ import {
 import { formDataToItem, fillForm } from './form-data.js';
 import { isFormField } from './form-fields.js';
 import type { ValidationContext } from './types/validation.js';
+
+initPage();
 
 const params = new URLSearchParams(window.location.search);
 const id = params.get('id');

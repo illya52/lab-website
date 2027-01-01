@@ -2,6 +2,7 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
+    <!-- include: theme-script.html -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Порівняйте породи собак за розміром, вагою та тривалістю життя: фото, опис і характеристики кожної породи.">
     <title>Каталог порід собак: вага, розмір і характер</title>
@@ -12,7 +13,7 @@
     <meta property="og:description" content="Порівняйте породи собак за розміром, вагою та тривалістю життя: фото, опис і характеристики кожної породи.">
     <meta property="og:url" content="https://illya52.github.io/lab-website/">
     <meta property="og:image" content="https://illya52.github.io/lab-website/images/og-cover.jpg">
-    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="/src/styles/style.css">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -55,28 +56,12 @@
   ]
 }
     </script>
+    <script type="module" src="/src/main.ts"></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Перейти до змісту</a>
 
-    <header class="site-header">
-        <a href="index.html" class="logo">
-            <span aria-hidden="true">🐾</span> Породи собак
-        </a>
-        <button class="menu-button btn btn-secondary" type="button" popovertarget="site-nav">Меню</button>
-        <nav id="site-nav" popover class="site-nav" aria-label="Основна навігація">
-            <ul>
-                <li><a href="index.html" aria-current="page">Каталог</a></li>
-                <li><a href="about.html">Про проєкт</a></li>
-            </ul>
-        </nav>
-        <span id="favorites-counter" aria-live="polite" class="favorites-counter">У вибраному: 0 порід</span>
-        <form class="header-search" role="search" action="index.html" method="get">
-            <label for="header-query">Пошук породи</label>
-            <input type="search" id="header-query" name="q" placeholder="Наприклад, бігль">
-            <button type="submit" class="btn btn-primary">Знайти</button>
-        </form>
-    </header>
+    <!-- include: site-header.html -->
 
     <main id="main" tabindex="-1" class="container page-catalog">
         <section id="intro">
@@ -98,7 +83,7 @@
                         <label class="chip"><input type="radio" name="category" value="Мала"> Малі</label>
                         <label class="chip"><input type="radio" name="category" value="Середня"> Середні</label>
                         <label class="chip"><input type="radio" name="category" value="Велика"> Великі</label>
-                        <label class="chip"><input type="radio" name="category" value="Екзотична"> Екзотична</label>
+                        <label class="chip"><input type="radio" name="category" value="Гігантська"> Гігантські</label>
                     </div>
                 </fieldset>
                 <div class="filter-group">
@@ -131,6 +116,11 @@
             <nav id="pagination" aria-label="Сторінки каталогу" hidden></nav>
         </section>
 
+        <section id="compare" class="filters-panel">
+            <h2>Порівняння порід</h2>
+            <div id="compare-panel"></div>
+        </section>
+
         <section id="stats" class="filters-panel">
             <h2>Статистика відібраних</h2>
             <p id="found-count" aria-live="polite">Знайдено: 0</p>
@@ -138,35 +128,12 @@
         </section>
     </main>
 
-    <template id="card-template">
-        <li>
-            <article class="card">
-                <img class="card__image" src="" alt="" width="400" height="300" loading="lazy">
-                <div class="card__meta">
-                    <span class="badge"></span>
-                    <span data-stock="true"></span>
-                </div>
-                <h3 class="card__title"><a href="#"></a></h3>
-                <p class="card__desc"></p>
-                <p class="card__price"></p>
-                <p class="card__date"></p>
-                <div class="card__footer">
-                    <button type="button" class="btn btn-secondary" data-action="favorite" aria-pressed="false"><span class="icon icon--bookmark" aria-hidden="true"></span></button>
-                    <a href="#" class="card__details-link btn btn-secondary"><span class="icon icon--eye" aria-hidden="true"></span><span class="visually-hidden">Детальніше</span></a>
-                </div>
-            </article>
-        </li>
-    </template>
+    <!-- include: card-template.html -->
 
     <noscript>
         <p style="padding: 1rem;">Для відображення каталогу потрібно увімкнути JavaScript.</p>
     </noscript>
 
-    <footer class="site-footer">
-        <p>&copy; 2026 Каталог порід собак. Автор: <strong>Химинець Ілля</strong>.</p>
-        <p><a href="admin.html">Адміністрування</a></p>
-    </footer>
-
-    <script type="module" src="js/main.js"></script>
+    <!-- include: site-footer.html -->
 </body>
 </html>
