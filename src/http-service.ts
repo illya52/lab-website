@@ -1,4 +1,5 @@
-import type { Breed, NewBreed } from './types/breed.js';
+import type { Breed, NewBreed, SizeGroup } from './types/breed.js';
+import type { Review } from './types/review.js';
 import type { BreedService } from './menu-service.js';
 import type { BreedPatch } from './types/breed-patch.js';
 import type { CatalogQuery, Page } from './types/catalog-query.js';

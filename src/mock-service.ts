@@ -1,5 +1,6 @@
-import type { Breed, NewBreed } from './types/breed.js';
+import type { Breed, NewBreed, SizeGroup } from './types/breed.js';
 import type { BreedPatch } from './types/breed-patch.js';
+import type { Review } from './types/review.js';
 import type { BreedService } from './menu-service.js';
 import type { CatalogQuery, Page } from './types/catalog-query.js';
 import { PER_PAGE } from './types/catalog-query.js';
@@ -45,7 +46,7 @@ function normalize(text: string): string {
 
 export function createMockService(options: MockOptions): BreedService {
     const items: Breed[] = [...defaultDogs];
-    const reviews = defaultReviews;
+    const reviews: readonly Review[] = defaultReviews;
     const newId = options.newId ?? (() => crypto.randomUUID());
 
     return {

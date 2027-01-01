@@ -2,10 +2,8 @@ import { updateWithTransition } from './motion.js';
 import { requireElement } from './dom.js';
 import { debounce } from './debounce.js';
 import { renderCatalog } from './catalog.js';
-import { applyFilters, calculateStats } from './collection.js';
 import { renderStats } from './stats.js';
-import { initPage } from './page.js';
-import { renderComparison } from './compare-view.js';
+import { initActions } from './actions.js';
 import { readDataSource, REQUEST_TIMEOUT_MS } from './config.js';
 import { createService } from './create-service.js';
 import { retry } from './retry.js';
@@ -16,11 +14,10 @@ import { readCatalogQuery, writeCatalogQuery } from './catalog-query.js';
 import { readFilterState } from './filters.js';
 import { DEFAULT_QUERY, type CatalogQuery } from './types/catalog-query.js';
 import { NOTICES, readNotice } from './notice.js';
-import type { Breed } from './types/breed.js';
 
 const listEl = requireElement<HTMLUListElement>('#catalog-list', HTMLUListElement);
 const templateEl = requireElement<HTMLTemplateElement>('#card-template', HTMLTemplateElement);
-const compareEl = requireElement('#compare-panel', HTMLElement);
+const counterEl = requireElement<HTMLElement>('#favorites-counter', HTMLElement);
 const formEl = requireElement<HTMLFormElement>('#filters-form', HTMLFormElement);
 const statsEl = requireElement<HTMLDListElement>('#stats-list', HTMLDListElement);
 const foundEl = requireElement<HTMLElement>('#found-count', HTMLElement);
@@ -32,7 +29,7 @@ const paginationEl = requireElement<HTMLElement>('#pagination', HTMLElement);
 const service = createService(readDataSource(new URL(window.location.href)));
 const nextSignal = createLatestRequest();
 
-let state = readCatalogQuery(new URLSearchParams(window.location.search));
+let state: CatalogQuery = readCatalogQuery(new URLSearchParams(window.location.search));
 
 function fillFormFromState(): void {
     const queryInput = formEl.querySelector<HTMLInputElement>('#search');
@@ -109,10 +106,7 @@ async function loadPage(): Promise<void> {
         }
         const firstRender = listEl.querySelector('.card-skeleton') !== null;
         const apply = firstRender
-            ? (update: () => void): Promise<void> => {
-                  update();
-                  return Promise.resolve();
-              }
+            ? async (update: () => void): Promise<void> => update()
             : updateWithTransition;
         await apply(() => {
             statusEl.textContent = page.data.length === 0 ? 'Нічого не знайдено' : '';
@@ -127,10 +121,8 @@ async function loadPage(): Promise<void> {
                 },
                 page.total,
             );
-            selection.refresh();
             foundEl.textContent = `Знайдено: ${page.total} (сторінка ${page.page} з ${page.pages})`;
             renderPagination(page);
-            showStats();
         });
         listEl.setAttribute('aria-busy', 'false');
     } catch (error) {
@@ -213,32 +205,6 @@ if (notice !== null) {
     history.replaceState(null, '', `${window.location.pathname}${qs === '' ? '' : `?${qs}`}`);
 }
 
-const { selection } = initPage();
-let allBreeds: readonly Breed[] = [];
-
-function showComparison(): void {
-    renderComparison(compareEl, selection.compareIds(), allBreeds);
-}
-
-function showStats(): void {
-    // доки повний список не завантажено, нулі лише вводили б в оману
-    if (allBreeds.length === 0) return;
-    renderStats(statsEl, calculateStats(applyFilters(allBreeds, state)));
-}
-
-async function loadComparison(): Promise<void> {
-    try {
-        allBreeds = await service.getBreeds(
-            withTimeout(new AbortController().signal, REQUEST_TIMEOUT_MS),
-        );
-        showComparison();
-        showStats();
-    } catch (error) {
-        compareEl.textContent = describeError(error).message;
-    }
-}
-
-selection.onChange(showComparison);
-void loadComparison();
+initActions(listEl, counterEl);
 fillFormFromState();
 void loadPage();

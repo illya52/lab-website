@@ -2,7 +2,6 @@
 <html lang="uk">
     <head>
         <meta charset="UTF-8" />
-        <!-- include: theme-script.html -->
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta
             name="description"
@@ -25,13 +24,27 @@
             property="og:image"
             content="https://illya52.github.io/lab-website/images/og-cover.jpg"
         />
-        <link rel="stylesheet" href="/src/styles/style.css" />
-        <script type="module" src="/src/static-page.ts"></script>
+        <link rel="stylesheet" href="styles/style.css" />
     </head>
     <body>
         <a class="skip-link" href="#main">Перейти до змісту</a>
 
-        <!-- include: site-header.html -->
+        <header class="site-header">
+            <a href="index.html" class="logo"> <span aria-hidden="true">🐾</span> Породи собак </a>
+            <button class="menu-button btn btn-secondary" type="button" popovertarget="site-nav">
+                Меню
+            </button>
+            <nav id="site-nav" popover class="site-nav" aria-label="Основна навігація">
+                <ul>
+                    <li><a href="index.html">Каталог</a></li>
+                    <li><a href="about.html">Про проєкт</a></li>
+                </ul>
+            </nav>
+            <form class="header-search" role="search">
+                <input type="search" placeholder="Пошук породи..." aria-label="Пошук породи" />
+                <button type="submit" class="btn btn-primary">Знайти</button>
+            </form>
+        </header>
 
         <main id="main" tabindex="-1" class="container">
             <nav class="breadcrumbs" aria-label="Хлібні крихти">
@@ -46,16 +59,7 @@
 
             <nav aria-label="На цій сторінці" class="form-fieldset mb-l">
                 <h2 class="form-legend">На цій сторінці</h2>
-                <ul
-                    style="
-                        list-style: none;
-                        display: flex;
-                        flex-wrap: wrap;
-                        gap: 1rem;
-                        padding: 0;
-                        grid-column: 1 / -1;
-                    "
-                >
+                <ul class="u-5">
                     <li><a href="#description">Опис</a></li>
                     <li><a href="#characteristics">Характеристики</a></li>
                     <li><a href="#comparison">Порівняння</a></li>
@@ -156,15 +160,9 @@
 
                 <section id="feedback" aria-labelledby="feedback-title" class="form-fieldset">
                     <h2 id="feedback-title" class="form-legend">Відгук</h2>
-                    <p class="form-hint" style="grid-column: 1 / -1">
-                        Розкажіть про свій досвід із цією породою.
-                    </p>
+                    <p class="u-6 form-hint">Розкажіть про свій досвід із цією породою.</p>
 
-                    <form
-                        action="details-labrador.html#feedback"
-                        method="get"
-                        style="display: contents"
-                    >
+                    <form class="u-7" action="details-labrador.html#feedback" method="get">
                         <div class="form-group">
                             <label class="form-label" for="user-name">Ім'я</label>
                             <input
@@ -186,7 +184,7 @@
                             />
                         </div>
 
-                        <fieldset class="form-fieldset" style="grid-column: 1 / -1">
+                        <fieldset class="u-6 form-fieldset">
                             <legend class="form-legend">Оцінка породи</legend>
                             <div class="radio-group">
                                 <label
@@ -210,10 +208,7 @@
                             ></textarea>
                         </div>
 
-                        <div
-                            class="form-group form-group--full"
-                            style="display: flex; align-items: center; gap: 0.5rem"
-                        >
+                        <div class="u-8 form-group form-group--full">
                             <input type="checkbox" name="agree" value="yes" required id="agree" />
                             <label for="agree">Погоджуюся з правилами</label>
                         </div>
@@ -226,6 +221,9 @@
             </article>
         </main>
 
-        <!-- include: site-footer.html -->
+        <footer class="site-footer">
+            <p>&copy; 2026 Каталог порід собак. Автор: <strong>Химинець Ілля</strong>.</p>
+            <p><a href="admin.html">Адміністрування</a></p>
+        </footer>
     </body>
 </html>

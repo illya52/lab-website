@@ -17,6 +17,7 @@ export interface Breed {
     description: string;
     inStock: boolean;
     hypoallergenic: boolean;
+    sourceUrl?: string;
     image: string;
     imageAlt: string;
     stats: readonly BreedStat[];

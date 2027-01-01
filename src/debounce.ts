@@ -5,8 +5,6 @@ export function debounce<Args extends unknown[]>(
     let timerId: ReturnType<typeof setTimeout> | undefined;
     return (...args: Args) => {
         clearTimeout(timerId);
-        timerId = setTimeout(() => {
-            callback(...args);
-        }, delayMs);
+        timerId = setTimeout(() => callback(...args), delayMs);
     };
 }

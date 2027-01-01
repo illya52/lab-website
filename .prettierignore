@@ -1,7 +1,8 @@
 dist
 coverage
 node_modules
+js
+media
+api
+docs/audit
 package-lock.json
-api/db.json
-public
-docs

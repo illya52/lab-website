@@ -3,6 +3,7 @@ import type { Breed } from './types/breed.js';
 export const dogs: readonly Breed[] = [
     {
         id: 'labrador',
+        sourceUrl: 'https://www.fci.be/',
         title: 'Лабрадор-ретривер',
         category: 'Велика',
         weight: 30,

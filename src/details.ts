@@ -1,5 +1,7 @@
+import { toSafeUrl } from './safe-url.js';
 import { setTransitionName } from './motion.js';
 import { buildImagePath, buildSrcset, hasImageSet } from './images.js';
+import type { Breed } from './types/breed.js';
 import type { LookupResult } from './collection.js';
 import { formatDate } from './format.js';
 
@@ -64,7 +66,7 @@ export function renderDetails(
     } else {
         img.width = 800;
         img.height = 600;
-        img.src = item.image;
+        img.src = toSafeUrl(item.image, window.location.href) ?? '';
     }
     setTransitionName(img, item.id);
     picture.append(img);
@@ -148,6 +150,20 @@ export function renderDetails(
             tbody.append(tr);
         }
         table.append(tbody);
+        if (item.sourceUrl !== undefined) {
+            const source = document.createElement('p');
+            const safe = toSafeUrl(item.sourceUrl, window.location.href);
+            if (safe === null) {
+                source.textContent = `Джерело: ${item.sourceUrl}`;
+            } else {
+                const link = document.createElement('a');
+                link.href = safe;
+                link.textContent = 'Джерело інформації про породу';
+                source.append(link);
+            }
+            tableSection.append(source);
+        }
+
         const toggle = document.createElement('button');
         toggle.type = 'button';
         toggle.className = 'btn btn-secondary stats-toggle';
@@ -156,9 +172,7 @@ export function renderDetails(
         toggle.textContent = 'Таблиця показників';
         table.id = 'stats-table';
         table.hidden = true;
-        [...tbody.rows].forEach((row, index) => {
-            row.style.setProperty('--index', String(index));
-        });
+        [...tbody.rows].forEach((row, index) => row.style.setProperty('--index', String(index)));
         toggle.addEventListener('click', () => {
             const expanded = toggle.getAttribute('aria-expanded') === 'true';
             toggle.setAttribute('aria-expanded', String(!expanded));
