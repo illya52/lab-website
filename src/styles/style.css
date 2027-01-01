@@ -377,6 +377,8 @@
 
     .card__footer {
         display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-s);
         align-items: center;
         justify-content: space-between;
         padding: var(--space-m);
@@ -791,7 +793,7 @@
     .page-catalog {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: 'filters' 'catalog' 'stats';
+        grid-template-areas: 'filters' 'catalog' 'compare' 'stats';
         align-content: start;
         column-gap: var(--space-l);
         padding-block-start: var(--space-m);
@@ -806,14 +808,20 @@
     #stats {
         grid-area: stats;
     }
+    #compare {
+        grid-area: compare;
+        min-inline-size: 0;
+        margin-block-end: var(--space-l);
+    }
 
     @media (width >= 64rem) {
         .page-catalog {
             grid-template-columns: 16rem minmax(0, 1fr);
             grid-template-areas:
                 'filters catalog'
-                'stats   catalog';
-            grid-template-rows: auto 1fr;
+                'stats   catalog'
+                'compare compare';
+            grid-template-rows: auto 1fr auto;
         }
         #filters-form {
             flex-direction: column;
@@ -1037,12 +1045,12 @@
         border-radius: var(--radius-m);
     }
     .page-catalog {
-        grid-template-areas: 'intro' 'filters' 'catalog' 'stats';
+        grid-template-areas: 'intro' 'filters' 'catalog' 'compare' 'stats';
     }
     @media (width >= 64rem) {
         .page-catalog {
-            grid-template-areas: 'intro intro' 'filters catalog' 'stats catalog';
-            grid-template-rows: auto auto 1fr;
+            grid-template-areas: 'intro intro' 'filters catalog' 'stats catalog' 'compare compare';
+            grid-template-rows: auto auto 1fr auto;
         }
     }
     #catalog-list[aria-busy='true'],
@@ -1374,4 +1382,11 @@
         background: var(--color-accent);
         color: var(--color-on-accent);
     }
+}
+
+/* кнопка порівняння має текст, тому не може бути вузькою, як кнопки-піктограми */
+.card__footer .btn[data-action='compare'] {
+    inline-size: auto;
+    min-inline-size: max-content;
+    padding-inline: var(--space-s);
 }
