@@ -8,8 +8,7 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function isSizeGroup(value: unknown): value is SizeGroup {
-    return typeof value === 'string'
-        && SIZE_GROUPS.some((g) => g === value);
+    return typeof value === 'string' && SIZE_GROUPS.some((g) => g === value);
 }
 
 function isBreedStat(value: unknown): value is BreedStat {
@@ -46,20 +45,50 @@ export function isReview(value: unknown): value is Review {
         && typeof value.createdAt === 'string';
 }
 
-export function parseList<T>(
-    json: string,
-    isItem: (value: unknown) => value is T,
-): T[] {
+export function parseList<T>(json: string, isItem: (value: unknown) => value is T): T[] {
     const data: unknown = JSON.parse(json);
     if (!Array.isArray(data)) return [];
     const values: readonly unknown[] = data;
     return values.filter(isItem);
 }
 
-export function parseOne<T>(
-    json: string,
-    isItem: (value: unknown) => value is T,
-): T | null {
+export function parseOne<T>(json: string, isItem: (value: unknown) => value is T): T | null {
     const data: unknown = JSON.parse(json);
     return isItem(data) ? data : null;
+}
+
+export interface RawPage {
+    first: number;
+    prev: number | null;
+    next: number | null;
+    last: number;
+    pages: number;
+    items: number;
+    data: unknown[];
+}
+
+export function isPageResponse(value: unknown): value is RawPage {
+    if (!isRecord(value)) return false;
+    return typeof value.first === 'number'
+        && (value.prev === null || typeof value.prev === 'number')
+        && (value.next === null || typeof value.next === 'number')
+        && typeof value.last === 'number'
+        && typeof value.pages === 'number'
+        && typeof value.items === 'number'
+        && Array.isArray(value.data);
+}
+
+export function parsePageResponse<T>(
+    json: string,
+    isItem: (value: unknown) => value is T,
+): { data: T[]; page: number; pages: number; total: number } | null {
+    const data: unknown = JSON.parse(json);
+    if (!isPageResponse(data)) return null;
+    const page = data.prev === null ? data.first : data.prev + 1;
+    return {
+        data: data.data.filter(isItem),
+        page,
+        pages: data.pages,
+        total: data.items,
+    };
 }

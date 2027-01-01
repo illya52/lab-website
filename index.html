@@ -62,8 +62,17 @@
 
         <section id="catalog">
             <h2 class="visually-hidden">Список порід</h2>
+
             <p id="catalog-status" role="status" aria-live="polite">Завантаження…</p>
+
+            <div id="catalog-error" role="alert" hidden>
+                <p class="catalog-error__message"></p>
+                <button type="button" id="retry-button" class="btn btn-primary">Спробувати ще раз</button>
+            </div>
+
             <ul class="card-grid" id="catalog-list" aria-busy="true"></ul>
+
+            <nav id="pagination" aria-label="Сторінки каталогу" hidden></nav>
         </section>
 
         <section id="stats" class="filters-panel">

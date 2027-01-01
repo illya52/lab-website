@@ -1,17 +1,23 @@
-import type { Breed, SizeGroup } from './types/breed.js';
+import type { Breed, NewBreed, SizeGroup } from './types/breed.js';
+import type { BreedPatch } from './types/breed-patch.js';
 import type { Review } from './types/review.js';
 import type { BreedService } from './menu-service.js';
-import { dogs } from './data.js';
-import { reviews } from './reviews-data.js';
+import type { CatalogQuery, Page } from './types/catalog-query.js';
+import { PER_PAGE } from './types/catalog-query.js';
+import { dogs as defaultDogs } from './data.js';
+import { reviews as defaultReviews } from './reviews-data.js';
 import { delay } from './delay.js';
 import { ServiceError, NotFoundError } from './errors.js';
 import { parseList, parseOne, isBreed, isReview } from './parse.js';
+import { applyFilters } from './collection.js';
+import { paginate } from './paginate.js';
 
 export interface MockOptions {
     minDelayMs: number;
     maxDelayMs: number;
     failureRate: number;
     random: () => number;
+    newId?: () => string;
 }
 
 export const DEFAULT_MOCK_OPTIONS: MockOptions = {
@@ -26,11 +32,7 @@ function pickDelay(options: MockOptions): number {
     return options.minDelayMs + Math.floor(options.random() * span);
 }
 
-async function respond(
-    body: unknown,
-    options: MockOptions,
-    signal?: AbortSignal,
-): Promise<string> {
+async function respond(body: unknown, options: MockOptions, signal?: AbortSignal): Promise<string> {
     await delay(pickDelay(options), signal);
     if (options.random() < options.failureRate) {
         throw new ServiceError('Сервіс тимчасово недоступний');
@@ -43,67 +45,83 @@ function normalize(text: string): string {
 }
 
 export function createMockService(options: MockOptions): BreedService {
-    return {
-        async getBreeds(signal?: AbortSignal): Promise<readonly Breed[]> {
-            return parseList(await respond(dogs, options, signal), isBreed);
-        },
+    const items: Breed[] = [...defaultDogs];
+    const reviews: readonly Review[] = defaultReviews;
+    const newId = options.newId ?? (() => crypto.randomUUID());
 
-        async getBreed(id: string, signal?: AbortSignal): Promise<Breed> {
-            const found = dogs.find((d) => d.id === id);
-            if (found === undefined) {
-                throw new NotFoundError(id);
-            }
+    return {
+        async getBreeds(signal) {
+            return parseList(await respond(items, options, signal), isBreed);
+        },
+        async getBreed(id, signal) {
+            const found = items.find((d) => d.id === id);
+            if (found === undefined) throw new NotFoundError(id);
             const parsed = parseOne(await respond(found, options, signal), isBreed);
-            if (parsed === null) {
-                throw new ServiceError('Некоректна відповідь сервісу');
-            }
+            if (parsed === null) throw new ServiceError('Некоректна відповідь');
             return parsed;
         },
-
-        async getBreedsByGroup(group: SizeGroup, signal?: AbortSignal): Promise<readonly Breed[]> {
-            const filtered = dogs.filter((d) => d.category === group);
+        async getBreedsByGroup(group, signal) {
+            const filtered = items.filter((d) => d.category === group);
             return parseList(await respond(filtered, options, signal), isBreed);
         },
-
-        async searchBreeds(query: string, signal?: AbortSignal): Promise<readonly Breed[]> {
+        async searchBreeds(query, signal) {
             const needle = normalize(query);
             const filtered = needle === ''
-                ? dogs
-                : dogs.filter((d) => normalize(d.title).includes(needle)
+                ? items
+                : items.filter((d) => normalize(d.title).includes(needle)
                     || normalize(d.description).includes(needle));
             return parseList(await respond(filtered, options, signal), isBreed);
         },
-
-        async getReviews(breedId: string, signal?: AbortSignal): Promise<readonly Review[]> {
+        async getReviews(breedId, signal) {
             const filtered = reviews.filter((r) => r.breedId === breedId);
             return parseList(await respond(filtered, options, signal), isReview);
         },
+
+        async getPage(query: CatalogQuery, signal): Promise<Page<Breed>> {
+            await delay(pickDelay(options), signal);
+            if (options.random() < options.failureRate) {
+                throw new ServiceError('Сервіс тимчасово недоступний');
+            }
+            const filtered = applyFilters(items, {
+                query: query.query,
+                category: query.category,
+                sort: query.sort,
+            });
+            return paginate(filtered, query.page, PER_PAGE);
+        },
+
+        async createItem(item: NewBreed, signal): Promise<Breed> {
+            await delay(pickDelay(options), signal);
+            if (options.random() < options.failureRate) {
+                throw new ServiceError('Сервіс тимчасово недоступний');
+            }
+            const created: Breed = { ...item, id: newId() };
+            items.push(created);
+            return created;
+        },
+
+        async updateItem(id: string, patch: BreedPatch, signal): Promise<Breed> {
+            await delay(pickDelay(options), signal);
+            if (options.random() < options.failureRate) {
+                throw new ServiceError('Сервіс тимчасово недоступний');
+            }
+            const idx = items.findIndex((d) => d.id === id);
+            if (idx === -1) throw new NotFoundError(id);
+            const original = items[idx];
+            if (original === undefined) throw new NotFoundError(id);
+            const updated: Breed = { ...original, ...patch, id };
+            items[idx] = updated;
+            return updated;
+        },
+
+        async deleteItem(id: string, signal): Promise<void> {
+            await delay(pickDelay(options), signal);
+            if (options.random() < options.failureRate) {
+                throw new ServiceError('Сервіс тимчасово недоступний');
+            }
+            const idx = items.findIndex((d) => d.id === id);
+            if (idx === -1) throw new NotFoundError(id);
+            items.splice(idx, 1);
+        },
     };
-}
-
-export function readMockOptions(search: string): MockOptions {
-    const params = new URLSearchParams(search);
-    const delayParam = params.get('delay');
-    const failureParam = params.get('failureRate');
-
-    let minDelayMs = DEFAULT_MOCK_OPTIONS.minDelayMs;
-    let maxDelayMs = DEFAULT_MOCK_OPTIONS.maxDelayMs;
-    let failureRate = DEFAULT_MOCK_OPTIONS.failureRate;
-
-    if (delayParam !== null) {
-        const parsed = Number(delayParam);
-        if (Number.isFinite(parsed) && parsed >= 0) {
-            minDelayMs = parsed;
-            maxDelayMs = parsed;
-        }
-    }
-
-    if (failureParam !== null) {
-        const parsed = Number(failureParam);
-        if (Number.isFinite(parsed) && parsed >= 0 && parsed <= 1) {
-            failureRate = parsed;
-        }
-    }
-
-    return { minDelayMs, maxDelayMs, failureRate, random: Math.random };
 }
