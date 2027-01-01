@@ -221,6 +221,8 @@ function showComparison(): void {
 }
 
 function showStats(): void {
+    // доки повний список не завантажено, нулі лише вводили б в оману
+    if (allBreeds.length === 0) return;
     renderStats(statsEl, calculateStats(applyFilters(allBreeds, state)));
 }
 
