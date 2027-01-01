@@ -1,10 +1,11 @@
-import type { Breed, NewBreed } from './types/breed.js';
+import type { Breed, NewBreed, SizeGroup } from './types/breed.js';
 import { isCategory } from './guards.js';
 import { readText, parseOptionalNumber, normalizeSpaces } from './form-values.js';
+import type { FormField } from './form-fields.js';
 
 export type ParseResult = { ok: true; item: NewBreed } | { ok: false; field: keyof NewBreed };
 
-export function formDataToItem(data: FormData): ParseResult {
+export function formDataToItem(data: FormData, id: string | null = null): ParseResult {
     const category = readText(data, 'category');
     if (!isCategory(category)) {
         return { ok: false, field: 'category' };
@@ -18,7 +19,7 @@ export function formDataToItem(data: FormData): ParseResult {
 
     const item: NewBreed = {
         title: normalizeSpaces(readText(data, 'title')),
-        category,
+        category: category as SizeGroup,
         weight,
         lifespan,
         addedAt: readText(data, 'addedAt'),
@@ -33,23 +34,17 @@ export function formDataToItem(data: FormData): ParseResult {
     return { ok: true, item };
 }
 
-function toText(value: unknown): string {
-    return typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean'
-        ? String(value)
-        : '';
-}
-
 export function fillForm(form: HTMLFormElement, item: Breed): void {
-    const entries: [string, unknown][] = Object.entries(item);
+    const entries = Object.entries(item) as [string, unknown][];
     for (const [name, value] of entries) {
         const field = form.elements.namedItem(name);
         if (!field) continue;
         if (field instanceof HTMLInputElement) {
             if (field.type === 'checkbox') field.checked = Boolean(value);
-            else if (field.type === 'radio') field.checked = field.value === toText(value);
-            else field.value = toText(value);
+            else if (field.type === 'radio') field.checked = field.value === String(value);
+            else field.value = value == null ? '' : String(value);
         } else if (field instanceof HTMLSelectElement || field instanceof HTMLTextAreaElement) {
-            field.value = toText(value);
+            field.value = value == null ? '' : String(value);
         }
     }
 }

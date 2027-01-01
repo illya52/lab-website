@@ -2,7 +2,6 @@
 <html lang="uk">
     <head>
         <meta charset="UTF-8" />
-        <!-- include: theme-script.html -->
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta
             name="description"
@@ -11,13 +10,23 @@
         <title>Про довідник порід собак</title>
         <link rel="icon" href="favicon.svg" type="image/svg+xml" />
         <link rel="canonical" href="https://illya52.github.io/lab-website/about.html" />
-        <link rel="stylesheet" href="/src/styles/style.css" />
-        <script type="module" src="/src/static-page.ts"></script>
+        <link rel="stylesheet" href="styles/style.css" />
     </head>
     <body>
         <a class="skip-link" href="#main">Перейти до змісту</a>
 
-        <!-- include: site-header.html -->
+        <header class="site-header">
+            <a href="index.html" class="logo"> <span aria-hidden="true">🐾</span> Породи собак </a>
+            <button class="menu-button btn btn-secondary" type="button" popovertarget="site-nav">
+                Меню
+            </button>
+            <nav id="site-nav" popover class="site-nav" aria-label="Основна навігація">
+                <ul>
+                    <li><a href="index.html">Каталог</a></li>
+                    <li><a href="about.html" aria-current="page">Про проєкт</a></li>
+                </ul>
+            </nav>
+        </header>
 
         <main id="main" tabindex="-1" class="container">
             <div class="details-layout">
@@ -41,12 +50,12 @@
                     <h2>Відео про породи</h2>
                     <figure class="details-figure">
                         <video
+                            class="u-1"
                             controls
                             width="800"
                             height="450"
                             preload="metadata"
                             poster="images/labrador.jpg"
-                            style="border-radius: var(--radius-m)"
                         >
                             <source src="media/dog-video.webm" type="video/webm" />
                             <source src="media/dog-video.mp4" type="video/mp4" />
@@ -74,6 +83,9 @@
             </div>
         </main>
 
-        <!-- include: site-footer.html -->
+        <footer class="site-footer">
+            <p>&copy; 2026 Каталог порід собак. Автор: <strong>Химинець Ілля</strong>.</p>
+            <p><a href="admin.html">Адміністрування</a></p>
+        </footer>
     </body>
 </html>

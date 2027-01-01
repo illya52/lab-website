@@ -60,7 +60,7 @@ export function categoryLabel(category: SizeGroup): string {
             return 'Гігантська порода';
         default: {
             const neverValue: never = category;
-            throw new Error(`Невідома категорія ${String(neverValue)}`);
+            return neverValue;
         }
     }
 }

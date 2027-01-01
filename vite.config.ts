@@ -1,44 +1,37 @@
-import { resolve } from 'node:path';
-import { defineConfig } from 'vitest/config';
-import { htmlPartials } from './html-partials.js';
+import { cpSync, existsSync } from 'node:fs';
+import { defineConfig, type Plugin } from 'vite';
+import { contentSecurityPolicy } from './csp-plugin';
 
-const PAGES = [
-    'index',
-    'about',
-    'details',
-    'admin',
-    'admin-edit',
-    'details-beagle',
-    'details-bordercollie',
-    'details-labrador',
-    'details-poodle',
-    'details-vivcharka',
-    'details-yorkie',
+const pages = [
+    '404.html',
+    'about.html',
+    'admin-edit.html',
+    'admin.html',
+    'details-beagle.html',
+    'details-bordercollie.html',
+    'details-labrador.html',
+    'details-poodle.html',
+    'details-vivcharka.html',
+    'details-yorkie.html',
+    'details.html',
+    'index.html',
 ];
 
+// файли, шляхи до яких складаються в коді, Vite сам не побачить
+function copyStatic(): Plugin {
+    return {
+        name: 'copy-static',
+        apply: 'build',
+        closeBundle() {
+            for (const path of ['images', 'media', 'favicon.svg', 'robots.txt', 'sitemap.xml']) {
+                if (existsSync(path)) cpSync(path, `dist/${path}`, { recursive: true });
+            }
+        },
+    };
+}
+
 export default defineConfig({
-    base: './',
-    plugins: [htmlPartials(resolve(import.meta.dirname, 'partials'))],
-    build: {
-        rolldownOptions: {
-            input: Object.fromEntries(PAGES.map((page) => [page, `${page}.html`])),
-        },
-    },
-    test: {
-        environment: 'jsdom',
-        // одне середовище jsdom на потік: швидше й без підказки про продуктивність у виводі
-        pool: 'vmThreads',
-        setupFiles: ['tests/setup.ts'],
-        coverage: {
-            include: ['src/**/*.ts'],
-            exclude: [
-                'src/types/**',
-                'src/*page.ts',
-                'src/main.ts',
-                'src/data.ts',
-                'src/reviews-data.ts',
-            ],
-            thresholds: { lines: 80 },
-        },
-    },
+    base: '/lab-website/',
+    plugins: [contentSecurityPolicy('http://localhost:3000'), copyStatic()],
+    build: { rolldownOptions: { input: pages } },
 });

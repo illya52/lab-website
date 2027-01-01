@@ -1,4 +1,3 @@
-import { initPage } from './page.js';
 import { dogs } from './data.js';
 import { requireElement } from './dom.js';
 import {
@@ -12,8 +11,6 @@ import { formDataToItem } from './form-data.js';
 import { createCard } from './card.js';
 import { isFormField } from './form-fields.js';
 import type { ValidationContext } from './types/validation.js';
-
-initPage();
 
 const form = requireElement<HTMLFormElement>('#dog-form', HTMLFormElement);
 const summaryEl = requireElement<HTMLElement>('#form-errors', HTMLElement);
@@ -75,7 +72,7 @@ form.addEventListener('submit', (e) => {
 
     const result = formDataToItem(new FormData(form));
     if (!result.ok) {
-        const errorEl = document.getElementById(`dog-${result.field}-error`);
+        const errorEl = document.getElementById(`dog-${String(result.field)}-error`);
         if (errorEl) {
             errorEl.textContent = 'Некоректне значення поля';
         }
@@ -85,8 +82,6 @@ form.addEventListener('submit', (e) => {
     previewEl.replaceChildren();
 
     const card = createCard({ ...result.item, id: 'preview' }, templateEl);
-    // попередній перегляд не є позицією каталогу, тому зберігати його не можна
-    for (const button of card.querySelectorAll('button')) button.disabled = true;
     previewEl.append(card);
 
     const pre = document.createElement('pre');

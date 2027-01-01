@@ -1,8 +1,9 @@
+import { toSafeUrl } from './safe-url.js';
 import type { Breed } from './types/breed.js';
 import { buildImagePath, buildSrcset, hasImageSet, CARD_SIZES, IMAGE_WIDTHS } from './images.js';
 import { setTransitionName, staggerIndex } from './motion.js';
 import { requireElement } from './dom.js';
-import { formatDate, buildDetailsUrl } from './format.js';
+import { formatDate, formatPrice, buildDetailsUrl } from './format.js';
 
 export function createCard(
     item: Breed,
@@ -22,7 +23,7 @@ export function createCard(
         img.srcset = buildSrcset(item.id, IMAGE_WIDTHS);
         img.src = buildImagePath(item.id, 640);
     } else {
-        img.src = item.image;
+        img.src = toSafeUrl(item.image, window.location.href) ?? '';
     }
     img.width = 640;
     img.height = 480;
@@ -39,7 +40,7 @@ export function createCard(
 
     const titleLink = requireElement<HTMLAnchorElement>('.card__title a', HTMLAnchorElement, card);
     titleLink.textContent = item.title;
-    titleLink.href = buildDetailsUrl(item.id);
+    titleLink.href = toSafeUrl(buildDetailsUrl(item.id), window.location.href) ?? 'index.html';
 
     requireElement<HTMLElement>('.card__desc', HTMLElement, card).textContent = item.description;
 
@@ -61,18 +62,17 @@ export function createCard(
         HTMLAnchorElement,
         card,
     );
-    detailsLink.href = buildDetailsUrl(item.id);
+    detailsLink.href = toSafeUrl(buildDetailsUrl(item.id), window.location.href) ?? 'index.html';
 
     const hidden = document.createElement('span');
     hidden.className = 'visually-hidden';
     hidden.textContent = `: ${item.title}`;
     detailsLink.append(hidden);
-    const favorite = requireElement('[data-action="favorite"]', HTMLButtonElement, card);
-    favorite.dataset.id = item.id;
-    favorite.setAttribute('aria-label', `У вибране: ${item.title}`);
-    const compare = requireElement('[data-action="compare"]', HTMLButtonElement, card);
-    compare.dataset.id = item.id;
-    compare.setAttribute('aria-label', `Порівняти: ${item.title}`);
+    requireElement<HTMLButtonElement>(
+        '[data-action="favorite"]',
+        HTMLButtonElement,
+        card,
+    ).setAttribute('aria-label', `У вибране: ${item.title}`);
 
     return card;
 }

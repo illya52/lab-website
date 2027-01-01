@@ -1,3 +1,4 @@
+import { toSafeUrl } from './safe-url.js';
 import type { Breed } from './types/breed.js';
 
 const BASE_URL = 'https://illya52.github.io/lab-website/';
@@ -18,7 +19,7 @@ export function createBreedJsonLd(item: Breed): void {
         '@type': 'Thing',
         name: item.title,
         description: item.description,
-        image: new URL(item.image, BASE_URL).href,
+        image: toSafeUrl(item.image, BASE_URL) ?? undefined,
         url: `${BASE_URL}details.html?id=${encodeURIComponent(item.id)}`,
     });
     document.head.append(script);
