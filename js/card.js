@@ -1,3 +1,4 @@
+import { buildImagePath, buildSrcset, hasImageSet, CARD_SIZES, IMAGE_WIDTHS } from './images.js';
 import { requireElement } from './dom.js';
 import { formatDate, formatPrice, buildDetailsUrl } from './format.js';
 export function createCard(item, template) {
@@ -6,7 +7,17 @@ export function createCard(item, template) {
     card.dataset.id = item.id;
     card.dataset.inStock = String(item.inStock);
     const img = requireElement('.card__image', HTMLImageElement, card);
-    img.src = item.image;
+    if (hasImageSet(item.id)) {
+        img.sizes = CARD_SIZES;
+        img.srcset = buildSrcset(item.id, IMAGE_WIDTHS);
+        img.src = buildImagePath(item.id, 640);
+    }
+    else {
+        img.src = item.image;
+    }
+    img.width = 640;
+    img.height = 480;
+    img.loading = 'lazy';
     img.alt = item.imageAlt;
     requireElement('.badge', HTMLElement, card).textContent = item.category;
     const stockEl = requireElement('[data-stock]', HTMLElement, card);

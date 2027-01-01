@@ -1,3 +1,4 @@
+import { buildImagePath, buildSrcset, hasImageSet } from './images.js';
 import type { Breed } from './types/breed.js';
 import type { LookupResult } from './collection.js';
 import { formatDate } from './format.js';
@@ -34,14 +35,35 @@ export function renderDetails(
 
     const figure = document.createElement('figure');
     figure.className = 'details-figure';
+    const picture = document.createElement('picture');
     const img = document.createElement('img');
-    img.src = item.image;
     img.alt = item.imageAlt;
-    img.width = 800;
-    img.height = 600;
+    img.setAttribute('fetchpriority', 'high');
+    if (hasImageSet(item.id)) {
+        const addSource = (kind: string, widths: number[], height: number, sizes: string, media = ''): void => {
+            const source = document.createElement('source');
+            if (media) source.media = media;
+            source.type = 'image/webp';
+            source.sizes = sizes;
+            source.srcset = buildSrcset(`${item.id}-${kind}`, widths);
+            source.width = widths[0] ?? 0;
+            source.height = height;
+            picture.append(source);
+        };
+        addSource('wide', [800, 1200], 450, '(width >= 64rem) 30rem, 100vw', '(width >= 40rem)');
+        addSource('square', [480, 720], 480, '100vw');
+        img.width = 480;
+        img.height = 480;
+        img.src = buildImagePath(`${item.id}-square`, 480);
+    } else {
+        img.width = 800;
+        img.height = 600;
+        img.src = item.image;
+    }
+    picture.append(img);
     const figcaption = document.createElement('figcaption');
     figcaption.textContent = `${item.title} — представник породи.`;
-    figure.append(img, figcaption);
+    figure.append(picture, figcaption);
 
     const dl = document.createElement('dl');
     dl.className = 'details-dl';
@@ -110,9 +132,11 @@ export function renderDetails(
             const tdMale = document.createElement('td');
             tdMale.className = 'num';
             tdMale.textContent = row.male;
+            tdMale.dataset.label = 'Самець';
             const tdFemale = document.createElement('td');
             tdFemale.className = 'num';
             tdFemale.textContent = row.female;
+            tdFemale.dataset.label = 'Самиця';
             tr.append(th, tdMale, tdFemale);
             tbody.append(tr);
         }

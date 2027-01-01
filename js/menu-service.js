@@ -1,2 +1,2 @@
-"use strict";
+export {};
 //# sourceMappingURL=menu-service.js.map

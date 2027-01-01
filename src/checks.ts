@@ -1,5 +1,6 @@
+import { buildImagePath, buildSrcset, CARD_SIZES } from './images.js';
 import { delay } from './delay.js';
-import { createMockService, readMockOptions } from './mock-service.js';
+import { createMockService } from './mock-service.js';
 import { loadDetails } from './details-loader.js';
 import { createLatestRequest } from './latest-request.js';
 import { ServiceError, NotFoundError } from './errors.js';
@@ -44,7 +45,7 @@ async function checkService(): Promise<void> {
 }
 
 function checkParse(): void {
-    console.assert(parseList('not-json-array', isBreed).length === 0, 'parseList: не масив — 0');
+    try { parseList('not-json-array', isBreed); console.assert(false, 'parseList: не JSON — помилка'); } catch (error) { console.assert(error instanceof SyntaxError, 'parseList: SyntaxError'); }
     console.assert(parseList('{"a":1}', isBreed).length === 0, 'parseList: об\'єкт — 0');
     console.assert(parseList('[{"id":"x"}]', isBreed).length === 0, 'parseList: некоректний елемент — відкинуто');
 }
@@ -75,16 +76,6 @@ async function checkLatestRequest(): Promise<void> {
     console.assert(s2.aborted === false, 'latest: другий активний');
 }
 
-function checkOptions(): void {
-    const def = readMockOptions('');
-    console.assert(def.minDelayMs === 300 && def.maxDelayMs === 1200, 'readMockOptions: за замовчуванням');
-    const custom = readMockOptions('?delay=500&failureRate=0.5');
-    console.assert(custom.minDelayMs === 500 && custom.maxDelayMs === 500, 'readMockOptions: delay=500');
-    console.assert(custom.failureRate === 0.5, 'readMockOptions: failureRate=0.5');
-    const bad = readMockOptions('?delay=abc&failureRate=2');
-    console.assert(bad.minDelayMs === 300 && bad.failureRate === 0, 'readMockOptions: некоректні → за замовчуванням');
-}
-
 async function checkPerformance(): Promise<void> {
     const service = createMockService({ minDelayMs: 100, maxDelayMs: 100, failureRate: 0, random: () => 0.5 });
     const startSeq = performance.now();
@@ -101,13 +92,21 @@ async function checkPerformance(): Promise<void> {
     console.assert(par < seq / 2, 'Паралельно щонайменше вдвічі швидше');
 }
 
+function checkImages(): void {
+    console.assert(buildImagePath('a b', 320) === 'images/a%20b-320.webp', 'шлях із пробілом');
+    console.assert(buildSrcset('x', [320, 640]) === 'images/x-320.webp 320w, images/x-640.webp 640w', 'порядок і формат srcset');
+    console.assert(buildSrcset('x', []) === '', 'порожній перелік ширин');
+    console.assert(CARD_SIZES === '(width >= 75rem) 18rem, (width >= 64rem) 22rem, (width >= 40rem) 50vw, 100vw', 'sizes');
+}
+
 async function main(): Promise<void> {
+    checkImages();
     await checkDelay();
     await checkService();
     checkParse();
     await checkDetails();
     await checkLatestRequest();
-    checkOptions();
+
     await checkPerformance();
 }
 

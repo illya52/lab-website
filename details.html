@@ -13,7 +13,8 @@
         <a href="index.html" class="logo">
             <span aria-hidden="true">🐾</span> Породи собак
         </a>
-        <nav class="site-nav" aria-label="Основна навігація">
+        <button class="menu-button btn btn-secondary" type="button" popovertarget="site-nav">Меню</button>
+        <nav id="site-nav" popover class="site-nav" aria-label="Основна навігація">
             <ul>
                 <li><a href="index.html">Каталог</a></li>
                 <li><a href="about.html">Про проєкт</a></li>
@@ -21,7 +22,8 @@
         </nav>
     </header>
 
-    <main class="container">
+    <main class="container page-details">
+        <div class="page-details__main">
         <nav class="breadcrumbs" aria-label="Хлібні крихти">
             <ol>
                 <li><a href="index.html">Каталог</a></li>
@@ -68,7 +70,32 @@
         </section>
 
         <p class="mb-l"><a href="index.html">&larr; Назад до каталогу</a></p>
+        </div>
+        <aside id="related" class="page-details__related" aria-labelledby="related-title" hidden>
+            <h2 id="related-title">Схожі позиції</h2>
+            <ul class="card-grid related__list" id="related-list"></ul>
+        </aside>
     </main>
+
+    <template id="card-template">
+        <li>
+            <article class="card">
+                <img class="card__image" src="" alt="" width="400" height="300" loading="lazy">
+                <div class="card__meta">
+                    <span class="badge"></span>
+                    <span data-stock="true"></span>
+                </div>
+                <h3 class="card__title"><a href="#"></a></h3>
+                <p class="card__desc"></p>
+                <p class="card__price"></p>
+                <p class="card__date"></p>
+                <div class="card__footer">
+                    <button type="button" class="btn btn-secondary" data-action="favorite" aria-pressed="false">☆ У вибране</button>
+                    <a href="#" class="card__details-link btn btn-secondary">Детальніше</a>
+                </div>
+            </article>
+        </li>
+    </template>
 
     <footer class="site-footer">
         <p>&copy; 2026 Каталог порід собак. Автор: <strong>Химинець Ілля</strong>.</p>

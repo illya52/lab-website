@@ -1,4 +1,5 @@
 import type { Breed } from './types/breed.js';
+import { buildImagePath, buildSrcset, hasImageSet, CARD_SIZES, IMAGE_WIDTHS } from './images.js';
 import { requireElement } from './dom.js';
 import { formatDate, formatPrice, buildDetailsUrl } from './format.js';
 
@@ -10,7 +11,16 @@ export function createCard(item: Breed, template: HTMLTemplateElement): HTMLLIEl
     card.dataset.inStock = String(item.inStock);
 
     const img = requireElement<HTMLImageElement>('.card__image', HTMLImageElement, card);
-    img.src = item.image;
+    if (hasImageSet(item.id)) {
+        img.sizes = CARD_SIZES;
+        img.srcset = buildSrcset(item.id, IMAGE_WIDTHS);
+        img.src = buildImagePath(item.id, 640);
+    } else {
+        img.src = item.image;
+    }
+    img.width = 640;
+    img.height = 480;
+    img.loading = 'lazy';
     img.alt = item.imageAlt;
 
     requireElement<HTMLElement>('.badge', HTMLElement, card).textContent = item.category;

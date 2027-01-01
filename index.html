@@ -14,7 +14,8 @@
         <a href="index.html" class="logo">
             <span aria-hidden="true">🐾</span> Породи собак
         </a>
-        <nav class="site-nav" aria-label="Основна навігація">
+        <button class="menu-button btn btn-secondary" type="button" popovertarget="site-nav">Меню</button>
+        <nav id="site-nav" popover class="site-nav" aria-label="Основна навігація">
             <ul>
                 <li><a href="index.html" aria-current="page">Каталог</a></li>
                 <li><a href="about.html">Про проєкт</a></li>
@@ -27,7 +28,7 @@
         </form>
     </header>
 
-    <main class="container">
+    <main class="container page-catalog">
         <section id="filters" class="filters-panel">
             <h1 class="visually-hidden">Каталог порід</h1>
             <form id="filters-form" action="#" method="get">

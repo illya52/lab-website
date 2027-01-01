@@ -96,7 +96,7 @@ export function createHttpService(baseUrl: string, fetchFn: FetchFn = fetch): Br
         },
         searchBreeds(query, signal) {
             const needle = normalize(query);
-            const params = needle === ''
+            const params: Record<string, string> = needle === ''
                 ? {}
                 : {
                     _where: JSON.stringify({

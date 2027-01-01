@@ -1,3 +1,6 @@
+import { createCard } from './card.js';
+import { initActions } from './actions.js';
+import type { Breed } from './types/breed.js';
 import { requireElement } from './dom.js';
 import { loadDetails } from './details-loader.js';
 import { renderDetails } from './details.js';
@@ -17,6 +20,14 @@ const breadcrumbLast = requireElement<HTMLElement>('#breadcrumb-current', HTMLEl
 const dataSource = readDataSource(new URL(window.location.href));
 const service = createService(dataSource);
 
+function renderRelated(items: readonly Breed[]): void {
+    const list = requireElement<HTMLUListElement>('#related-list', HTMLUListElement);
+    const template = requireElement<HTMLTemplateElement>('#card-template', HTMLTemplateElement);
+    list.replaceChildren(...items.map((item) => createCard(item, template)));
+    requireElement<HTMLElement>('#related', HTMLElement).hidden = items.length === 0;
+    initActions(list, null);
+}
+
 async function openDetails(): Promise<void> {
     const start = performance.now();
     container.textContent = 'Завантаження…';
@@ -34,6 +45,7 @@ async function openDetails(): Promise<void> {
             { attempts: 3, baseDelayMs: 500, signal },
         );
         renderDetails({ status: 'found', item: data.item }, container, breadcrumbLast);
+        renderRelated(data.related.slice(0, 4));
         console.log(`Завантаження сторінки деталей: ${(performance.now() - start).toFixed(0)} мс`);
     } catch (error) {
         if (error instanceof NotFoundError) {

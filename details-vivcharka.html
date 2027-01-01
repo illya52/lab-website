@@ -14,7 +14,8 @@
         <a href="index.html" class="logo">
             <span aria-hidden="true">🐾</span> Породи собак
         </a>
-        <nav class="site-nav" aria-label="Основна навігація">
+        <button class="menu-button btn btn-secondary" type="button" popovertarget="site-nav">Меню</button>
+        <nav id="site-nav" popover class="site-nav" aria-label="Основна навігація">
             <ul>
                 <li><a href="index.html">Каталог</a></li>
                 <li><a href="about.html">Про проєкт</a></li>
@@ -35,7 +36,7 @@
 
         <nav aria-label="На цій сторінці" class="form-fieldset mb-l">
             <h2 class="form-legend">На цій сторінці</h2>
-            <ul style="list-style: none; display: flex; gap: 1rem; padding: 0;">
+            <ul style="list-style: none; display: flex; flex-wrap: wrap; gap: 1rem; padding: 0;">
                 <li><a href="#description">Опис</a></li>
                 <li><a href="#characteristics">Характеристики</a></li>
                 <li><a href="#comparison">Порівняння</a></li>
@@ -89,18 +90,18 @@
                     <tbody>
                         <tr>
                             <th scope="row">Зріст у холці</th>
-                            <td class="num"><data value="62">62 см</data></td>
-                            <td class="num"><data value="57">57 см</data></td>
+                            <td class="num" data-label="Самець"><data value="62">62 см</data></td>
+                            <td class="num" data-label="Самиця"><data value="57">57 см</data></td>
                         </tr>
                         <tr>
                             <th scope="row">Вага</th>
-                            <td class="num"><data value="38">38 кг</data></td>
-                            <td class="num"><data value="30">30 кг</data></td>
+                            <td class="num" data-label="Самець"><data value="38">38 кг</data></td>
+                            <td class="num" data-label="Самиця"><data value="30">30 кг</data></td>
                         </tr>
                         <tr>
                             <th scope="row">Тривалість життя</th>
-                            <td class="num"><data value="11">11 років</data></td>
-                            <td class="num"><data value="12">12 років</data></td>
+                            <td class="num" data-label="Самець"><data value="11">11 років</data></td>
+                            <td class="num" data-label="Самиця"><data value="12">12 років</data></td>
                         </tr>
                     </tbody>
                 </table>
