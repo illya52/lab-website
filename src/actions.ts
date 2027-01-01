@@ -1,40 +1,27 @@
 import { isCardAction } from './guards.js';
 import type { CardAction } from './guards.js';
+import type { Selection } from './selection.js';
 
-let favoriteCount = 0;
-
-export function initActions(listEl: HTMLUListElement, counterEl: HTMLElement | null): void {
-    listEl.addEventListener('click', (event) => handleCatalogClick(event, listEl, counterEl));
+function toggleDescription(button: HTMLButtonElement): void {
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    const descId = button.getAttribute('aria-controls');
+    const description = descId === null ? null : document.getElementById(descId);
+    button.setAttribute('aria-expanded', String(!expanded));
+    button.textContent = expanded ? 'Показати опис' : 'Сховати опис';
+    if (description) description.hidden = expanded;
 }
 
-function handleCatalogClick(
-    event: MouseEvent,
-    list: HTMLElement,
-    counterEl: HTMLElement | null,
-): void {
-    if (!(event.target instanceof Element)) return;
-    const button = event.target.closest('[data-action]');
-    if (!(button instanceof HTMLButtonElement)) return;
-    if (!list.contains(button)) return;
-
-    const card = button.closest('.card');
-    const action = button.dataset.action;
-    if (card === null || !isCardAction(action)) return;
-    runAction(action, button, card, counterEl);
-}
-
-function runAction(
-    action: CardAction,
-    button: HTMLButtonElement,
-    card: Element,
-    counterEl: HTMLElement | null,
-): void {
+function runAction(action: CardAction, button: HTMLButtonElement, selection: Selection): void {
+    const id = button.dataset.id;
     switch (action) {
         case 'favorite':
-            toggleFavorite(button, counterEl);
+            if (id !== undefined) selection.toggleFavorite(id);
+            break;
+        case 'compare':
+            if (id !== undefined) selection.toggleCompare(id);
             break;
         case 'toggle-description':
-            toggleDescription(button, card);
+            toggleDescription(button);
             break;
         default: {
             const unreachable: never = action;
@@ -43,27 +30,13 @@ function runAction(
     }
 }
 
-function toggleFavorite(button: HTMLButtonElement, counterEl: HTMLElement | null): void {
-    const pressed = button.getAttribute('aria-pressed') === 'true';
-    button.setAttribute('aria-pressed', String(!pressed));
-    const title = button.closest('.card')?.querySelector('.card__title')?.textContent ?? '';
-    button.setAttribute('aria-label', `У вибране: ${title}`);
-    favoriteCount += !pressed ? 1 : -1;
-    if (counterEl) updateCounter(counterEl);
-}
-
-function toggleDescription(button: HTMLButtonElement, card: Element): void {
-    const expanded = button.getAttribute('aria-expanded') === 'true';
-    const descId = button.getAttribute('aria-controls');
-    const descEl = descId ? document.getElementById(descId) : null;
-    button.setAttribute('aria-expanded', String(!expanded));
-    button.textContent = !expanded ? 'Сховати опис' : 'Показати опис';
-    if (descEl) descEl.hidden = expanded;
-}
-
-function updateCounter(el: HTMLElement): void {
-    const rules = new Intl.PluralRules('uk-UA');
-    const word = rules.select(favoriteCount) === 'one' ? 'порода'
-        : rules.select(favoriteCount) === 'few' ? 'породи' : 'порід';
-    el.textContent = `У вибраному: ${favoriteCount} ${word}`;
+export function initActions(root: HTMLElement, selection: Selection): void {
+    root.addEventListener('click', (event) => {
+        if (!(event.target instanceof Element)) return;
+        const button = event.target.closest('[data-action]');
+        if (!(button instanceof HTMLButtonElement)) return;
+        const action = button.dataset.action;
+        if (!isCardAction(action)) return;
+        runAction(action, button, selection);
+    });
 }

@@ -59,8 +59,12 @@ export function createCard(item: Breed, template: HTMLTemplateElement, index = N
     hidden.className = 'visually-hidden';
     hidden.textContent = `: ${item.title}`;
     detailsLink.append(hidden);
-    requireElement<HTMLButtonElement>('[data-action="favorite"]', HTMLButtonElement, card)
-        .setAttribute('aria-label', `У вибране: ${item.title}`);
+    const favorite = requireElement('[data-action="favorite"]', HTMLButtonElement, card);
+    favorite.dataset.id = item.id;
+    favorite.setAttribute('aria-label', `У вибране: ${item.title}`);
+    const compare = requireElement('[data-action="compare"]', HTMLButtonElement, card);
+    compare.dataset.id = item.id;
+    compare.setAttribute('aria-label', `Порівняти: ${item.title}`);
 
     return card;
 }

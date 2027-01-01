@@ -18,7 +18,7 @@ export function isSortKey(value: string): value is SortKey {
     return SORT_KEYS.some((key) => key === value);
 }
 
-export const CARD_ACTIONS = ['favorite', 'toggle-description'] as const;
+export const CARD_ACTIONS = ['favorite', 'compare', 'toggle-description'] as const;
 export type CardAction = (typeof CARD_ACTIONS)[number];
 
 export function isCardAction(value: string | undefined): value is CardAction {

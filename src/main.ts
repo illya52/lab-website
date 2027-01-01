@@ -3,7 +3,8 @@ import { requireElement } from './dom.js';
 import { debounce } from './debounce.js';
 import { renderCatalog } from './catalog.js';
 import { renderStats } from './stats.js';
-import { initActions } from './actions.js';
+import { initPage } from './page.js';
+import { renderComparison } from './compare-view.js';
 import { readDataSource, REQUEST_TIMEOUT_MS } from './config.js';
 import { createService } from './create-service.js';
 import { retry } from './retry.js';
@@ -14,10 +15,11 @@ import { readCatalogQuery, writeCatalogQuery } from './catalog-query.js';
 import { readFilterState } from './filters.js';
 import { DEFAULT_QUERY, type CatalogQuery } from './types/catalog-query.js';
 import { NOTICES, readNotice } from './notice.js';
+import type { Breed } from './types/breed.js';
 
 const listEl = requireElement<HTMLUListElement>('#catalog-list', HTMLUListElement);
 const templateEl = requireElement<HTMLTemplateElement>('#card-template', HTMLTemplateElement);
-const counterEl = requireElement<HTMLElement>('#favorites-counter', HTMLElement);
+const compareEl = requireElement('#compare-panel', HTMLElement);
 const formEl = requireElement<HTMLFormElement>('#filters-form', HTMLFormElement);
 const statsEl = requireElement<HTMLDListElement>('#stats-list', HTMLDListElement);
 const foundEl = requireElement<HTMLElement>('#found-count', HTMLElement);
@@ -112,6 +114,7 @@ async function loadPage(): Promise<void> {
                 category: state.category,
                 sort: state.sort,
             }, page.total);
+            selection.refresh();
             foundEl.textContent = `Знайдено: ${page.total} (сторінка ${page.page} з ${page.pages})`;
             renderPagination(page);
         });
@@ -196,6 +199,23 @@ if (notice !== null) {
     history.replaceState(null, '', `${window.location.pathname}${qs === '' ? '' : `?${qs}`}`);
 }
 
-initActions(listEl, counterEl);
+const { selection } = initPage();
+let allBreeds: readonly Breed[] = [];
+
+function showComparison(): void {
+    renderComparison(compareEl, selection.compareIds(), allBreeds);
+}
+
+async function loadComparison(): Promise<void> {
+    try {
+        allBreeds = await service.getBreeds(withTimeout(new AbortController().signal, REQUEST_TIMEOUT_MS));
+        showComparison();
+    } catch (error) {
+        compareEl.textContent = describeError(error).message;
+    }
+}
+
+selection.onChange(showComparison);
+void loadComparison();
 fillFormFromState();
 void loadPage();

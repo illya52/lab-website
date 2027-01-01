@@ -1,6 +1,6 @@
 import { updatePageMeta, createBreedJsonLd } from './seo.js';
 import { createCard } from './card.js';
-import { initActions } from './actions.js';
+import { initPage } from './page.js';
 import type { Breed } from './types/breed.js';
 import { requireElement } from './dom.js';
 import { loadDetails } from './details-loader.js';
@@ -18,6 +18,7 @@ const id = params.get('id');
 const container = requireElement<HTMLElement>('#details-container', HTMLElement);
 const breadcrumbLast = requireElement<HTMLElement>('#breadcrumb-current', HTMLElement);
 
+const { selection } = initPage();
 const dataSource = readDataSource(new URL(window.location.href));
 const service = createService(dataSource);
 
@@ -26,7 +27,23 @@ function renderRelated(items: readonly Breed[]): void {
     const template = requireElement<HTMLTemplateElement>('#card-template', HTMLTemplateElement);
     list.replaceChildren(...items.map((item, index) => createCard(item, template, index)));
     requireElement<HTMLElement>('#related', HTMLElement).hidden = items.length === 0;
-    initActions(list, null);
+    selection.refresh();
+}
+
+function renderSelectionButtons(item: Breed): void {
+    const group = document.createElement('p');
+    group.className = 'details-actions';
+    for (const [action, label] of [['favorite', 'У вибране'], ['compare', 'Порівняти']] as const) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn btn-secondary';
+        button.dataset.action = action;
+        button.dataset.id = item.id;
+        button.textContent = label;
+        group.append(button);
+    }
+    container.querySelector('h1')?.after(group);
+    selection.refresh();
 }
 
 function initDelete(itemId: string): void {
@@ -77,6 +94,7 @@ async function openDetails(): Promise<void> {
         updatePageMeta(data.item);
         createBreedJsonLd(data.item);
         initDelete(data.item.id);
+        renderSelectionButtons(data.item);
         renderRelated(data.related.slice(0, 4));
         console.log(`Завантаження сторінки деталей: ${(performance.now() - start).toFixed(0)} мс`);
     } catch (error) {
