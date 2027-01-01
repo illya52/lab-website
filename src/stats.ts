@@ -1,10 +1,13 @@
-export function renderStats(container: HTMLDListElement, stats: {
-    count: number;
-    average: number | null;
-    min: number | null;
-    max: number | null;
-    hypo: number;
-}): void {
+export function renderStats(
+    container: HTMLDListElement,
+    stats: {
+        count: number;
+        average: number | null;
+        min: number | null;
+        max: number | null;
+        hypo: number;
+    },
+): void {
     container.replaceChildren();
 
     const addPair = (label: string, value: string): void => {

@@ -1,6 +1,5 @@
-import type { Breed, NewBreed, SizeGroup } from './types/breed.js';
+import type { Breed, NewBreed } from './types/breed.js';
 import type { BreedPatch } from './types/breed-patch.js';
-import type { Review } from './types/review.js';
 import type { BreedService } from './menu-service.js';
 import type { CatalogQuery, Page } from './types/catalog-query.js';
 import { PER_PAGE } from './types/catalog-query.js';
@@ -46,7 +45,7 @@ function normalize(text: string): string {
 
 export function createMockService(options: MockOptions): BreedService {
     const items: Breed[] = [...defaultDogs];
-    const reviews: readonly Review[] = defaultReviews;
+    const reviews = defaultReviews;
     const newId = options.newId ?? (() => crypto.randomUUID());
 
     return {
@@ -66,10 +65,14 @@ export function createMockService(options: MockOptions): BreedService {
         },
         async searchBreeds(query, signal) {
             const needle = normalize(query);
-            const filtered = needle === ''
-                ? items
-                : items.filter((d) => normalize(d.title).includes(needle)
-                    || normalize(d.description).includes(needle));
+            const filtered =
+                needle === ''
+                    ? items
+                    : items.filter(
+                          (d) =>
+                              normalize(d.title).includes(needle) ||
+                              normalize(d.description).includes(needle),
+                      );
             return parseList(await respond(filtered, options, signal), isBreed);
         },
         async getReviews(breedId, signal) {

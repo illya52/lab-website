@@ -50,13 +50,17 @@ export function buildDetailsUrl(id: string): string {
 
 export function categoryLabel(category: SizeGroup): string {
     switch (category) {
-        case 'Мала': return 'Мала порода';
-        case 'Середня': return 'Середня порода';
-        case 'Велика': return 'Велика порода';
-        case 'Гігантська': return 'Гігантська порода';
+        case 'Мала':
+            return 'Мала порода';
+        case 'Середня':
+            return 'Середня порода';
+        case 'Велика':
+            return 'Велика порода';
+        case 'Гігантська':
+            return 'Гігантська порода';
         default: {
             const neverValue: never = category;
-            return neverValue;
+            throw new Error(`Невідома категорія ${String(neverValue)}`);
         }
     }
 }

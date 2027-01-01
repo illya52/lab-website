@@ -1,62 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
-<head>
-    <meta charset="UTF-8">
-    <!-- include: theme-script.html -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Як користуватися довідником порід собак, відео про породи та відповіді на часті запитання.">
-    <title>Про довідник порід собак</title>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="canonical" href="https://illya52.github.io/lab-website/about.html">
-    <link rel="stylesheet" href="/src/styles/style.css">
-    <script type="module" src="/src/static-page.ts"></script>
-</head>
-<body>
-    <a class="skip-link" href="#main">Перейти до змісту</a>
+    <head>
+        <meta charset="UTF-8" />
+        <!-- include: theme-script.html -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Як користуватися довідником порід собак, відео про породи та відповіді на часті запитання."
+        />
+        <title>Про довідник порід собак</title>
+        <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+        <link rel="canonical" href="https://illya52.github.io/lab-website/about.html" />
+        <link rel="stylesheet" href="/src/styles/style.css" />
+        <script type="module" src="/src/static-page.ts"></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Перейти до змісту</a>
 
-    <!-- include: site-header.html -->
+        <!-- include: site-header.html -->
 
-    <main id="main" tabindex="-1" class="container">
-        <div class="details-layout">
-            <h1>Про проєкт</h1>
-            <p class="mb-l">Цей довідник створений для того, щоб допомогти майбутнім власникам обрати ідеальну породу собаки.</p>
+        <main id="main" tabindex="-1" class="container">
+            <div class="details-layout">
+                <h1>Про проєкт</h1>
+                <p class="mb-l">
+                    Цей довідник створений для того, щоб допомогти майбутнім власникам обрати
+                    ідеальну породу собаки.
+                </p>
 
-            <section class="mb-l">
-                <h2>Як користуватися каталогом</h2>
-                <ol>
-                    <li>Скористайтеся пошуком або фільтрами на головній сторінці.</li>
-                    <li>Натисніть на назву породи, щоб переглянути деталі.</li>
-                    <li>Ознайомтеся з характеристиками та таблицею.</li>
-                    <li>Порівняйте показники для різних статей.</li>
-                </ol>
-            </section>
+                <section class="mb-l">
+                    <h2>Як користуватися каталогом</h2>
+                    <ol>
+                        <li>Скористайтеся пошуком або фільтрами на головній сторінці.</li>
+                        <li>Натисніть на назву породи, щоб переглянути деталі.</li>
+                        <li>Ознайомтеся з характеристиками та таблицею.</li>
+                        <li>Порівняйте показники для різних статей.</li>
+                    </ol>
+                </section>
 
-            <section class="mb-l">
-                <h2>Відео про породи</h2>
-                <figure class="details-figure">
-                    <video controls width="800" height="450" preload="metadata" poster="images/labrador.jpg" style="border-radius: var(--radius-m);">
-                        <source src="media/dog-video.webm" type="video/webm">
-                        <source src="media/dog-video.mp4" type="video/mp4">
-                        <p>Ваш браузер не підтримує відео. <a href="media/dog-video.mp4">Завантажте відеофайл</a>.</p>
-                    </video>
-                </figure>
-            </section>
+                <section class="mb-l">
+                    <h2>Відео про породи</h2>
+                    <figure class="details-figure">
+                        <video
+                            controls
+                            width="800"
+                            height="450"
+                            preload="metadata"
+                            poster="images/labrador.jpg"
+                            style="border-radius: var(--radius-m)"
+                        >
+                            <source src="media/dog-video.webm" type="video/webm" />
+                            <source src="media/dog-video.mp4" type="video/mp4" />
+                            <p>
+                                Ваш браузер не підтримує відео.
+                                <a href="media/dog-video.mp4">Завантажте відеофайл</a>.
+                            </p>
+                        </video>
+                    </figure>
+                </section>
 
-            <section class="mb-l">
-                <h2>Часті запитання</h2>
-                <details class="faq-item">
-                    <summary>Чи підходять великі собаки для квартири?</summary>
-                    <p>Це залежить від конкретної породи та її енергійності.</p>
-                </details>
-                <details class="faq-item">
-                    <summary>Як часто потрібно вигулювати лабрадора?</summary>
-                    <p>Мінімум 2 рази на день по 1 годині з активними фізичними навантаженнями.</p>
-                </details>
-            </section>
-        </div>
-    </main>
+                <section class="mb-l">
+                    <h2>Часті запитання</h2>
+                    <details class="faq-item">
+                        <summary>Чи підходять великі собаки для квартири?</summary>
+                        <p>Це залежить від конкретної породи та її енергійності.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Як часто потрібно вигулювати лабрадора?</summary>
+                        <p>
+                            Мінімум 2 рази на день по 1 годині з активними фізичними навантаженнями.
+                        </p>
+                    </details>
+                </section>
+            </div>
+        </main>
 
-    <!-- include: site-footer.html -->
-
-</body>
+        <!-- include: site-footer.html -->
+    </body>
 </html>

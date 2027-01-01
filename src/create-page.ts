@@ -1,6 +1,11 @@
 import { requireElement } from './dom.js';
 import { isFormField } from './form-fields.js';
-import { validateForm, showFieldError, clearFieldError, renderErrorSummary } from './form-validation.js';
+import {
+    validateForm,
+    showFieldError,
+    clearFieldError,
+    renderErrorSummary,
+} from './form-validation.js';
 import { formDataToItem } from './form-data.js';
 import { createService } from './create-service.js';
 import { readDataSource, REQUEST_TIMEOUT_MS } from './config.js';
@@ -48,7 +53,7 @@ form.addEventListener('submit', (e) => {
 
     const result = formDataToItem(new FormData(form));
     if (!result.ok) {
-        const errorEl = document.getElementById(`dog-${String(result.field)}-error`);
+        const errorEl = document.getElementById(`dog-${result.field}-error`);
         if (errorEl) errorEl.textContent = 'Некоректне значення поля';
         return;
     }

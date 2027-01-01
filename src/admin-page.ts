@@ -75,7 +75,7 @@ form.addEventListener('submit', (e) => {
 
     const result = formDataToItem(new FormData(form));
     if (!result.ok) {
-        const errorEl = document.getElementById(`dog-${String(result.field)}-error`);
+        const errorEl = document.getElementById(`dog-${result.field}-error`);
         if (errorEl) {
             errorEl.textContent = 'Некоректне значення поля';
         }

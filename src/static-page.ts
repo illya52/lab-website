@@ -1,3 +1,3 @@
-import { initPage } from "./page.js";
+import { initPage } from './page.js';
 
 initPage();

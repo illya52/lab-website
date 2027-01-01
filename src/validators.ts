@@ -5,16 +5,14 @@ import type { ValidationContext, Validator } from './types/validation.js';
 export function validateTitleUnique(value: string, context: ValidationContext): string {
     const needle = normalize(value);
     const duplicate = context.items.some(
-        (item) => item.id !== context.currentId && normalize(item.title) === needle
+        (item) => item.id !== context.currentId && normalize(item.title) === needle,
     );
     return duplicate ? 'Порода з такою назвою вже є в каталозі' : '';
 }
 
 export function validateNotInFuture(value: string, context: ValidationContext): string {
     if (!value) return '';
-    return value > context.today
-        ? 'Дата додавання не може бути в майбутньому'
-        : '';
+    return value > context.today ? 'Дата додавання не може бути в майбутньому' : '';
 }
 
 export function validateTrimmedLength(min: number): Validator {
@@ -32,9 +30,7 @@ export function validateLifespanRange(_value: string, context: ValidationContext
     const min = Number(context.lifespanMin);
     const max = Number(context.lifespanMax);
     if (!min || !max) return '';
-    return min > max
-        ? 'Мінімальна тривалість життя не може бути більшою за максимальну'
-        : '';
+    return min > max ? 'Мінімальна тривалість життя не може бути більшою за максимальну' : '';
 }
 
 export function validateConsultDate(value: string, context: ValidationContext): string {

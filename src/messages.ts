@@ -11,9 +11,12 @@ export function getNativeMessage(field: Field): string {
         if (field instanceof HTMLSelectElement) return 'Значення задовге';
         return `Введіть не більше ${field.maxLength} символів`;
     }
-    if (v.rangeUnderflow && field instanceof HTMLInputElement) return `Значення має бути не менше ${field.min}`;
-    if (v.rangeOverflow && field instanceof HTMLInputElement) return `Значення має бути не більше ${field.max}`;
-    if (v.stepMismatch && field instanceof HTMLInputElement) return `Значення має відповідати кроку ${field.step}`;
+    if (v.rangeUnderflow && field instanceof HTMLInputElement)
+        return `Значення має бути не менше ${field.min}`;
+    if (v.rangeOverflow && field instanceof HTMLInputElement)
+        return `Значення має бути не більше ${field.max}`;
+    if (v.stepMismatch && field instanceof HTMLInputElement)
+        return `Значення має відповідати кроку ${field.step}`;
     if (v.typeMismatch && field instanceof HTMLInputElement) {
         return field.type === 'email'
             ? 'Введіть адресу у форматі name@example.com'

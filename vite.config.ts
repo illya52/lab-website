@@ -29,7 +29,13 @@ export default defineConfig({
         setupFiles: ['tests/setup.ts'],
         coverage: {
             include: ['src/**/*.ts'],
-            exclude: ['src/types/**', 'src/*page.ts', 'src/main.ts', 'src/data.ts', 'src/reviews-data.ts'],
+            exclude: [
+                'src/types/**',
+                'src/*page.ts',
+                'src/main.ts',
+                'src/data.ts',
+                'src/reviews-data.ts',
+            ],
             thresholds: { lines: 80 },
         },
     },

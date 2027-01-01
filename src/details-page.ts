@@ -33,7 +33,10 @@ function renderRelated(items: readonly Breed[]): void {
 function renderSelectionButtons(item: Breed): void {
     const group = document.createElement('p');
     group.className = 'details-actions';
-    for (const [action, label] of [['favorite', 'У вибране'], ['compare', 'Порівняти']] as const) {
+    for (const [action, label] of [
+        ['favorite', 'У вибране'],
+        ['compare', 'Порівняти'],
+    ] as const) {
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'btn btn-secondary';
@@ -75,7 +78,6 @@ function initDelete(itemId: string): void {
 }
 
 async function openDetails(): Promise<void> {
-    const start = performance.now();
     container.setAttribute('aria-busy', 'true');
 
     if (id === null) {
@@ -86,17 +88,17 @@ async function openDetails(): Promise<void> {
     const signal = withTimeout(new AbortController().signal, REQUEST_TIMEOUT_MS);
 
     try {
-        const data = await retry(
-            () => loadDetails(service, id, signal),
-            { attempts: 3, baseDelayMs: 500, signal },
-        );
+        const data = await retry(() => loadDetails(service, id, signal), {
+            attempts: 3,
+            baseDelayMs: 500,
+            signal,
+        });
         renderDetails({ status: 'found', item: data.item }, container, breadcrumbLast);
         updatePageMeta(data.item);
         createBreedJsonLd(data.item);
         initDelete(data.item.id);
         renderSelectionButtons(data.item);
         renderRelated(data.related.slice(0, 4));
-        console.log(`Завантаження сторінки деталей: ${(performance.now() - start).toFixed(0)} мс`);
     } catch (error) {
         if (error instanceof NotFoundError) {
             renderDetails({ status: 'not-found', id }, container, breadcrumbLast);
@@ -110,4 +112,6 @@ async function openDetails(): Promise<void> {
     }
 }
 
-void openDetails().finally(() => container.removeAttribute('aria-busy'));
+void openDetails().finally(() => {
+    container.removeAttribute('aria-busy');
+});

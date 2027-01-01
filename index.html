@@ -1,139 +1,178 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
-<head>
-    <meta charset="UTF-8">
-    <!-- include: theme-script.html -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Порівняйте породи собак за розміром, вагою та тривалістю життя: фото, опис і характеристики кожної породи.">
-    <title>Каталог порід собак: вага, розмір і характер</title>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="canonical" href="https://illya52.github.io/lab-website/">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Каталог порід собак: вага, розмір і характер">
-    <meta property="og:description" content="Порівняйте породи собак за розміром, вагою та тривалістю життя: фото, опис і характеристики кожної породи.">
-    <meta property="og:url" content="https://illya52.github.io/lab-website/">
-    <meta property="og:image" content="https://illya52.github.io/lab-website/images/og-cover.jpg">
-    <link rel="stylesheet" href="/src/styles/style.css">
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "Породи собак",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "item": {
-        "@type": "Thing",
-        "name": "Лабрадор-ретривер",
-        "description": "Доброзичливий, розумний і активний компаньйон. Ідеальний для сімей з дітьми.",
-        "url": "https://illya52.github.io/lab-website/details.html?id=labrador",
-        "image": "https://illya52.github.io/lab-website/images/labrador-800.jpg"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "item": {
-        "@type": "Thing",
-        "name": "Німецька вівчарка",
-        "description": "Вірний, пильний і працьовитий пес. Часто використовується як службова собака.",
-        "url": "https://illya52.github.io/lab-website/details.html?id=vivcharka",
-        "image": "https://illya52.github.io/lab-website/images/vivcharka-800.jpg"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "item": {
-        "@type": "Thing",
-        "name": "Бігль",
-        "description": "Веселий і невтомний мисливець. Має гострий нюх і потребує регулярних прогулянок.",
-        "url": "https://illya52.github.io/lab-website/details.html?id=beagle",
-        "image": "https://illya52.github.io/lab-website/images/beagle-800.jpg"
-      }
-    }
-  ]
-}
-    </script>
-    <script type="module" src="/src/main.ts"></script>
-</head>
-<body>
-    <a class="skip-link" href="#main">Перейти до змісту</a>
+    <head>
+        <meta charset="UTF-8" />
+        <!-- include: theme-script.html -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Порівняйте породи собак за розміром, вагою та тривалістю життя: фото, опис і характеристики кожної породи."
+        />
+        <title>Каталог порід собак: вага, розмір і характер</title>
+        <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+        <link rel="canonical" href="https://illya52.github.io/lab-website/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Каталог порід собак: вага, розмір і характер" />
+        <meta
+            property="og:description"
+            content="Порівняйте породи собак за розміром, вагою та тривалістю життя: фото, опис і характеристики кожної породи."
+        />
+        <meta property="og:url" content="https://illya52.github.io/lab-website/" />
+        <meta
+            property="og:image"
+            content="https://illya52.github.io/lab-website/images/og-cover.jpg"
+        />
+        <link rel="stylesheet" href="/src/styles/style.css" />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "ItemList",
+                "name": "Породи собак",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "item": {
+                            "@type": "Thing",
+                            "name": "Лабрадор-ретривер",
+                            "description": "Доброзичливий, розумний і активний компаньйон. Ідеальний для сімей з дітьми.",
+                            "url": "https://illya52.github.io/lab-website/details.html?id=labrador",
+                            "image": "https://illya52.github.io/lab-website/images/labrador-800.jpg"
+                        }
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "item": {
+                            "@type": "Thing",
+                            "name": "Німецька вівчарка",
+                            "description": "Вірний, пильний і працьовитий пес. Часто використовується як службова собака.",
+                            "url": "https://illya52.github.io/lab-website/details.html?id=vivcharka",
+                            "image": "https://illya52.github.io/lab-website/images/vivcharka-800.jpg"
+                        }
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "item": {
+                            "@type": "Thing",
+                            "name": "Бігль",
+                            "description": "Веселий і невтомний мисливець. Має гострий нюх і потребує регулярних прогулянок.",
+                            "url": "https://illya52.github.io/lab-website/details.html?id=beagle",
+                            "image": "https://illya52.github.io/lab-website/images/beagle-800.jpg"
+                        }
+                    }
+                ]
+            }
+        </script>
+        <script type="module" src="/src/main.ts"></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Перейти до змісту</a>
 
-    <!-- include: site-header.html -->
+        <!-- include: site-header.html -->
 
-    <main id="main" tabindex="-1" class="container page-catalog">
-        <section id="intro">
-            <h1>Каталог порід собак</h1>
-            <p>Порівняйте породи за розміром, вагою та тривалістю життя.</p>
-            <img class="intro__image" src="images/hero-960.webp" srcset="images/hero-480.webp 480w, images/hero-960.webp 960w" sizes="(width >= 40rem) 30rem, 100vw" width="960" height="360" alt="Лабрадор-ретривер" fetchpriority="high">
-        </section>
+        <main id="main" tabindex="-1" class="container page-catalog">
+            <section id="intro">
+                <h1>Каталог порід собак</h1>
+                <p>Порівняйте породи за розміром, вагою та тривалістю життя.</p>
+                <img
+                    class="intro__image"
+                    src="images/hero-960.webp"
+                    srcset="images/hero-480.webp 480w, images/hero-960.webp 960w"
+                    sizes="(width >= 40rem) 30rem, 100vw"
+                    width="960"
+                    height="360"
+                    alt="Лабрадор-ретривер"
+                    fetchpriority="high"
+                />
+            </section>
 
-        <section id="filters" class="filters-panel">
-            <form id="filters-form" action="#" method="get">
-                <div class="filter-group">
-                    <label class="form-label" for="search">Пошук у каталозі</label>
-                    <input class="form-control" type="search" id="search" name="query" placeholder="Назва породи...">
-                </div>
-                <fieldset class="filter-group" style="border: none;">
-                    <legend class="form-label">Розмірна група</legend>
-                    <div class="chips">
-                        <label class="chip"><input type="radio" name="category" value="all" checked> Усі</label>
-                        <label class="chip"><input type="radio" name="category" value="Мала"> Малі</label>
-                        <label class="chip"><input type="radio" name="category" value="Середня"> Середні</label>
-                        <label class="chip"><input type="radio" name="category" value="Велика"> Великі</label>
-                        <label class="chip"><input type="radio" name="category" value="Гігантська"> Гігантські</label>
+            <section id="filters" class="filters-panel">
+                <form id="filters-form" action="#" method="get">
+                    <div class="filter-group">
+                        <label class="form-label" for="search">Пошук у каталозі</label>
+                        <input
+                            class="form-control"
+                            type="search"
+                            id="search"
+                            name="query"
+                            placeholder="Назва породи..."
+                        />
                     </div>
-                </fieldset>
-                <div class="filter-group">
-                    <label class="form-label" for="sort">Сортувати за:</label>
-                    <select class="form-control" id="sort" name="sort">
-                        <option value="title-asc">назвою (А–Я)</option>
-                        <option value="weight-asc">вагою (зростання)</option>
-                        <option value="weight-desc">вагою (спадання)</option>
-                        <option value="lifespan-desc">тривалістю життя</option>
-                        <option value="date-desc">датою (новіші)</option>
-                    </select>
+                    <fieldset class="filter-group" style="border: none">
+                        <legend class="form-label">Розмірна група</legend>
+                        <div class="chips">
+                            <label class="chip"
+                                ><input type="radio" name="category" value="all" checked />
+                                Усі</label
+                            >
+                            <label class="chip"
+                                ><input type="radio" name="category" value="Мала" /> Малі</label
+                            >
+                            <label class="chip"
+                                ><input type="radio" name="category" value="Середня" />
+                                Середні</label
+                            >
+                            <label class="chip"
+                                ><input type="radio" name="category" value="Велика" /> Великі</label
+                            >
+                            <label class="chip"
+                                ><input type="radio" name="category" value="Гігантська" />
+                                Гігантські</label
+                            >
+                        </div>
+                    </fieldset>
+                    <div class="filter-group">
+                        <label class="form-label" for="sort">Сортувати за:</label>
+                        <select class="form-control" id="sort" name="sort">
+                            <option value="title-asc">назвою (А–Я)</option>
+                            <option value="weight-asc">вагою (зростання)</option>
+                            <option value="weight-desc">вагою (спадання)</option>
+                            <option value="lifespan-desc">тривалістю життя</option>
+                            <option value="date-desc">датою (новіші)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Застосувати</button>
+                    <button type="reset" class="btn btn-secondary">Скинути</button>
+                </form>
+            </section>
+
+            <section id="catalog">
+                <h2 id="catalog-title" tabindex="-1">Список порід</h2>
+
+                <p id="catalog-status" role="status" aria-live="polite">Завантаження…</p>
+
+                <div id="catalog-error" role="alert" hidden>
+                    <p class="catalog-error__message"></p>
+                    <button type="button" id="retry-button" class="btn btn-primary">
+                        Спробувати ще раз
+                    </button>
                 </div>
-                <button type="submit" class="btn btn-primary">Застосувати</button>
-                <button type="reset" class="btn btn-secondary">Скинути</button>
-            </form>
-        </section>
 
-        <section id="catalog">
-            <h2 id="catalog-title" tabindex="-1">Список порід</h2>
+                <ul class="card-grid" id="catalog-list" aria-busy="true"></ul>
 
-            <p id="catalog-status" role="status" aria-live="polite">Завантаження…</p>
+                <nav id="pagination" aria-label="Сторінки каталогу" hidden></nav>
+            </section>
 
-            <div id="catalog-error" role="alert" hidden>
-                <p class="catalog-error__message"></p>
-                <button type="button" id="retry-button" class="btn btn-primary">Спробувати ще раз</button>
-            </div>
+            <section id="compare" class="filters-panel">
+                <h2>Порівняння порід</h2>
+                <div id="compare-panel"></div>
+            </section>
 
-            <ul class="card-grid" id="catalog-list" aria-busy="true"></ul>
+            <section id="stats" class="filters-panel">
+                <h2>Статистика відібраних</h2>
+                <p id="found-count" aria-live="polite">Знайдено: 0</p>
+                <dl id="stats-list" class="details-dl"></dl>
+            </section>
+        </main>
 
-            <nav id="pagination" aria-label="Сторінки каталогу" hidden></nav>
-        </section>
+        <!-- include: card-template.html -->
 
-        <section id="compare" class="filters-panel">
-            <h2>Порівняння порід</h2>
-            <div id="compare-panel"></div>
-        </section>
+        <noscript>
+            <p style="padding: 1rem">Для відображення каталогу потрібно увімкнути JavaScript.</p>
+        </noscript>
 
-        <section id="stats" class="filters-panel">
-            <h2>Статистика відібраних</h2>
-            <p id="found-count" aria-live="polite">Знайдено: 0</p>
-            <dl id="stats-list" class="details-dl"></dl>
-        </section>
-    </main>
-
-    <!-- include: card-template.html -->
-
-    <noscript>
-        <p style="padding: 1rem;">Для відображення каталогу потрібно увімкнути JavaScript.</p>
-    </noscript>
-
-    <!-- include: site-footer.html -->
-</body>
+        <!-- include: site-footer.html -->
+    </body>
 </html>

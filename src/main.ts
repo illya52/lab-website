@@ -2,6 +2,7 @@ import { updateWithTransition } from './motion.js';
 import { requireElement } from './dom.js';
 import { debounce } from './debounce.js';
 import { renderCatalog } from './catalog.js';
+import { applyFilters, calculateStats } from './collection.js';
 import { renderStats } from './stats.js';
 import { initPage } from './page.js';
 import { renderComparison } from './compare-view.js';
@@ -31,7 +32,7 @@ const paginationEl = requireElement<HTMLElement>('#pagination', HTMLElement);
 const service = createService(readDataSource(new URL(window.location.href)));
 const nextSignal = createLatestRequest();
 
-let state: CatalogQuery = readCatalogQuery(new URLSearchParams(window.location.search));
+let state = readCatalogQuery(new URLSearchParams(window.location.search));
 
 function fillFormFromState(): void {
     const queryInput = formEl.querySelector<HTMLInputElement>('#search');
@@ -97,26 +98,39 @@ async function loadPage(): Promise<void> {
     if (listEl.querySelector('li[data-id]') === null) listEl.replaceChildren(...createSkeletons(6));
 
     try {
-        const page = await retry(
-            () => service.getPage(state, signal),
-            { attempts: 3, baseDelayMs: 500, signal },
-        );
+        const page = await retry(() => service.getPage(state, signal), {
+            attempts: 3,
+            baseDelayMs: 500,
+            signal,
+        });
         if (page.page !== state.page) {
             state = { ...state, page: page.page };
             updateUrl(state, 'replace');
         }
         const firstRender = listEl.querySelector('.card-skeleton') !== null;
-        const apply = firstRender ? async (update: () => void): Promise<void> => update() : updateWithTransition;
+        const apply = firstRender
+            ? (update: () => void): Promise<void> => {
+                  update();
+                  return Promise.resolve();
+              }
+            : updateWithTransition;
         await apply(() => {
             statusEl.textContent = page.data.length === 0 ? 'Нічого не знайдено' : '';
-            renderCatalog(listEl, page.data, templateEl, {
-                query: state.query,
-                category: state.category,
-                sort: state.sort,
-            }, page.total);
+            renderCatalog(
+                listEl,
+                page.data,
+                templateEl,
+                {
+                    query: state.query,
+                    category: state.category,
+                    sort: state.sort,
+                },
+                page.total,
+            );
             selection.refresh();
             foundEl.textContent = `Знайдено: ${page.total} (сторінка ${page.page} з ${page.pages})`;
             renderPagination(page);
+            showStats();
         });
         listEl.setAttribute('aria-busy', 'false');
     } catch (error) {
@@ -206,10 +220,17 @@ function showComparison(): void {
     renderComparison(compareEl, selection.compareIds(), allBreeds);
 }
 
+function showStats(): void {
+    renderStats(statsEl, calculateStats(applyFilters(allBreeds, state)));
+}
+
 async function loadComparison(): Promise<void> {
     try {
-        allBreeds = await service.getBreeds(withTimeout(new AbortController().signal, REQUEST_TIMEOUT_MS));
+        allBreeds = await service.getBreeds(
+            withTimeout(new AbortController().signal, REQUEST_TIMEOUT_MS),
+        );
         showComparison();
+        showStats();
     } catch (error) {
         compareEl.textContent = describeError(error).message;
     }

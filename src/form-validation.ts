@@ -43,8 +43,14 @@ export function validateForm(
     const errors: { field: FormField; message: string }[] = [];
     for (const field of getFields(form)) {
         if (field.type === 'hidden' || field.disabled) continue;
-        if (field instanceof HTMLInputElement && field.type === 'radio' && field.name === 'rating') continue;
-        if (field instanceof HTMLInputElement && field.type === 'checkbox' && field.name === 'agree') continue;
+        if (field instanceof HTMLInputElement && field.type === 'radio' && field.name === 'rating')
+            continue;
+        if (
+            field instanceof HTMLInputElement &&
+            field.type === 'checkbox' &&
+            field.name === 'agree'
+        )
+            continue;
         const message = validateField(field, context);
         if (message) {
             showFieldError(field, message);

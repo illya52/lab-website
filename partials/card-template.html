@@ -1,20 +1,37 @@
 <template id="card-template">
-        <li>
-            <article class="card">
-                <img class="card__image" src="" alt="" width="400" height="300" loading="lazy">
-                <div class="card__meta">
-                    <span class="badge"></span>
-                    <span data-stock="true"></span>
-                </div>
-                <h3 class="card__title"><a href="#"></a></h3>
-                <p class="card__desc"></p>
-                <p class="card__price"></p>
-                <p class="card__date"></p>
-                <div class="card__footer">
-                    <button type="button" class="btn btn-secondary" data-action="favorite" aria-pressed="false"><span class="icon icon--bookmark" aria-hidden="true"></span></button>
-                    <button type="button" class="btn btn-secondary" data-action="compare" aria-pressed="false">Порівняти</button>
-                    <a href="#" class="card__details-link btn btn-secondary"><span class="icon icon--eye" aria-hidden="true"></span><span class="visually-hidden">Детальніше</span></a>
-                </div>
-            </article>
-        </li>
-    </template>
+    <li>
+        <article class="card">
+            <img class="card__image" src="" alt="" width="400" height="300" loading="lazy" />
+            <div class="card__meta">
+                <span class="badge"></span>
+                <span data-stock="true"></span>
+            </div>
+            <h3 class="card__title"><a href="#"></a></h3>
+            <p class="card__desc"></p>
+            <p class="card__price"></p>
+            <p class="card__date"></p>
+            <div class="card__footer">
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    data-action="favorite"
+                    aria-pressed="false"
+                >
+                    <span class="icon icon--bookmark" aria-hidden="true"></span>
+                </button>
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    data-action="compare"
+                    aria-pressed="false"
+                >
+                    Порівняти
+                </button>
+                <a href="#" class="card__details-link btn btn-secondary"
+                    ><span class="icon icon--eye" aria-hidden="true"></span
+                    ><span class="visually-hidden">Детальніше</span></a
+                >
+            </div>
+        </article>
+    </li>
+</template>

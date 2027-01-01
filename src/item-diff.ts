@@ -2,8 +2,16 @@ import type { Breed, NewBreed } from './types/breed.js';
 import type { BreedPatch } from './types/breed-patch.js';
 
 export const EDITABLE_FIELDS: readonly (keyof NewBreed)[] = [
-    'title', 'category', 'weight', 'lifespan', 'addedAt',
-    'description', 'inStock', 'hypoallergenic', 'image', 'imageAlt',
+    'title',
+    'category',
+    'weight',
+    'lifespan',
+    'addedAt',
+    'description',
+    'inStock',
+    'hypoallergenic',
+    'image',
+    'imageAlt',
 ];
 
 function isSameValue(a: unknown, b: unknown): boolean {

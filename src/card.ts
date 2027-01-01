@@ -2,9 +2,13 @@ import type { Breed } from './types/breed.js';
 import { buildImagePath, buildSrcset, hasImageSet, CARD_SIZES, IMAGE_WIDTHS } from './images.js';
 import { setTransitionName, staggerIndex } from './motion.js';
 import { requireElement } from './dom.js';
-import { formatDate, formatPrice, buildDetailsUrl } from './format.js';
+import { formatDate, buildDetailsUrl } from './format.js';
 
-export function createCard(item: Breed, template: HTMLTemplateElement, index = Number.POSITIVE_INFINITY): HTMLLIElement {
+export function createCard(
+    item: Breed,
+    template: HTMLTemplateElement,
+    index = Number.POSITIVE_INFINITY,
+): HTMLLIElement {
     const fragment = document.importNode(template.content, true);
     const card = requireElement<HTMLLIElement>('li', HTMLLIElement, fragment);
 
@@ -52,7 +56,11 @@ export function createCard(item: Breed, template: HTMLTemplateElement, index = N
     timeEl.textContent = formatDate(item.addedAt);
     dateEl.append('Додано: ', timeEl);
 
-    const detailsLink = requireElement<HTMLAnchorElement>('.card__details-link', HTMLAnchorElement, card);
+    const detailsLink = requireElement<HTMLAnchorElement>(
+        '.card__details-link',
+        HTMLAnchorElement,
+        card,
+    );
     detailsLink.href = buildDetailsUrl(item.id);
 
     const hidden = document.createElement('span');

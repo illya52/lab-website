@@ -12,7 +12,11 @@ export function markCurrentPage(html: string, page: string): string {
     return html.replaceAll(`<a href="${page}">`, `<a href="${page}" aria-current="page">`);
 }
 
-export function includePartials(html: string, page: string, load: (name: string) => string): string {
+export function includePartials(
+    html: string,
+    page: string,
+    load: (name: string) => string,
+): string {
     const withPartials = html.replace(INCLUDE, (_directive, name: string) => load(name));
     return markCurrentPage(withPartials, page);
 }

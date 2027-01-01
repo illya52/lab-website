@@ -17,7 +17,7 @@ export function describeError(error: unknown): ErrorInfo {
         return { message: 'Позицію не знайдено', canRetry: false };
     }
     if (error instanceof NetworkError) {
-        return { message: 'Немає з\'єднання із сервером. Перевірте мережу.', canRetry: true };
+        return { message: "Немає з'єднання із сервером. Перевірте мережу.", canRetry: true };
     }
     if (isTimeoutError(error)) {
         return { message: 'Сервер не відповідає.', canRetry: true };

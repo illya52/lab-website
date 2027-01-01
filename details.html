@@ -1,105 +1,163 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
-<head>
-    <meta charset="UTF-8">
-    <!-- include: theme-script.html -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Опис і характеристики породи собаки: розмірна група, вага, тривалість життя.">
-    <title>Порода собак — довідник порід</title>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="canonical" href="https://illya52.github.io/lab-website/details.html">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Порода собак — довідник порід">
-    <meta property="og:description" content="Опис і характеристики породи собаки: розмірна група, вага, тривалість життя.">
-    <meta property="og:url" content="https://illya52.github.io/lab-website/details.html">
-    <meta property="og:image" content="https://illya52.github.io/lab-website/images/og-cover.jpg">
-    <link rel="stylesheet" href="/src/styles/style.css">
-    <script type="module" src="/src/details-page.ts"></script>
-</head>
-<body>
-    <a class="skip-link" href="#main">Перейти до змісту</a>
-    <!-- include: site-header.html -->
+    <head>
+        <meta charset="UTF-8" />
+        <!-- include: theme-script.html -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Опис і характеристики породи собаки: розмірна група, вага, тривалість життя."
+        />
+        <title>Порода собак — довідник порід</title>
+        <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+        <link rel="canonical" href="https://illya52.github.io/lab-website/details.html" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Порода собак — довідник порід" />
+        <meta
+            property="og:description"
+            content="Опис і характеристики породи собаки: розмірна група, вага, тривалість життя."
+        />
+        <meta property="og:url" content="https://illya52.github.io/lab-website/details.html" />
+        <meta
+            property="og:image"
+            content="https://illya52.github.io/lab-website/images/og-cover.jpg"
+        />
+        <link rel="stylesheet" href="/src/styles/style.css" />
+        <script type="module" src="/src/details-page.ts"></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Перейти до змісту</a>
+        <!-- include: site-header.html -->
 
-    <main id="main" tabindex="-1" class="container page-details">
-        <div class="page-details__main">
-        <nav class="breadcrumbs" aria-label="Хлібні крихти">
-            <ol>
-                <li><a href="index.html">Каталог</a></li>
-                <li aria-current="page" id="breadcrumb-current">Завантаження…</li>
-            </ol>
-        </nav>
+        <main id="main" tabindex="-1" class="container page-details">
+            <div class="page-details__main">
+                <nav class="breadcrumbs" aria-label="Хлібні крихти">
+                    <ol>
+                        <li><a href="index.html">Каталог</a></li>
+                        <li aria-current="page" id="breadcrumb-current">Завантаження…</li>
+                    </ol>
+                </nav>
 
-        <div id="details-container" class="details-layout"><h1 class="details-title">Порода собак</h1><img class="details-preview" id="details-preview" alt="" width="640" height="480" hidden></div>
-        <script>
-            // зображення є вже в першому кадрі, тому перехід із каталогу має куди «перелетіти»
-            (() => {
-                const id = new URLSearchParams(location.search).get('id');
-                const image = document.getElementById('details-preview');
-                if (!id || !image) return;
-                image.onload = () => { image.hidden = false; };
-                image.style.viewTransitionName = `item-${CSS.escape(id)}`;
-                image.src = `images/${encodeURIComponent(id)}-640.webp`;
-                image.hidden = false;
-                image.onerror = () => { image.hidden = true; };
-            })();
-        </script>
-
-        <section id="feedback" aria-labelledby="feedback-title" class="form-fieldset">
-            <h2 id="feedback-title" class="form-legend">Відгук</h2>
-            <div id="form-errors" aria-live="polite" class="form-errors"></div>
-            <form id="feedback-form" action="details.html" method="get">
-                <div class="form-group">
-                    <label class="form-label" for="user-email">Електронна пошта</label>
-                    <input class="form-control" type="email" id="user-email" name="userEmail" required
-                           aria-describedby="user-email-error">
-                    <p class="form-error" id="user-email-error"></p>
+                <div id="details-container" class="details-layout">
+                    <h1 class="details-title">Порода собак</h1>
+                    <img
+                        class="details-preview"
+                        id="details-preview"
+                        alt=""
+                        width="640"
+                        height="480"
+                        hidden
+                    />
                 </div>
-                <div class="form-group">
-                    <label class="form-label" for="user-phone">Телефон</label>
-                    <input class="form-control" type="tel" id="user-phone" name="userPhone"
-                           pattern="\+380\d{9}" aria-describedby="user-phone-hint user-phone-error">
-                    <small class="form-hint" id="user-phone-hint">Формат: +380XXXXXXXXX</small>
-                    <p class="form-error" id="user-phone-error"></p>
-                </div>
-                <div class="form-group">
-                    <label class="form-label" for="user-comment">Коментар</label>
-                    <textarea class="form-control" id="user-comment" name="comment" rows="4"
-                              minlength="10" maxlength="500" aria-describedby="user-comment-error"></textarea>
-                    <p class="form-error" id="user-comment-error"></p>
-                </div>
-                <div class="form-group">
-                    <label class="form-label" for="consultDate">Дата консультації</label>
-                    <input class="form-control" type="date" id="consultDate" name="consultDate"
-                           aria-describedby="consultDate-error">
-                    <p class="form-error" id="consultDate-error"></p>
-                </div>
-                <div class="form-actions">
-                    <button type="submit" class="btn btn-primary">Надіслати відгук</button>
-                </div>
-            </form>
-            <p id="feedback-success" aria-live="polite" hidden></p>
-        </section>
+                <script>
+                    // зображення є вже в першому кадрі, тому перехід із каталогу має куди «перелетіти»
+                    (() => {
+                        const id = new URLSearchParams(location.search).get('id');
+                        const image = document.getElementById('details-preview');
+                        if (!id || !image) return;
+                        image.onload = () => {
+                            image.hidden = false;
+                        };
+                        image.style.viewTransitionName = `item-${CSS.escape(id)}`;
+                        image.src = `images/${encodeURIComponent(id)}-640.webp`;
+                        image.hidden = false;
+                        image.onerror = () => {
+                            image.hidden = true;
+                        };
+                    })();
+                </script>
 
-        <p class="mb-l"><a href="index.html">&larr; Назад до каталогу</a></p>
-        <button type="button" id="delete-button" class="btn btn-secondary" hidden>Видалити породу</button>
-        <p id="delete-status" class="fade-block" role="status"></p>
-        <dialog id="delete-dialog" aria-labelledby="delete-title">
-            <h2 id="delete-title">Видалити породу?</h2>
-            <p>Цю дію не можна скасувати.</p>
-            <form method="dialog" class="form-actions">
-                <button class="btn btn-secondary" value="cancel" autofocus>Скасувати</button>
-                <button class="btn btn-primary" value="confirm">Видалити</button>
-            </form>
-        </dialog>
-        </div>
-        <aside id="related" class="page-details__related" aria-labelledby="related-title" hidden>
-            <h2 id="related-title">Схожі позиції</h2>
-            <ul class="card-grid related__list" id="related-list"></ul>
-        </aside>
-    </main>
+                <section id="feedback" aria-labelledby="feedback-title" class="form-fieldset">
+                    <h2 id="feedback-title" class="form-legend">Відгук</h2>
+                    <div id="form-errors" aria-live="polite" class="form-errors"></div>
+                    <form id="feedback-form" action="details.html" method="get">
+                        <div class="form-group">
+                            <label class="form-label" for="user-email">Електронна пошта</label>
+                            <input
+                                class="form-control"
+                                type="email"
+                                id="user-email"
+                                name="userEmail"
+                                required
+                                aria-describedby="user-email-error"
+                            />
+                            <p class="form-error" id="user-email-error"></p>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="user-phone">Телефон</label>
+                            <input
+                                class="form-control"
+                                type="tel"
+                                id="user-phone"
+                                name="userPhone"
+                                pattern="\+380\d{9}"
+                                aria-describedby="user-phone-hint user-phone-error"
+                            />
+                            <small class="form-hint" id="user-phone-hint"
+                                >Формат: +380XXXXXXXXX</small
+                            >
+                            <p class="form-error" id="user-phone-error"></p>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="user-comment">Коментар</label>
+                            <textarea
+                                class="form-control"
+                                id="user-comment"
+                                name="comment"
+                                rows="4"
+                                minlength="10"
+                                maxlength="500"
+                                aria-describedby="user-comment-error"
+                            ></textarea>
+                            <p class="form-error" id="user-comment-error"></p>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="consultDate">Дата консультації</label>
+                            <input
+                                class="form-control"
+                                type="date"
+                                id="consultDate"
+                                name="consultDate"
+                                aria-describedby="consultDate-error"
+                            />
+                            <p class="form-error" id="consultDate-error"></p>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Надіслати відгук</button>
+                        </div>
+                    </form>
+                    <p id="feedback-success" aria-live="polite" hidden></p>
+                </section>
 
-    <!-- include: card-template.html -->
+                <p class="mb-l"><a href="index.html">&larr; Назад до каталогу</a></p>
+                <button type="button" id="delete-button" class="btn btn-secondary" hidden>
+                    Видалити породу
+                </button>
+                <p id="delete-status" class="fade-block" role="status"></p>
+                <dialog id="delete-dialog" aria-labelledby="delete-title">
+                    <h2 id="delete-title">Видалити породу?</h2>
+                    <p>Цю дію не можна скасувати.</p>
+                    <form method="dialog" class="form-actions">
+                        <button class="btn btn-secondary" value="cancel" autofocus>
+                            Скасувати
+                        </button>
+                        <button class="btn btn-primary" value="confirm">Видалити</button>
+                    </form>
+                </dialog>
+            </div>
+            <aside
+                id="related"
+                class="page-details__related"
+                aria-labelledby="related-title"
+                hidden
+            >
+                <h2 id="related-title">Схожі позиції</h2>
+                <ul class="card-grid related__list" id="related-list"></ul>
+            </aside>
+        </main>
 
-    <!-- include: site-footer.html -->
+        <!-- include: card-template.html -->
+
+        <!-- include: site-footer.html -->
     </body>
 </html>

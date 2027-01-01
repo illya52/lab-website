@@ -1,13 +1,18 @@
+function abortReason(signal: AbortSignal | undefined): Error {
+    const reason: unknown = signal?.reason;
+    return reason instanceof Error ? reason : new DOMException('Скасовано', 'AbortError');
+}
+
 export function delay(ms: number, signal?: AbortSignal): Promise<void> {
     return new Promise((resolve, reject) => {
         if (signal?.aborted) {
-            reject(signal.reason);
+            reject(abortReason(signal));
             return;
         }
 
         const handleAbort = (): void => {
             clearTimeout(timerId);
-            reject(signal?.reason);
+            reject(abortReason(signal));
         };
 
         const timerId = setTimeout(() => {

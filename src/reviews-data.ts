@@ -6,7 +6,7 @@ export const reviews: readonly Review[] = [
         breedId: 'labrador',
         author: 'Ірина',
         rating: 5,
-        text: 'Дуже доброзичливий і розумний пес. Ідеальний для сім\'ї з дітьми.',
+        text: "Дуже доброзичливий і розумний пес. Ідеальний для сім'ї з дітьми.",
         createdAt: '2026-03-20',
     },
     {

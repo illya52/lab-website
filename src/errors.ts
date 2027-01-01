@@ -27,7 +27,7 @@ export class HttpError extends ServiceError {
 
 export class NetworkError extends ServiceError {
     constructor(options?: ErrorOptions) {
-        super('Немає з\'єднання із сервером', options);
+        super("Немає з'єднання із сервером", options);
         this.name = 'NetworkError';
     }
 }
@@ -40,8 +40,10 @@ export class ParseError extends ServiceError {
 }
 
 export function isAbortError(error: unknown): boolean {
-    return error instanceof DOMException
-        && (error.name === 'AbortError' || error.name === 'TimeoutError');
+    return (
+        error instanceof DOMException &&
+        (error.name === 'AbortError' || error.name === 'TimeoutError')
+    );
 }
 
 export function isTimeoutError(error: unknown): boolean {

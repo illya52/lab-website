@@ -12,8 +12,7 @@ export function normalize(text: string): string {
 export function matchesQuery(item: Breed, query: string): boolean {
     const needle = normalize(query);
     if (needle === '') return true;
-    return normalize(item.title).includes(needle)
-        || normalize(item.description).includes(needle);
+    return normalize(item.title).includes(needle) || normalize(item.description).includes(needle);
 }
 
 export function filterByQuery(items: readonly Breed[], query: string): Breed[] {
@@ -54,8 +53,9 @@ export function getComparator(sortKey: SortKey): Comparator<Breed> {
 }
 
 export function applyFilters(items: readonly Breed[], state: FilterState): Breed[] {
-    return filterByCategory(filterByQuery(items, state.query), state.category)
-        .toSorted(getComparator(state.sort));
+    return filterByCategory(filterByQuery(items, state.query), state.category).toSorted(
+        getComparator(state.sort),
+    );
 }
 
 export function calculateStats(items: readonly Breed[]): {
@@ -66,13 +66,16 @@ export function calculateStats(items: readonly Breed[]): {
     hypo: number;
 } {
     const initial = { count: 0, total: 0, min: Infinity, max: -Infinity, hypo: 0 };
-    const acc = items.reduce((result, item) => ({
-        count: result.count + 1,
-        total: result.total + item.weight,
-        min: Math.min(result.min, item.weight),
-        max: Math.max(result.max, item.weight),
-        hypo: result.hypo + (item.hypoallergenic ? 1 : 0),
-    }), initial);
+    const acc = items.reduce(
+        (result, item) => ({
+            count: result.count + 1,
+            total: result.total + item.weight,
+            min: Math.min(result.min, item.weight),
+            max: Math.max(result.max, item.weight),
+            hypo: result.hypo + (item.hypoallergenic ? 1 : 0),
+        }),
+        initial,
+    );
 
     return {
         count: acc.count,
@@ -84,7 +87,7 @@ export function calculateStats(items: readonly Breed[]): {
 }
 
 function createEmptyCounts(): Record<SizeGroup, number> {
-    return { 'Мала': 0, 'Середня': 0, 'Велика': 0, 'Гігантська': 0 };
+    return { Мала: 0, Середня: 0, Велика: 0, Гігантська: 0 };
 }
 
 export function countByCategory(items: readonly Breed[]): Record<SizeGroup, number> {
@@ -95,20 +98,14 @@ export function countByCategory(items: readonly Breed[]): Record<SizeGroup, numb
     return counts;
 }
 
-export function findById<T extends { id: string }>(
-    items: readonly T[],
-    id: string,
-): T | undefined {
+export function findById<T extends { id: string }>(items: readonly T[], id: string): T | undefined {
     return items.find((item) => item.id === id);
 }
 
 export type LookupResult =
-    | { status: 'found'; item: Breed }
-    | { status: 'not-found'; id: string | null };
+    { status: 'found'; item: Breed } | { status: 'not-found'; id: string | null };
 
 export function lookupItem(items: readonly Breed[], id: string | null): LookupResult {
     const item = id === null ? undefined : findById(items, id);
-    return item === undefined
-        ? { status: 'not-found', id }
-        : { status: 'found', item };
+    return item === undefined ? { status: 'not-found', id } : { status: 'found', item };
 }

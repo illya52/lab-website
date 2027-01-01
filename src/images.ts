@@ -14,4 +14,19 @@ export function buildSrcset(id: string, widths: readonly number[]): string {
 export function hasImageSet(id: string): boolean {
     return IDS.includes(id);
 }
-const IDS = ["labrador", "vivcharka", "beagle", "poodle", "yorkie", "bordercollie", "spaniel", "dalmatian", "yizhak", "irys", "yevraziets", "gudzyk", "sheltie", "greatdane"];
+const IDS = [
+    'labrador',
+    'vivcharka',
+    'beagle',
+    'poodle',
+    'yorkie',
+    'bordercollie',
+    'spaniel',
+    'dalmatian',
+    'yizhak',
+    'irys',
+    'yevraziets',
+    'gudzyk',
+    'sheltie',
+    'greatdane',
+];

@@ -1,5 +1,4 @@
-import type { Breed, NewBreed, SizeGroup } from './types/breed.js';
-import type { Review } from './types/review.js';
+import type { Breed, NewBreed } from './types/breed.js';
 import type { BreedService } from './menu-service.js';
 import type { BreedPatch } from './types/breed-patch.js';
 import type { CatalogQuery, Page } from './types/catalog-query.js';
@@ -20,7 +19,11 @@ export function buildUrl(baseUrl: string, path: string, params: Record<string, s
     return url;
 }
 
-export function createRequestInit(method: HttpMethod, body: unknown, signal?: AbortSignal): RequestInit {
+export function createRequestInit(
+    method: HttpMethod,
+    body: unknown,
+    signal?: AbortSignal,
+): RequestInit {
     const headers: Record<string, string> = { Accept: 'application/json' };
     if (body === undefined) {
         return { method, headers, signal };
@@ -96,16 +99,17 @@ export function createHttpService(baseUrl: string, fetchFn: FetchFn = fetch): Br
         },
         searchBreeds(query, signal) {
             const needle = normalize(query);
-            const params: Record<string, string> = needle === ''
-                ? {}
-                : {
-                    _where: JSON.stringify({
-                        or: [
-                            { title: { contains: needle } },
-                            { description: { contains: needle } },
-                        ],
-                    }),
-                };
+            const params: Record<string, string> =
+                needle === ''
+                    ? {}
+                    : {
+                          _where: JSON.stringify({
+                              or: [
+                                  { title: { contains: needle } },
+                                  { description: { contains: needle } },
+                              ],
+                          }),
+                      };
             return getList('breeds', params, isBreed, signal);
         },
         getReviews(breedId, signal) {
@@ -115,7 +119,11 @@ export function createHttpService(baseUrl: string, fetchFn: FetchFn = fetch): Br
         async getPage(query: CatalogQuery, signal): Promise<Page<Breed>> {
             const params = buildCatalogParams(query, PER_PAGE);
             const url = buildUrl(baseUrl, 'breeds', params);
-            const text = await requestText(fetchFn, url, createRequestInit('GET', undefined, signal));
+            const text = await requestText(
+                fetchFn,
+                url,
+                createRequestInit('GET', undefined, signal),
+            );
             const page = parseOrThrow(() => parsePageResponse(text, isBreed));
             if (page === null) throw new ParseError();
             return page;

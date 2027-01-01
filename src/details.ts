@@ -1,6 +1,5 @@
 import { setTransitionName } from './motion.js';
 import { buildImagePath, buildSrcset, hasImageSet } from './images.js';
-import type { Breed } from './types/breed.js';
 import type { LookupResult } from './collection.js';
 import { formatDate } from './format.js';
 
@@ -41,7 +40,13 @@ export function renderDetails(
     img.alt = item.imageAlt;
     img.setAttribute('fetchpriority', 'high');
     if (hasImageSet(item.id)) {
-        const addSource = (kind: string, widths: number[], height: number, sizes: string, media = ''): void => {
+        const addSource = (
+            kind: string,
+            widths: number[],
+            height: number,
+            sizes: string,
+            media = '',
+        ): void => {
             const source = document.createElement('source');
             if (media) source.media = media;
             source.type = 'image/webp';
@@ -151,7 +156,9 @@ export function renderDetails(
         toggle.textContent = 'Таблиця показників';
         table.id = 'stats-table';
         table.hidden = true;
-        [...tbody.rows].forEach((row, index) => row.style.setProperty('--index', String(index)));
+        [...tbody.rows].forEach((row, index) => {
+            row.style.setProperty('--index', String(index));
+        });
         toggle.addEventListener('click', () => {
             const expanded = toggle.getAttribute('aria-expanded') === 'true';
             toggle.setAttribute('aria-expanded', String(!expanded));
